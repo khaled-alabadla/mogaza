@@ -40,6 +40,20 @@ describe('LocationCard', () => {
     expect(onEdit).toHaveBeenCalledWith(location)
     expect(onDelete).toHaveBeenCalledWith(location)
   })
+
+  it('copies the building and street numbers together (for everyone)', async () => {
+    const writeText = vi.fn(async () => {})
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true })
+    render(<LocationCard location={location} canEdit={false} />)
+    await userEvent.click(screen.getByRole('button', { name: 'نسخ رقم المبنى والشارع' }))
+    expect(writeText).toHaveBeenCalledWith('مبنى 95 شارع 1050')
+    expect(await screen.findByRole('button', { name: 'تم النسخ' })).toBeInTheDocument()
+  })
+
+  it('no numbers: no copy button', () => {
+    render(<LocationCard location={{ ...location, building_number: '', street_number: '' }} canEdit={false} />)
+    expect(screen.queryByRole('button', { name: /نسخ/ })).not.toBeInTheDocument()
+  })
 })
 
 describe('ConfirmDialog', () => {

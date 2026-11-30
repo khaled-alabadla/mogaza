@@ -1,6 +1,38 @@
+import { useEffect, useState } from 'react'
+import { copyText } from '../utils/clipboard'
 import { RecordCardActions } from './ActionButtons'
-import { MapIcon, PinIcon } from './Icons'
+import { CheckIcon, CopyIcon, MapIcon, PinIcon } from './Icons'
 import NumberBadge from './NumberBadge'
+
+/** «مبنى 27 شارع 8713» (the same text as «نسخ الأرقام» on the map); only the numbers there are. */
+// eslint-disable-next-line react-refresh/only-export-components
+export function numbersText({ building_number: building, street_number: street }) {
+  return [building && `مبنى ${building}`, street && `شارع ${street}`].filter(Boolean).join(' ')
+}
+
+/** Copies the building and street numbers together; a tick says it worked. */
+function CopyNumbersButton({ location }) {
+  const [state, setState] = useState('') // '' | 'copied' | 'failed'
+  useEffect(() => {
+    if (!state) return undefined
+    const timer = setTimeout(() => setState(''), 1800)
+    return () => clearTimeout(timer)
+  }, [state])
+  const text = numbersText(location)
+  if (!text) return null
+  const label = state === 'copied' ? 'تم النسخ' : state === 'failed' ? 'تعذر النسخ' : 'نسخ رقم المبنى والشارع'
+  return (
+    <button
+      type="button"
+      className={`icon-action ${state === 'copied' ? 'text-brand-600' : ''}`}
+      aria-label={label}
+      title={label}
+      onClick={() => copyText(text).then(() => setState('copied'), () => setState('failed'))}
+    >
+      {state === 'copied' ? <CheckIcon className="h-[1.1rem] w-[1.1rem]" /> : <CopyIcon className="h-[1.1rem] w-[1.1rem]" />}
+    </button>
+  )
+}
 
 export default function LocationCard({ location, ...actions }) {
   return (
@@ -29,9 +61,10 @@ export default function LocationCard({ location, ...actions }) {
         )}
       </div>
       <div className="flex items-center gap-3 sm:gap-4">
-        <div className="flex gap-2">
+        <div className="flex items-center gap-2">
           <NumberBadge label="رقم المبنى" value={location.building_number} />
           <NumberBadge label="رقم الشارع" value={location.street_number} />
+          <CopyNumbersButton location={location} />
         </div>
         <div className="ms-auto sm:ms-0">
           <RecordCardActions record={location} {...actions} />
