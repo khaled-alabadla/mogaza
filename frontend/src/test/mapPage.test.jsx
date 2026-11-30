@@ -371,7 +371,7 @@ describe('more of the map: unplaced locations, complaints', () => {
     const writeText = vi.fn().mockResolvedValue()
     Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true })
     await userEvent.click(within(dialog).getByRole('button', { name: 'نسخ رقم المبنى والشارع لـ مدرسة بلا مكان' }))
-    expect(writeText).toHaveBeenCalledWith('مبنى 5 شارع 9')
+    expect(writeText).toHaveBeenCalledWith('5 9')
     expect(await within(dialog).findByText('تم النسخ')).toBeInTheDocument()
     await userEvent.click(within(dialog).getByText('مدرسة بلا مكان'))
     expect(screen.getByText(/اضغط على المكان الجديد لـ «مدرسة بلا مكان»/)).toBeInTheDocument()

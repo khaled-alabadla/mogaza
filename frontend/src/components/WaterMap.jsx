@@ -7,6 +7,7 @@ import neighborhoods from '../data/gazaNeighborhoods.json'
 import { complaintPointsApi, locationsApi, neighborhoodsApi, waterShapesApi, waterTableApi } from '../services/api'
 import { normalizeArabic } from '../utils/arabic'
 import { copyText } from '../utils/clipboard'
+import { numbersText } from './LocationCard'
 import ConfirmDialog from './ConfirmDialog'
 import MapLayersPanel from './MapLayersPanel'
 import MapSearch from './MapSearch'
@@ -1447,7 +1448,7 @@ export default function WaterMap() {
   // «نسخ الأرقام»: the building and street numbers of an unplaced location (e.g. to look it up)
   const [copiedId, setCopiedId] = useState(null)
   const copyNumbers = (l) =>
-    copyText(`مبنى ${l.building_number || '—'} شارع ${l.street_number || '—'}`).then(
+    copyText(numbersText(l)).then(
       () => {
         setCopiedId(l.id)
         setTimeout(() => setCopiedId((id) => (id === l.id ? null : id)), 1500)

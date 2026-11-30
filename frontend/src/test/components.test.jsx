@@ -46,7 +46,7 @@ describe('LocationCard', () => {
     Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true })
     render(<LocationCard location={location} canEdit={false} />)
     await userEvent.click(screen.getByRole('button', { name: 'نسخ رقم المبنى والشارع' }))
-    expect(writeText).toHaveBeenCalledWith('مبنى 95 شارع 1050')
+    expect(writeText).toHaveBeenCalledWith('95 1050')
     expect(await screen.findByRole('button', { name: 'تم النسخ' })).toBeInTheDocument()
   })
 

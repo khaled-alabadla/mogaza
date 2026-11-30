@@ -4,10 +4,10 @@ import { RecordCardActions } from './ActionButtons'
 import { CheckIcon, CopyIcon, MapIcon, PinIcon } from './Icons'
 import NumberBadge from './NumberBadge'
 
-/** «مبنى 27 شارع 8713» (the same text as «نسخ الأرقام» on the map); only the numbers there are. */
+/** «27 8713»: the building number, then the street number (only the ones there are). */
 // eslint-disable-next-line react-refresh/only-export-components
 export function numbersText({ building_number: building, street_number: street }) {
-  return [building && `مبنى ${building}`, street && `شارع ${street}`].filter(Boolean).join(' ')
+  return [building, street].filter(Boolean).join(' ')
 }
 
 /** Copies the building and street numbers together; a tick says it worked. */
