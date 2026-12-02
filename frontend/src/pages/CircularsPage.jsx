@@ -55,17 +55,45 @@ function Highlight({ text, terms }) {
 // *نص* in bold, like WhatsApp: the stars touch the text (no space inside them) and stay on one line
 const BOLD = /\*(\S(?:[^*\n]*?\S)?)\*/
 
-/** Phone numbers as «call» links and the searched words marked, inside one piece of text. */
+/** A phone number: a «call» link, and a button that copies the number alone. */
+function Phone({ number }) {
+  const [copied, setCopied] = useState(false)
+  async function copy() {
+    try {
+      await copyText(number)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    } catch {
+      // clipboard blocked: the number stays selectable
+    }
+  }
+  const label = copied ? 'تم النسخ' : `نسخ الرقم ${number}`
+  return (
+    <span className="mx-0.5 inline-flex items-center gap-1 align-middle whitespace-nowrap">
+      <a
+        href={`tel:${number}`}
+        className="num inline-block rounded-md bg-white px-1.5 font-semibold leading-7 text-brand-700 ring-1 ring-brand-100 transition-colors hover:bg-brand-50"
+      >
+        {number}
+      </a>
+      <button
+        type="button"
+        onClick={copy}
+        aria-label={label}
+        title={label}
+        className="inline-flex h-7 w-7 items-center justify-center rounded-md text-muted transition-colors hover:bg-brand-50 hover:text-brand-700"
+      >
+        {copied ? <CheckIcon className="h-4 w-4 text-brand-600" /> : <CopyIcon className="h-4 w-4" />}
+      </button>
+    </span>
+  )
+}
+
+/** Phone numbers (call / copy) and the searched words marked, inside one piece of text. */
 function Inline({ text, terms }) {
   return text.split(PHONE).map((part, i) =>
     i % 2 ? (
-      <a
-        key={i}
-        href={`tel:${part}`}
-        className="num mx-0.5 inline-block rounded-md bg-white px-1.5 font-semibold leading-7 text-brand-700 ring-1 ring-brand-100 transition-colors hover:bg-brand-50"
-      >
-        {part}
-      </a>
+      <Phone key={i} number={part} />
     ) : (
       <Highlight key={i} text={part} terms={terms} />
     ),

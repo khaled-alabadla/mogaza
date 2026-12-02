@@ -42,6 +42,18 @@ describe('CircularsPage', () => {
     expect(screen.getByText('مثبّت')).toBeInTheDocument()
   })
 
+  it('each phone number has a button that copies it alone, for viewers too', async () => {
+    auth.perms = new Set(['circulars.view'])
+    circularsApi.list.mockResolvedValue(page([{ ...CIRCULAR, body: 'صرف صحي: 0595322040 - المياه: 0599000000' }]))
+    const user = userEvent.setup()
+    const writeText = vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue()
+    renderPage()
+    await user.click(await screen.findByRole('button', { name: 'نسخ الرقم 0599000000' }))
+    expect(writeText).toHaveBeenCalledWith('0599000000')
+    expect(await screen.findByRole('button', { name: 'تم النسخ' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'نسخ الرقم 0595322040' })).toBeInTheDocument()
+  })
+
   it('opens on the circular asked for (from the home page), marked', async () => {
     Element.prototype.scrollIntoView = vi.fn()
     render(
