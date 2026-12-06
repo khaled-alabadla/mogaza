@@ -15,7 +15,7 @@ export default function StreetCard({ street, ...actions }) {
           <dt className="text-xs text-muted">الاسم الشائع</dt>
           <dd className="text-lg font-bold text-ink">{street.common_name}</dd>
         </div>
-        <ArrowLeftIcon className="hidden h-5 w-5 text-gold-400 sm:block" aria-hidden="true" />
+        <ArrowLeftIcon className="hidden h-5 w-5 text-gray-300 transition-colors group-hover:text-brand-600 sm:block" aria-hidden="true" />
         <div>
           <dt className="text-xs text-muted">الاسم الرسمي</dt>
           <dd className="text-lg font-semibold text-brand-700">{street.official_name}</dd>

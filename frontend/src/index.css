@@ -17,6 +17,9 @@
   --color-danger-600: #c62a31;
   --color-danger-700: #a82229;
 
+  /* Gold is the 10% accent: it means "look here" (pending/waiting, unsaved, pinned, tomorrow, search hits,
+     the active nav item, the search focus) plus the logo tricolor and the wells data colour. Never decoration:
+     ornaments use brand green or neutrals. */
   --color-gold-100: #fdf3cf;
   --color-gold-400: #f5c518;
   --color-gold-700: #8a6a00;

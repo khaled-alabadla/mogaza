@@ -108,7 +108,7 @@ function ComplaintCard({ complaint: c, fields, canEdit, selected, onSelect, onTo
           )}
 
           {c.details && (
-            <p className="mt-3 border-s-2 border-gold-400 ps-3 text-sm leading-7 whitespace-pre-line text-ink">{c.details}</p>
+            <p className="mt-3 border-s-2 border-line ps-3 text-sm leading-7 whitespace-pre-line text-ink">{c.details}</p>
           )}
 
           {canEdit && (

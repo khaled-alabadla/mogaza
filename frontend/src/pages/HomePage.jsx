@@ -396,11 +396,11 @@ function CitizenTips({ tips }) {
     <Link
       to="/guide?tab=citizens"
       aria-label="نصائح للتعامل مع المواطن، افتح «التعامل مع المواطن» في دليل القسم"
-      className="card card-lift group relative block overflow-hidden border-gold-400/50 p-4 sm:p-5"
+      className="card card-lift group relative block overflow-hidden p-4 sm:p-5"
     >
-      <span className="absolute inset-y-0 start-0 w-1 bg-gold-400" aria-hidden="true" />
+      <span className="absolute inset-y-0 start-0 w-1 bg-brand-500" aria-hidden="true" />
       <h2 className="flex items-center gap-2 font-bold text-ink">
-        <BulbIcon className="h-5 w-5 text-gold-700" />
+        <BulbIcon className="h-5 w-5 text-brand-600" />
         نصائح للتعامل مع المواطن
       </h2>
       <ul className="mt-3 grid gap-x-6 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
