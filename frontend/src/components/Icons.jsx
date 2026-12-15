@@ -22,6 +22,11 @@ export const SearchIcon = (p) => (
     <path d="m20 20-3.5-3.5" />
   </Svg>
 )
+export const BoltIcon = (p) => (
+  <Svg {...p}>
+    <path d="M13 2.5 4.5 13.5H11l-1 8 8.5-11H12z" />
+  </Svg>
+)
 export const PlayIcon = (p) => (
   <Svg {...p}>
     <path d="M7 4.5v15l12-7.5z" fill="currentColor" />

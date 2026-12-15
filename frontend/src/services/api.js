@@ -118,6 +118,14 @@ export const complaintsApi = {
 /** «شكوى على الخريطة»: complaints marked where they are ({ number, category, latitude, longitude }). */
 export const complaintPointsApi = crud('complaint-points')
 /** «الشكاوى العاجلة»: list adds `unresolved_count`; the Excel export uses the list's filters. */
+/** «الشكاوى المستعجلة»: pasted messages ({ text }), confirmed once dealt with; list adds `pending_count`. */
+export const pressingApi = {
+  list: (params, signal) => api.get('/pressing-complaints/', { params, signal }).then((r) => r.data),
+  create: (data) => api.post('/pressing-complaints/', data).then((r) => r.data),
+  remove: (id) => api.delete(`/pressing-complaints/${id}/`),
+  confirm: (id, confirmed = true) => api.post(`/pressing-complaints/${id}/confirm/`, { confirmed }).then((r) => r.data),
+  exportUrl: (params) => `/api/pressing-complaints/export/?${new URLSearchParams(params)}`,
+}
 export const urgentApi = {
   ...restorable('urgent-complaints'),
   markResolved: (ids, resolved = true) => api.post('/urgent-complaints/mark-resolved/', { ids, resolved }).then((r) => r.data),

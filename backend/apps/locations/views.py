@@ -10,7 +10,7 @@ from apps.audit.models import AuditLog
 from apps.common.params import bool_param, int_param, text_param
 from apps.water.models import WaterSlot
 
-from .models import Circular, CommitteeRep, Location, StreetName
+from .models import PRESSING_MARKER, Circular, CommitteeRep, Location, StreetName
 from .serializers import CircularSerializer, CommitteeRepSerializer, LocationSerializer, StreetNameSerializer
 from .text import normalize_for_search, search_terms
 
@@ -130,6 +130,7 @@ class CircularViewSet(TrackedViewSet):
     primary_name_field = "title"
 
     def get_queryset(self):
-        qs = super().get_queryset()
+        # «الشكاوى المستعجلة» share the table, not the page
+        qs = super().get_queryset().exclude(title__startswith=PRESSING_MARKER)
         # pinned circulars stay on top, also among search results
         return qs.order_by("-pinned", *(qs.query.order_by or ("-updated_at", "-id")))

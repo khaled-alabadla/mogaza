@@ -145,6 +145,10 @@ class CommitteeRep(TrackedModel):
         return {"name": self.name, "committee": self.committee, "phone": self.phone, "is_active": self.is_active}
 
 
+# «الشكاوى المستعجلة» are kept in the circulars' table under a title of their own (see apps/complaints/pressing.py)
+PRESSING_MARKER = "شكوى مستعجلة رقم/"
+
+
 class Circular(TrackedModel):
     """«تعميمات»: a department instruction for answering citizens (e.g. where to send them for a topic)."""
 

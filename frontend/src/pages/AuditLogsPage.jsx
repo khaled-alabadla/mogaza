@@ -32,6 +32,7 @@ const ENTITY_LABELS = {
   user: 'مستخدم',
   complaint: 'شكوى / استفسار',
   urgentcomplaint: 'شكوى عاجلة',
+  pressingcomplaint: 'شكوى مستعجلة',
   dailyreport: 'التقرير اليومي',
   committeerep: 'ممثل لجنة حي',
   circular: 'تعميم',

@@ -101,7 +101,8 @@ function Inline({ text, terms }) {
 }
 
 /** The circular's text: line breaks kept, *bold* parts, phone numbers as «call» links, searched words marked. */
-function Body({ text, terms, clamped }) {
+// eslint-disable-next-line react-refresh/only-export-components
+export function Body({ text, terms, clamped }) {
   return (
     <p className={`text-[0.95rem] leading-8 whitespace-pre-line text-ink ${clamped ? 'line-clamp-5' : ''}`}>
       {text.split(BOLD).map((part, i) =>

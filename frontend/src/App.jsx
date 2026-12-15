@@ -29,6 +29,7 @@ const GuidePage = lazyPage(() => import('./pages/GuidePage'))
 const CommitteesPage = lazyPage(() => import('./pages/CommitteesPage'))
 const CircularsPage = lazyPage(() => import('./pages/CircularsPage'))
 const UrgentComplaintsPage = lazyPage(() => import('./pages/UrgentComplaintsPage'))
+const PressingComplaintsPage = lazyPage(() => import('./pages/PressingComplaintsPage'))
 const DailyReportPage = lazyPage(() => import('./pages/DailyReportPage'))
 const ComplaintsReportPage = lazyPage(() => import('./pages/ComplaintsReportPage'))
 const UsersPage = lazyPage(() => import('./pages/UsersPage'))
@@ -152,6 +153,14 @@ export default function App() {
                     element={
                       <RequirePermission perm="urgent.view">
                         <UrgentComplaintsPage />
+                      </RequirePermission>
+                    }
+                  />
+                  <Route
+                    path="pressing"
+                    element={
+                      <RequirePermission perm="urgent.view">
+                        <PressingComplaintsPage />
                       </RequirePermission>
                     }
                   />

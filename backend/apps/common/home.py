@@ -21,7 +21,7 @@ from rest_framework.views import APIView
 
 from apps.accounts.permissions import has_perm_key
 from apps.complaints.models import Complaint, DailyReport, UrgentComplaint
-from apps.locations.models import Circular
+from apps.locations.models import PRESSING_MARKER, Circular
 from apps.water.models import DAY_LABELS, DistributionArea, today_info
 
 CIRCULARS_SHOWN = 3
@@ -72,7 +72,7 @@ def water_today():
 
 
 def latest_circulars():
-    rows = (Circular.objects.filter(is_active=True).order_by("-pinned", "-updated_at", "-id")
+    rows = (Circular.objects.filter(is_active=True).exclude(title__startswith=PRESSING_MARKER).order_by("-pinned", "-updated_at", "-id")
             .values("id", "title", "pinned", "updated_at")[:CIRCULARS_SHOWN])
     return list(rows)
 

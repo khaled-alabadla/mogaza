@@ -9,6 +9,7 @@ from apps.audit.views import AuditLogViewSet
 from apps.common.home import HomeView
 from apps.complaints.report_views import DailyReportView
 from apps.complaints.urgent_views import UrgentComplaintViewSet
+from apps.complaints.pressing import PressingComplaintViewSet
 from apps.complaints.views import ComplaintViewSet
 from apps.devpanel.views import ContentItemView, ContentView, OtpRequestView, OtpVerifyView
 from apps.locations.views import CircularViewSet, CommitteeRepViewSet, LocationViewSet, StreetNameViewSet
@@ -31,6 +32,7 @@ router.register("water-supplies", WaterSupplyViewSet, basename="water-supply")
 router.register("complaint-points", ComplaintPointViewSet, basename="complaint-point")
 router.register("complaints", ComplaintViewSet, basename="complaint")
 router.register("urgent-complaints", UrgentComplaintViewSet, basename="urgent-complaint")
+router.register("pressing-complaints", PressingComplaintViewSet, basename="pressing-complaint")
 router.register("users", UserViewSet, basename="user")
 router.register("audit-logs", AuditLogViewSet, basename="auditlog")
 
