@@ -19,8 +19,8 @@ const TONES = {
   },
   // on the light background (small screens)
   light: {
-    card: 'bg-white ring-1 ring-brand-100 shadow-sm',
-    role: 'text-brand-700',
+    card: 'bg-surface ring-1 ring-brand-100 shadow-sm',
+    role: 'text-accent-700',
     name: 'text-ink',
   },
 }

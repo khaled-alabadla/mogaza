@@ -271,9 +271,9 @@ function BlockFields({ block, set, sections }) {
 function BlockCard({ block, index, count, onChange, onMove, onDelete, sections }) {
   const set = (patch) => onChange({ ...block, ...patch })
   return (
-    <div className="rounded-xl border border-line bg-white">
+    <div className="rounded-xl border border-line bg-surface">
       <div className="flex items-center justify-between gap-2 border-b border-line px-3 py-1.5">
-        <span className="text-xs font-semibold text-brand-700">{BLOCK_TYPES[block.type] || block.type}</span>
+        <span className="text-xs font-semibold text-accent-700">{BLOCK_TYPES[block.type] || block.type}</span>
         <ItemActions index={index} count={count} onMove={onMove} onDelete={onDelete} label="العنصر" />
       </div>
       <div className="space-y-3 p-3">
@@ -444,7 +444,7 @@ export default function GuideEditor() {
       {/* save bar */}
       <div className="card sticky top-16 z-10 flex flex-wrap items-center justify-between gap-3 px-4 py-3">
         <p className="text-sm">
-          {dirty ? <span className="font-semibold text-gold-700">● تعديلات غير محفوظة</span> : <span className="text-muted">كل التعديلات محفوظة</span>}
+          {dirty ? <span className="font-semibold text-accent-gold">● تعديلات غير محفوظة</span> : <span className="text-muted">كل التعديلات محفوظة</span>}
           {overridden && !dirty && <span className="text-muted"> · الدليل معدّل عن الأصل</span>}
         </p>
         <div className="flex flex-wrap gap-2">
@@ -472,7 +472,7 @@ export default function GuideEditor() {
         </div>
       </div>
       {error && (
-        <p role="alert" className="rounded-lg border border-danger-100 bg-danger-50 px-3 py-2 text-sm text-danger-700">
+        <p role="alert" className="rounded-lg border border-danger-100 bg-danger-50 px-3 py-2 text-sm text-accent-danger-700">
           {error}
         </p>
       )}
@@ -488,7 +488,7 @@ export default function GuideEditor() {
                   onClick={() => setSelected(i)}
                   aria-current={s === section ? 'true' : undefined}
                   className={`min-w-0 flex-1 truncate rounded-lg px-3 py-2 text-start text-sm transition-colors ${
-                    s === section ? 'bg-brand-50 font-semibold text-brand-700' : 'text-ink hover:bg-canvas'
+                    s === section ? 'bg-brand-50 font-semibold text-accent-700' : 'text-ink hover:bg-canvas'
                   }`}
                 >
                   {s.title || 'قسم بدون عنوان'}

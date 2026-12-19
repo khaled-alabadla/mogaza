@@ -1,11 +1,14 @@
 import { Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
+import CommandPalette from '../components/CommandPalette'
 import ErrorBoundary from '../components/ErrorBoundary'
 import Footer from '../components/Footer'
 import LoadingState from '../components/LoadingState'
 import { useNavSections } from '../components/navLinks'
 import Sidebar, { MobileDrawer } from '../components/Sidebar'
 import Topbar from '../components/Topbar'
+import { useAuth } from '../context/AuthContext'
+import useNavCounts from '../hooks/useNavCounts'
 
 const COLLAPSED_KEY = 'sidebar-collapsed'
 
@@ -27,6 +30,10 @@ export default function MainLayout() {
   const { pathname } = useLocation()
   const [collapsed, setCollapsed] = useState(readCollapsed)
   const [drawerOpen, setDrawerOpen] = useState(false)
+  const [paletteOpen, setPaletteOpen] = useState(false)
+  const closePalette = useCallback(() => setPaletteOpen(false), [])
+  const { isAuthenticated } = useAuth()
+  const counts = useNavCounts(isAuthenticated, pathname)
   const menuButtonRef = useRef(null)
   const closeDrawer = useCallback(() => setDrawerOpen(false), [])
 
@@ -47,6 +54,19 @@ export default function MainLayout() {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
   }, [pathname])
 
+  // Ctrl + K: «انتقال سريع» (by the key's place: the same key on an Arabic keyboard)
+  useEffect(() => {
+    if (!hasNav) return undefined
+    const onKey = (e) => {
+      if (!(e.ctrlKey || e.metaKey) || e.shiftKey || e.altKey || e.code !== 'KeyK') return
+      e.preventDefault()
+      // not over another window (a form being filled in)
+      setPaletteOpen((open) => !open && !document.querySelector('[role="dialog"]'))
+    }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [hasNav])
+
   // close the drawer after navigating, and when the screen grows to the desktop layout
   useEffect(closeDrawer, [pathname, closeDrawer])
   useEffect(() => {
@@ -59,7 +79,7 @@ export default function MainLayout() {
 
   return (
     <div className="flex min-h-screen">
-      {hasNav && <Sidebar sections={sections} collapsed={collapsed} onToggleCollapsed={toggleCollapsed} />}
+      {hasNav && <Sidebar sections={sections} counts={counts} collapsed={collapsed} onToggleCollapsed={toggleCollapsed} />}
 
       <div className="flex min-w-0 flex-1 flex-col">
         <Topbar
@@ -68,6 +88,7 @@ export default function MainLayout() {
           hasNav={hasNav}
           drawerOpen={drawerOpen}
           onOpenDrawer={() => setDrawerOpen(true)}
+          onOpenPalette={() => setPaletteOpen(true)}
         />
         {/* At least one screen tall (minus the ~69px top bar): while a page or its data loads, the
             content is momentarily short, and the footer would otherwise flash into view and jump away. */}
@@ -86,7 +107,8 @@ export default function MainLayout() {
         <Footer />
       </div>
 
-      {hasNav && <MobileDrawer open={drawerOpen} onClose={closeDrawer} sections={sections} toggleRef={menuButtonRef} />}
+      {hasNav && <MobileDrawer open={drawerOpen} onClose={closeDrawer} sections={sections} counts={counts} toggleRef={menuButtonRef} />}
+      {paletteOpen && <CommandPalette sections={sections} signedIn={isAuthenticated} onClose={closePalette} />}
     </div>
   )
 }

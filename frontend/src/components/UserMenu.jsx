@@ -74,7 +74,7 @@ export default function UserMenu() {
           role="menu"
           aria-label={`حساب ${name}`}
           onKeyDown={onMenuKeyDown}
-          className="absolute end-0 top-full z-40 mt-2 w-60 overflow-hidden rounded-xl border border-line bg-white p-1.5 shadow-lg"
+          className="absolute end-0 top-full z-40 mt-2 w-60 overflow-hidden rounded-xl border border-line bg-surface p-1.5 shadow-lg"
         >
           <div className="border-b border-line px-3 pt-2 pb-3 sm:hidden">
             <div className="text-sm font-semibold text-ink">{name}</div>
@@ -95,7 +95,7 @@ export default function UserMenu() {
           <button
             type="button"
             role="menuitem"
-            className={`${itemClass} text-danger-700 hover:bg-danger-50 focus-visible:bg-danger-50`}
+            className={`${itemClass} text-accent-danger-700 hover:bg-danger-50 focus-visible:bg-danger-50`}
             onClick={async () => {
               setMenuOpen(false)
               await logout()

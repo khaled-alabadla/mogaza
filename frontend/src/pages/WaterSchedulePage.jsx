@@ -53,8 +53,8 @@ const byArabicName = (a, b) => a.name.localeCompare(b.name, 'ar')
 /** A compact list (icon, choice, arrow) used for the display mode and the water source. */
 function PillSelect({ label, icon: Icon, value, onChange, options }) {
   return (
-    <div className="relative flex h-[2.625rem] items-center rounded-xl bg-white shadow-[0_1px_2px_rgb(16_24_40/0.05)] ring-1 ring-line transition-shadow focus-within:ring-2 focus-within:ring-brand-500 hover:ring-gray-300">
-      <Icon className="pointer-events-none absolute start-3 h-4 w-4 text-brand-600" />
+    <div className="relative flex h-[2.625rem] items-center rounded-xl bg-surface shadow-[0_1px_2px_rgb(16_24_40/0.05)] ring-1 ring-line transition-shadow focus-within:ring-2 focus-within:ring-brand-500 hover:ring-gray-300">
+      <Icon className="pointer-events-none absolute start-3 h-4 w-4 text-accent-600" />
       <select
         aria-label={label}
         className="h-full cursor-pointer appearance-none rounded-xl bg-transparent ps-9 pe-9 text-sm font-semibold text-ink focus:outline-none"
@@ -336,7 +336,7 @@ export default function WaterSchedulePage() {
                     تصلها المياه: <span className="font-semibold">{a.days.map((d) => DAYS[d]).join(' و')}</span>
                   </p>
                   {next && (
-                    <p className={`mt-2 inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-sm font-semibold ${next.today ? 'bg-brand-600 text-white' : 'bg-gold-100 text-gold-700'}`}>
+                    <p className={`mt-2 inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-sm font-semibold ${next.today ? 'bg-brand-600 text-white' : 'bg-gold-100 text-accent-gold'}`}>
                       {next.today ? 'تصل المياه اليوم' : `الموعد القادم: ${next.text}`}
                     </p>
                   )}
@@ -366,14 +366,14 @@ export default function WaterSchedulePage() {
                 return (
                   <section key={day} aria-label={name} className={`break-inside-avoid ${isToday ? 'bg-brand-50/40 print:bg-transparent' : ''}`}>
                     <h3 className="flex items-center gap-3 px-4 pt-3.5 pb-2 sm:px-5 print:py-2">
-                      <span className={`text-base font-bold ${isToday ? 'text-brand-700' : 'text-ink'} print:text-ink`}>{name}</span>
+                      <span className={`text-base font-bold ${isToday ? 'text-accent-700' : 'text-ink'} print:text-ink`}>{name}</span>
                       {isToday && (
                         <span className="badge bg-brand-600 text-white shadow-sm print:hidden">
                           <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-gold-400" aria-hidden="true" />
                           تصل المياه اليوم
                         </span>
                       )}
-                      {isTomorrow && <span className="badge bg-gold-100 text-gold-700 print:hidden">غداً</span>}
+                      {isTomorrow && <span className="badge bg-gold-100 text-accent-gold print:hidden">غداً</span>}
                     </h3>
                     <div className="px-4 pb-4 sm:px-5">
                       {sorted.length ? (
@@ -407,14 +407,14 @@ export default function WaterSchedulePage() {
                 <li key={row.id} className={`break-inside-avoid ${isToday ? 'bg-brand-50/40 print:bg-transparent' : ''}`}>
                   <div className="flex items-center gap-2 pe-2 sm:pe-3">
                     <h3 className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-1 px-4 pt-3.5 pb-2 sm:px-5 print:py-2">
-                      <span className={`text-base font-bold ${isToday ? 'text-brand-700' : 'text-ink'} print:text-ink`}>{formatDays(row.days)}</span>
+                      <span className={`text-base font-bold ${isToday ? 'text-accent-700' : 'text-ink'} print:text-ink`}>{formatDays(row.days)}</span>
                       {isToday && (
                         <span className="badge bg-brand-600 text-white shadow-sm print:hidden">
                           <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-gold-400" aria-hidden="true" />
                           تصل المياه اليوم
                         </span>
                       )}
-                      {isTomorrow && <span className="badge bg-gold-100 text-gold-700 print:hidden">غداً</span>}
+                      {isTomorrow && <span className="badge bg-gold-100 text-accent-gold print:hidden">غداً</span>}
                     </h3>
                     {canEdit && (
                       <div className="flex shrink-0 gap-0.5 print:hidden">

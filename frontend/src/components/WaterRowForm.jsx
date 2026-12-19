@@ -87,7 +87,7 @@ export default function WaterRowForm({ row, onSubmit, onCancel }) {
                 onClick={() => toggleDay(d)}
                 aria-pressed={on}
                 className={`tap rounded-lg border px-3.5 py-2 text-sm font-semibold transition-colors ${
-                  on ? 'border-brand-600 bg-brand-600 text-white' : 'border-line bg-white text-ink hover:border-gray-300 hover:bg-gray-50'
+                  on ? 'border-brand-600 bg-brand-600 text-white' : 'border-line bg-surface text-ink hover:border-gray-300 hover:bg-gray-50'
                 }`}
               >
                 {label}

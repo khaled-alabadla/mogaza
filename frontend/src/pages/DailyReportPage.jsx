@@ -59,7 +59,7 @@ function ReportCard({ report, cardRef }) {
   const archived = toNumber(report.archived)
 
   return (
-    <div ref={cardRef} className="daily-report mx-auto w-full max-w-4xl overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-line">
+    <div ref={cardRef} className="daily-report light-scope mx-auto w-full max-w-4xl overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-line">
       <Tricolor className="flex h-1.5" />
       <header className="relative flex flex-wrap items-center gap-5 overflow-hidden bg-brand-800 px-6 py-5 text-white sm:px-8 sm:py-6">
         <div className="harlequin" aria-hidden="true" />
@@ -95,7 +95,7 @@ function ReportCard({ report, cardRef }) {
             ))}
           </tbody>
           <tfoot>
-            <tr className="border-t-2 border-brand-600/30 bg-brand-50 font-bold text-brand-800">
+            <tr className="border-t-2 border-brand-600/30 bg-brand-50 font-bold text-accent-800">
               <td className="px-5 py-3">المجموع</td>
               <td className="num px-5 py-3 text-center text-xl">{total.c}</td>
               <td className="num px-5 py-3 text-center text-xl">{total.i}</td>
@@ -106,14 +106,14 @@ function ReportCard({ report, cardRef }) {
         {(summons > 0 || archived > 0) && (
           <div className="mt-5 grid gap-3">
             {summons > 0 && (
-              <p className="rounded-xl bg-gold-100/70 px-5 py-3 text-center text-[1.05rem] font-semibold text-gold-700">
+              <p className="rounded-xl bg-gold-100/70 px-5 py-3 text-center text-[1.05rem] font-semibold text-accent-gold">
                 تم استقبال{' '}
                 <span className="font-bold tabular-nums">{counted(summons, ['استدعاء واحد', 'استدعاءين', 'استدعاءات', 'استدعاءً'])}</span> من خلال الزيارة
                 الميدانية للمواطنين
               </p>
             )}
             {archived > 0 && (
-              <p className="rounded-xl bg-brand-50 px-5 py-3 text-center text-[1.05rem] font-semibold text-brand-700">
+              <p className="rounded-xl bg-brand-50 px-5 py-3 text-center text-[1.05rem] font-semibold text-accent-700">
                 تم معالجة وأرشفة{' '}
                 <span className="font-bold tabular-nums">{counted(archived, ['مراسلة واحدة', 'مراسلتين', 'مراسلات', 'مراسلة'])}</span>
               </p>
@@ -260,7 +260,7 @@ export default function DailyReportPage() {
               {report.rows.length < 20 && (
                 <button
                   type="button"
-                  className="mt-2 text-sm font-medium text-brand-700 hover:underline"
+                  className="mt-2 text-sm font-medium text-accent-700 hover:underline"
                   onClick={() => setReport({ ...report, rows: [...report.rows, { source: '', complaints: '', inquiries: '' }] })}
                 >
                   <PlusIcon className="me-1 inline h-4 w-4" />
@@ -292,7 +292,7 @@ export default function DailyReportPage() {
             <div className="flex items-center justify-between gap-3 border-t border-line pt-4">
               <p className="text-xs text-muted">
                 {dirty ? (
-                  <span className="font-semibold text-gold-700">● تعديلات غير محفوظة</span>
+                  <span className="font-semibold text-accent-gold">● تعديلات غير محفوظة</span>
                 ) : meta ? (
                   <>
                     آخر حفظ {formatDateTime(meta.updated_at)}

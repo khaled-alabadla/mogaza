@@ -44,7 +44,7 @@ function CopyRepButton({ rep }) {
   }
   return (
     <button type="button" className="icon-action" aria-label={`نسخ بيانات ${rep.name}`} title="نسخ الاسم واللجنة ورقم الجوال" onClick={copy}>
-      {copied ? <CheckIcon className="h-[1.1rem] w-[1.1rem] text-brand-600" /> : <CopyIcon className="h-[1.1rem] w-[1.1rem]" />}
+      {copied ? <CheckIcon className="h-[1.1rem] w-[1.1rem] text-accent-600" /> : <CopyIcon className="h-[1.1rem] w-[1.1rem]" />}
     </button>
   )
 }
@@ -116,7 +116,7 @@ export default function CommitteesPage() {
         }
       >
         <div className="card overflow-hidden">
-          <div className={`hidden gap-4 border-b border-line bg-canvas px-5 py-2.5 text-xs font-semibold text-muted sm:grid ${COLUMNS}`}>
+          <div className={`hidden gap-4 border-b border-line bg-brand-50/60 px-5 py-2.5 text-xs font-semibold text-muted sm:grid ${COLUMNS}`}>
             <span>#</span>
             <span>الاسم</span>
             <span>اسم اللجنة</span>
@@ -133,7 +133,7 @@ export default function CommitteesPage() {
                   <span className="block text-sm text-muted sm:text-[0.95rem] sm:text-ink">{rep.committee}</span>
                   <span className="mt-0.5 block sm:mt-0">
                     {rep.phone ? (
-                      <a href={`tel:${rep.phone}`} className="num font-semibold text-brand-700 hover:underline">
+                      <a href={`tel:${rep.phone}`} className="num font-semibold text-accent-700 hover:underline">
                         {rep.phone}
                       </a>
                     ) : (

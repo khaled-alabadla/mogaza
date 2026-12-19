@@ -6,7 +6,7 @@ import Tricolor from './Tricolor'
  */
 export default function BrandBand({ label, className = '', children }) {
   return (
-    <section aria-label={label} className={`relative overflow-hidden rounded-2xl bg-brand-800 text-white shadow-sm ${className}`}>
+    <section aria-label={label} className={`relative overflow-hidden rounded-3xl bg-brand-800 text-white shadow-sm ${className}`}>
       <div className="harlequin" aria-hidden="true" />
       <div
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgb(15_138_71/0.45),transparent_65%)]"

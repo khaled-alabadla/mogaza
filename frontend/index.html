@@ -9,6 +9,12 @@
     <!-- the map's pictures: connect early so the first ones arrive sooner -->
     <link rel="preconnect" href="https://tile.openstreetmap.org" />
     <link rel="preconnect" href="https://server.arcgisonline.com" />
+    <!-- «الوضع الليلي» (src/utils/theme.js), before anything is drawn -->
+    <script>
+      try {
+        if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark'
+      } catch (e) {}
+    </script>
     <title>قسم المعلومات والشكاوي - بلدية غزة</title>
   </head>
   <body>

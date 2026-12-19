@@ -23,8 +23,8 @@ export default function Segmented({ options, value, onChange, label, tone = 'lig
             className={`tap flex shrink-0 items-center gap-2 rounded-lg px-4 py-1.5 text-sm font-semibold whitespace-nowrap transition-all ${
               active
                 ? dark
-                  ? 'bg-white text-brand-800 shadow-sm'
-                  : 'bg-white text-brand-700 shadow-sm ring-1 ring-black/5'
+                  ? 'bg-surface text-accent-800 shadow-sm dark:bg-gray-200'
+                  : 'bg-surface text-accent-700 shadow-sm ring-1 ring-black/5 dark:bg-gray-200'
                 : dark
                   ? 'text-white/75 hover:text-white'
                   : 'text-muted hover:text-ink'
@@ -32,7 +32,7 @@ export default function Segmented({ options, value, onChange, label, tone = 'lig
           >
             {o.label}
             {o.badge > 0 && (
-              <span className={`num min-w-5 rounded-full px-1.5 text-center text-xs leading-5 ${active ? 'bg-gold-400 text-ink' : 'bg-gold-100 text-gold-700'}`}>
+              <span className={`num min-w-5 rounded-full px-1.5 text-center text-xs leading-5 ${active ? 'bg-gold-400 text-on-gold' : 'bg-gold-100 text-accent-gold'}`}>
                 {o.badge}
               </span>
             )}

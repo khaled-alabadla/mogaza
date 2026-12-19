@@ -24,7 +24,7 @@ export default class ErrorBoundary extends Component {
     if (!this.state.failedAt) return this.props.children
     return (
       <div role="alert" className="card mx-auto my-10 max-w-md p-8 text-center">
-        <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-gold-100 text-gold-700">
+        <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-gold-100 text-accent-gold">
           <AlertIcon className="h-6 w-6" />
         </span>
         <h1 className="mt-4 text-xl font-bold text-ink">تعذر عرض الصفحة</h1>

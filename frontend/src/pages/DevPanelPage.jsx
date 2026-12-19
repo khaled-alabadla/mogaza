@@ -103,7 +103,7 @@ function CodeLogin() {
               </Field>
             ) : (
               <>
-                {info && <p className="rounded-lg bg-brand-50 px-3 py-2 text-sm text-brand-700">{info}</p>}
+                {info && <p className="rounded-lg bg-brand-50 px-3 py-2 text-sm text-accent-700">{info}</p>}
                 <Field id="dev-code" label="رمز الدخول">
                   <input
                     id="dev-code"
@@ -125,7 +125,7 @@ function CodeLogin() {
             </button>
             {sent && (
               <div className="flex justify-between text-sm">
-                <button type="button" className="text-brand-700 hover:underline" onClick={sendCode} disabled={busy}>
+                <button type="button" className="text-accent-700 hover:underline" onClick={sendCode} disabled={busy}>
                   إعادة إرسال الرمز
                 </button>
                 <button
@@ -259,13 +259,13 @@ function DevelopmentPages() {
                 disabled={field.busy}
                 onClick={() => toggle(to)}
                 className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-start ring-1 transition ${
-                  on ? 'bg-gold-100 ring-gold-400/50' : 'bg-white ring-line hover:bg-canvas'
+                  on ? 'bg-gold-100 ring-gold-400/50' : 'bg-surface ring-line hover:bg-canvas'
                 }`}
               >
-                <Icon className={`h-5 w-5 flex-none ${on ? 'text-gold-700' : 'text-muted'}`} />
+                <Icon className={`h-5 w-5 flex-none ${on ? 'text-accent-gold' : 'text-muted'}`} />
                 <span className="flex-1">
                   <span className="block text-sm font-semibold text-ink">{label}</span>
-                  <span className={`block text-xs ${on ? 'font-semibold text-gold-700' : 'text-muted'}`}>{on ? 'قيد التطوير' : 'متاحة للجميع'}</span>
+                  <span className={`block text-xs ${on ? 'font-semibold text-accent-gold' : 'text-muted'}`}>{on ? 'قيد التطوير' : 'متاحة للجميع'}</span>
                 </span>
                 <span className={`relative h-5 w-9 flex-none rounded-full transition-colors ${on ? 'bg-gold-700' : 'bg-gray-300'}`}>
                   <span className={`absolute top-0.5 h-4 w-4 rounded-full bg-white shadow transition-all ${on ? 'start-[1.15rem]' : 'start-0.5'}`} />
@@ -287,14 +287,14 @@ function ManageTab() {
       <div className="grid gap-3 sm:grid-cols-2">
         {MANAGE_LINKS.map(({ to, label, hint, icon: Icon }) => (
           <Link key={to} to={to} className="card group flex items-center gap-3 p-4 transition-colors hover:border-brand-500">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-700">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-accent-700">
               <Icon className="h-5 w-5" />
             </span>
             <span className="min-w-0 flex-1">
               <span className="block font-semibold text-ink">{label}</span>
               <span className="block text-xs text-muted">{hint}</span>
             </span>
-            <ArrowLeftIcon className="h-4 w-4 text-gray-300 transition-colors group-hover:text-brand-600" />
+            <ArrowLeftIcon className="h-4 w-4 text-gray-300 transition-colors group-hover:text-accent-600" />
           </Link>
         ))}
         <a href="/django-admin/" className="card group flex items-center gap-3 p-4 transition-colors hover:border-brand-500 sm:col-span-2">
@@ -305,7 +305,7 @@ function ManageTab() {
             <span className="block font-semibold text-ink">لوحة Django</span>
             <span className="block text-xs text-muted">الوصول المباشر لكل جداول قاعدة البيانات</span>
           </span>
-          <ExternalIcon className="h-4 w-4 text-gray-300 transition-colors group-hover:text-brand-600" />
+          <ExternalIcon className="h-4 w-4 text-gray-300 transition-colors group-hover:text-accent-600" />
         </a>
       </div>
     </div>
@@ -326,7 +326,7 @@ function Panel() {
 
   return (
     <div className="min-h-screen bg-canvas">
-      <header className="sticky top-0 z-20 border-b border-line bg-white">
+      <header className="sticky top-0 z-20 border-b border-line bg-surface">
         <div className="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4">
           <img src={logo} alt="" className="h-8 w-auto" width="18" height="32" />
           <p className="flex-1 font-bold text-ink">لوحة التحكم</p>
@@ -350,7 +350,7 @@ function Panel() {
                   onClick={() => setSearchParams({ tab: id }, { replace: true })}
                   aria-current={tab.id === id ? 'page' : undefined}
                   className={`flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm whitespace-nowrap transition-colors ${
-                    tab.id === id ? 'bg-white font-semibold text-brand-700 shadow-sm ring-1 ring-line' : 'text-muted hover:text-ink'
+                    tab.id === id ? 'bg-surface font-semibold text-accent-700 shadow-sm ring-1 ring-line' : 'text-muted hover:text-ink'
                   }`}
                 >
                   <Icon className="h-[1.1rem] w-[1.1rem]" />

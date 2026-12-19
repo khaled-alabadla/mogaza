@@ -1,5 +1,5 @@
-import { useEffect, useRef } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import logo from '../assets/logo-88.webp'
 import { ChevronIcon, CloseIcon } from './Icons'
 import Tricolor from './Tricolor'
@@ -8,12 +8,12 @@ import { useText } from '../context/ContentContext'
 const linkClass =
   (collapsed) =>
   ({ isActive }) =>
-    `tap group relative flex items-center gap-3 rounded-lg text-sm font-semibold transition-colors before:absolute before:inset-y-2 before:start-0 before:w-1 before:rounded-full ${
-      collapsed ? 'justify-center px-0 py-2.5' : 'px-3 py-2.5'
+    `tap group relative flex items-center gap-3 rounded-xl text-sm font-semibold transition-colors duration-200 ${
+      collapsed ? 'justify-center px-0 py-2.5' : 'px-3 py-2'
     } ${
       isActive
-        ? 'bg-white/10 text-white before:bg-gold-400'
-        : 'text-white/75 before:bg-transparent hover:bg-white/5 hover:text-white'
+        ? 'text-brand-800'
+        : 'text-white/75 hover:bg-white/5 hover:text-white'
     }`
 
 /** Logo + «قسم المعلومات والشكاوي / بلدية غزة» on the green panel. */
@@ -39,10 +39,36 @@ function Brand({ collapsed = false }) {
   )
 }
 
-/** The sections and their links (shared by the desktop sidebar and the mobile drawer). */
-export function SidebarNav({ sections, collapsed = false }) {
+/**
+ * The sections and their links (shared by the desktop sidebar and the mobile drawer). A white shape sits
+ * behind the open page's link and slides to the next one; `counts` ({ path: n }) says what waits where.
+ */
+export function SidebarNav({ sections, collapsed = false, counts = {} }) {
+  const navRef = useRef(null)
+  const { pathname } = useLocation()
+  const [pill, setPill] = useState(null) // { top, height } of the open page's link
+
+  useLayoutEffect(() => {
+    const link = navRef.current?.querySelector('a[aria-current="page"]')
+    setPill(link ? { top: link.offsetTop, height: link.offsetHeight } : null)
+    // a long menu on a short screen: bring the open page's link into view (the menu scrolls, not the page)
+    const box = navRef.current?.parentElement
+    if (!link || !box) return
+    const { top, bottom } = link.getBoundingClientRect()
+    const view = box.getBoundingClientRect()
+    if (bottom > view.bottom) box.scrollTop += bottom - view.bottom + 12
+    else if (top < view.top) box.scrollTop -= view.top - top + 12
+  }, [pathname, collapsed, sections])
+
   return (
-    <nav aria-label="القائمة الرئيسية" className="space-y-5">
+    <nav ref={navRef} aria-label="القائمة الرئيسية" className="relative space-y-5">
+      {pill && (
+        <span
+          aria-hidden="true"
+          className="nav-pill absolute inset-x-0 top-0 rounded-xl bg-white shadow-[0_4px_14px_-4px_rgb(0_0_0/0.35)]"
+          style={{ height: pill.height, transform: `translateY(${pill.top}px)` }}
+        />
+      )}
       {sections.map((section) => (
         <div key={section.id} role="group" aria-labelledby={`nav-${section.id}`}>
           <h2
@@ -50,7 +76,7 @@ export function SidebarNav({ sections, collapsed = false }) {
             className={
               collapsed || section.hideTitle
                 ? 'sr-only'
-                : 'mb-1.5 px-3 text-[0.7rem] font-bold tracking-wide text-white/50'
+                : 'mb-2 px-3 text-[0.7rem] font-semibold tracking-wide text-white/45'
             }
           >
             {section.title}
@@ -59,13 +85,32 @@ export function SidebarNav({ sections, collapsed = false }) {
           <ul className="space-y-0.5">
             {section.links.map(({ to, label, icon: Icon }) => (
               <li key={to}>
-                <NavLink to={to} end={to === '/' || to === '/complaints'} className={linkClass(collapsed)} title={collapsed ? label : undefined}>
+                <NavLink
+                  to={to}
+                  end={to === '/' || to === '/complaints'}
+                  className={linkClass(collapsed)}
+                  title={collapsed ? label : undefined}
+                  aria-description={counts[to] ? `${counts[to]} بانتظارك` : undefined}
+                >
                   {({ isActive }) => (
                     <>
                       <Icon
-                        className={`h-5 w-5 shrink-0 ${isActive ? 'text-gold-400' : 'text-white/60 group-hover:text-white'}`}
+                        className={`h-5 w-5 shrink-0 ${isActive ? 'text-brand-600' : 'text-white/60 group-hover:text-white'}`}
                       />
                       <span className={collapsed ? 'sr-only' : 'truncate'}>{label}</span>
+                      {counts[to] > 0 &&
+                        (collapsed ? (
+                          <span className="absolute end-3 top-2 h-2 w-2 rounded-full bg-gold-400" aria-hidden="true" />
+                        ) : (
+                          <span
+                            className={`num mr-auto min-w-6 shrink-0 rounded-full px-1.5 text-center text-xs leading-5 ${
+                              isActive ? 'bg-brand-600 text-white' : 'bg-white/10 text-white'
+                            }`}
+                            aria-hidden="true"
+                          >
+                            {counts[to]}
+                          </span>
+                        ))}
                     </>
                   )}
                 </NavLink>
@@ -79,7 +124,7 @@ export function SidebarNav({ sections, collapsed = false }) {
 }
 
 /** Desktop (lg+) sidebar on the right side (RTL start), full height, optionally collapsed to icons. */
-export default function Sidebar({ sections, collapsed, onToggleCollapsed }) {
+export default function Sidebar({ sections, counts, collapsed, onToggleCollapsed }) {
   return (
     <aside
       className={`sticky top-0 hidden h-screen shrink-0 flex-col overflow-hidden bg-brand-800 text-white shadow-[inset_1px_0_0_rgb(255_255_255/0.04)] transition-[width] duration-200 lg:flex print:hidden ${
@@ -92,7 +137,7 @@ export default function Sidebar({ sections, collapsed, onToggleCollapsed }) {
         <Brand collapsed={collapsed} />
       </div>
       <div className={`relative flex-1 overflow-y-auto py-5 ${collapsed ? 'px-2' : 'px-3'} [scrollbar-color:rgb(255_255_255/0.2)_transparent] [scrollbar-width:thin]`}>
-        <SidebarNav sections={sections} collapsed={collapsed} />
+        <SidebarNav sections={sections} counts={counts} collapsed={collapsed} />
       </div>
       <div className="relative shrink-0 border-t border-white/10 p-2">
         <button
@@ -120,7 +165,7 @@ const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1
  * Mobile / tablet off-canvas drawer sliding in from the right. The parent closes it on route change;
  * here: Escape and the backdrop close it, Tab stays inside, and the page behind does not scroll.
  */
-export function MobileDrawer({ open, onClose, sections, toggleRef }) {
+export function MobileDrawer({ open, onClose, sections, counts, toggleRef }) {
   const panelRef = useRef(null)
   const closeRef = useRef(null)
 
@@ -165,7 +210,7 @@ export function MobileDrawer({ open, onClose, sections, toggleRef }) {
 
   return (
     <div className="fixed inset-0 z-50 lg:hidden print:hidden">
-      <div className="drawer-backdrop absolute inset-0 bg-ink/50" onClick={onClose} aria-hidden="true" data-testid="drawer-backdrop" />
+      <div className="drawer-backdrop absolute inset-0 bg-black/50" onClick={onClose} aria-hidden="true" data-testid="drawer-backdrop" />
       <div
         ref={panelRef}
         id="app-drawer"
@@ -188,7 +233,7 @@ export function MobileDrawer({ open, onClose, sections, toggleRef }) {
           </button>
         </div>
         <div className="flex-1 overflow-y-auto overscroll-contain px-3 py-5">
-          <SidebarNav sections={sections} />
+          <SidebarNav sections={sections} counts={counts} />
         </div>
       </div>
     </div>

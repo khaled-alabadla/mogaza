@@ -512,7 +512,7 @@ function ToolButton({ label, title, active, onClick, children }) {
       aria-pressed={active ?? undefined}
       onClick={onClick}
       className={`flex h-9 w-9 items-center justify-center rounded-lg transition-colors ${
-        active ? 'bg-brand-600 text-white shadow-sm' : 'text-ink hover:bg-brand-50 hover:text-brand-700'
+        active ? 'bg-brand-600 text-white shadow-sm' : 'text-ink hover:bg-brand-50 hover:text-accent-700'
       }`}
     >
       {children}
@@ -1538,7 +1538,7 @@ export default function WaterMap() {
       <div className="border-b border-line px-3 py-2.5 sm:px-4">
         <MapSearch neighborhoods={neighborhoods.neighborhoods} onPick={(r) => api.current.show?.(r)} />
       </div>
-      <div className="map-shell relative isolate overflow-hidden rounded-b-xl bg-[#eef0ee]">
+      <div className="map-shell light-scope relative isolate overflow-hidden rounded-b-3xl bg-[#eef0ee]">
         {/* Leaflet lays its tiles out left-to-right */}
         <div
           ref={boxRef}
@@ -1553,7 +1553,7 @@ export default function WaterMap() {
         <div
           role="toolbar"
           aria-label="أدوات الخريطة"
-          className="absolute top-3 right-3 z-[1000] flex items-center gap-1 rounded-xl bg-white/95 p-1 shadow-md ring-1 ring-line backdrop-blur"
+          className="absolute top-3 right-3 z-[1000] flex items-center gap-1 rounded-xl bg-surface/95 p-1 shadow-md ring-1 ring-line backdrop-blur"
         >
           {TOOLS.filter((t) => ({ point: canAdd, draw: canDraw, complaint: canMarkComplaints })[t.id] ?? true).map((t, i, tools) => (
             <span key={t.id} className="contents">
@@ -1617,7 +1617,7 @@ export default function WaterMap() {
 
         {/* «قياس»: the length so far */}
         {tool === 'measure' && (
-          <div className="absolute top-[6.5rem] right-3 z-[1000] flex items-center gap-2 rounded-xl bg-white/95 px-3 py-2 text-xs shadow-md ring-1 ring-line backdrop-blur">
+          <div className="absolute top-[6.5rem] right-3 z-[1000] flex items-center gap-2 rounded-xl bg-surface/95 px-3 py-2 text-xs shadow-md ring-1 ring-line backdrop-blur">
             <RulerIcon className="h-4 w-4 text-amber-700" />
             <span className="font-semibold whitespace-nowrap text-ink">
               {measured.count >= 2 ? (
@@ -1651,7 +1651,7 @@ export default function WaterMap() {
 
         {/* «رسم»: how far the outline is, and its buttons */}
         {tool === 'draw' && (
-          <div className="absolute top-[6.5rem] right-3 z-[1000] flex items-center gap-2 rounded-xl bg-white/95 px-3 py-2 text-xs shadow-md ring-1 ring-line backdrop-blur">
+          <div className="absolute top-[6.5rem] right-3 z-[1000] flex items-center gap-2 rounded-xl bg-surface/95 px-3 py-2 text-xs shadow-md ring-1 ring-line backdrop-blur">
             <span className="font-semibold whitespace-nowrap text-ink">
               {sketchCount ? (
                 <>
@@ -1708,7 +1708,7 @@ export default function WaterMap() {
         <p
           aria-live="polite"
           className={`pointer-events-none absolute top-[3.75rem] right-3 z-[1000] rounded-lg px-3 py-1.5 text-xs font-medium shadow-sm transition-opacity duration-300 ${
-            current.soon ? 'bg-gold-100 text-gold-700 ring-1 ring-gold-400/40' : 'bg-white/95 text-muted ring-1 ring-line'
+            current.soon ? 'bg-gold-100 text-accent-gold ring-1 ring-gold-400/40' : 'bg-surface/95 text-muted ring-1 ring-line'
           } ${hintOn || current.soon ? 'opacity-100' : 'opacity-0'}`}
         >
           {current.hint}
@@ -1794,7 +1794,7 @@ export default function WaterMap() {
                   title="نسخ رقم المبنى والشارع"
                   onClick={() => copyNumbers(l)}
                   className={`me-2 flex flex-none items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold ring-1 transition-colors ${
-                    copiedId === l.id ? 'bg-brand-600 text-white ring-brand-600' : 'bg-white text-brand-700 ring-line hover:ring-brand-500'
+                    copiedId === l.id ? 'bg-brand-600 text-white ring-brand-600' : 'bg-surface text-accent-700 ring-line hover:ring-brand-500'
                   }`}
                 >
                   {copiedId === l.id ? <CheckIcon className="h-3.5 w-3.5" /> : <CopyIcon className="h-3.5 w-3.5" />}
@@ -1831,7 +1831,7 @@ export default function WaterMap() {
       <Modal open={Boolean(adding)} size="form" title="إضافة موقع من الخريطة" onClose={closeAdd} container={full ? fullRef.current : undefined}>
         {adding && (
           <>
-            <p className="mb-4 flex flex-wrap items-center gap-2 rounded-lg bg-brand-50 px-3 py-2 text-sm text-brand-700 ring-1 ring-brand-100">
+            <p className="mb-4 flex flex-wrap items-center gap-2 rounded-lg bg-brand-50 px-3 py-2 text-sm text-accent-700 ring-1 ring-brand-100">
               <PinPlusIcon className="h-4 w-4" />
               <span className="num" dir="ltr">
                 {adding.lat.toFixed(5)}, {adding.lng.toFixed(5)}

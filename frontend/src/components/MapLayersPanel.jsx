@@ -49,7 +49,7 @@ function LayerRow({ swatch, label, count, hint, checked, onChange, children }) {
   )
 }
 
-const selectClass = 'w-full rounded-lg border border-line bg-white px-2 py-1.5 text-xs font-semibold text-ink'
+const selectClass = 'w-full rounded-lg border border-line bg-surface px-2 py-1.5 text-xs font-semibold text-ink'
 
 export default function MapLayersPanel({
   open,
@@ -73,9 +73,9 @@ export default function MapLayersPanel({
         onClick={() => onOpen(true)}
         aria-label="الطبقات"
         aria-expanded="false"
-        className="flex items-center gap-2 rounded-xl bg-white/95 px-3 py-2 text-xs font-bold text-ink shadow-md ring-1 ring-line backdrop-blur hover:bg-white"
+        className="flex items-center gap-2 rounded-xl bg-surface/95 px-3 py-2 text-xs font-bold text-ink shadow-md ring-1 ring-line backdrop-blur hover:bg-surface"
       >
-        <LayersIcon className="h-4 w-4 text-brand-700" />
+        <LayersIcon className="h-4 w-4 text-accent-700" />
         الطبقات
         {toPlace > 0 && (
           <span className="num rounded-full bg-amber-100 px-1.5 text-[0.65rem] text-amber-800" title="مواقع بلا مكان على الخريطة">
@@ -92,7 +92,7 @@ export default function MapLayersPanel({
     >
       <header className="flex items-center justify-between gap-2 border-b border-line px-3.5 py-2.5">
         <h2 className="flex items-center gap-2 text-sm font-bold text-ink">
-          <LayersIcon className="h-4 w-4 text-brand-700" />
+          <LayersIcon className="h-4 w-4 text-accent-700" />
           الطبقات
         </h2>
         <button type="button" className="icon-btn h-7 w-7" aria-label="إغلاق الطبقات" onClick={() => onOpen(false)}>
@@ -126,7 +126,7 @@ export default function MapLayersPanel({
               aria-checked={base === key}
               onClick={() => onBase(key)}
               className={`group overflow-hidden rounded-xl text-[0.7rem] font-semibold ring-2 transition ${
-                base === key ? 'text-brand-700 ring-brand-600' : 'text-ink ring-transparent hover:ring-brand-100'
+                base === key ? 'text-accent-700 ring-brand-600' : 'text-ink ring-transparent hover:ring-brand-100'
               }`}
             >
               <span className="block h-11 w-full" style={{ background: PREVIEWS[key] }} />

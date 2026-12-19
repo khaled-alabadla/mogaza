@@ -103,7 +103,7 @@ function PressingCard({ item, terms, canEdit, onConfirm, onDelete }) {
             </h3>
             {category && <span className="badge bg-canvas text-ink ring-1 ring-line">{category}</span>}
             <span
-              className={`badge ${confirmed ? 'bg-brand-50 text-brand-700 ring-1 ring-brand-100' : 'bg-danger-50 text-danger-700 ring-1 ring-danger-100'}`}
+              className={`badge ${confirmed ? 'bg-brand-50 text-accent-700 ring-1 ring-brand-100' : 'bg-danger-50 text-accent-danger-700 ring-1 ring-danger-100'}`}
             >
               {confirmed ? 'تم التأكيد' : 'بانتظار التأكيد'}
             </span>
@@ -114,7 +114,7 @@ function PressingCard({ item, terms, canEdit, onConfirm, onDelete }) {
           </p>
         </div>
         {canEdit && (
-          <button type="button" className="icon-action icon-action-danger -mt-1 -me-1" aria-label={`حذف الشكوى ${number}`} title="حذف" onClick={() => onDelete(item)}>
+          <button type="button" className="row-actions icon-action icon-action-danger -mt-1 -me-1" aria-label={`حذف الشكوى ${number}`} title="حذف" onClick={() => onDelete(item)}>
             <TrashIcon className="h-[1.1rem] w-[1.1rem]" />
           </button>
         )}
@@ -126,7 +126,7 @@ function PressingCard({ item, terms, canEdit, onConfirm, onDelete }) {
 
       <div className="mt-3 flex flex-wrap justify-end gap-2">
         <button type="button" className="btn btn-secondary py-2" onClick={copy}>
-          {copied ? <CheckIcon className="h-4 w-4 text-brand-600" /> : <CopyIcon className="h-4 w-4" />}
+          {copied ? <CheckIcon className="h-4 w-4 text-accent-600" /> : <CopyIcon className="h-4 w-4" />}
           {copied ? 'تم النسخ' : 'نسخ النص'}
         </button>
         {canEdit && (
@@ -226,7 +226,7 @@ export default function PressingComplaintsPage() {
           />
         }
       >
-        <ul className="stagger space-y-2.5">
+        <ul className="stagger space-y-3">
           {data.results.map((item) => (
             <PressingCard key={item.id} item={item} terms={terms} canEdit={canEdit} onConfirm={confirm} onDelete={deletion.ask} />
           ))}

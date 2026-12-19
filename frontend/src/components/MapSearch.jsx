@@ -176,7 +176,7 @@ const ICONS = { location: PinPlusIcon, neighborhood: HomeIcon, place: MapIcon, b
 function KindIcon({ kind }) {
   const Icon = ICONS[kind]
   return (
-    <span className="flex h-7 w-7 flex-none items-center justify-center rounded-full bg-brand-50 text-brand-700">
+    <span className="flex h-7 w-7 flex-none items-center justify-center rounded-full bg-brand-50 text-accent-700">
       <Icon className="h-3.5 w-3.5" />
     </span>
   )
@@ -272,7 +272,7 @@ export default function MapSearch({ neighborhoods, onPick }) {
           id="map-search-list"
           role="listbox"
           aria-label="نتائج البحث"
-          className="absolute inset-x-0 top-full z-[1100] mt-1.5 max-h-[22rem] overflow-y-auto rounded-xl bg-white py-1.5 shadow-lg ring-1 ring-line"
+          className="absolute inset-x-0 top-full z-[1100] mt-1.5 max-h-[22rem] overflow-y-auto rounded-xl bg-surface py-1.5 shadow-lg ring-1 ring-line"
         >
           {/* one list: the site's locations first, then the neighborhoods, then the city's places */}
           {flat.map((r, index) => (
@@ -298,7 +298,7 @@ export default function MapSearch({ neighborhoods, onPick }) {
               لا يوجد مبنى رقم <span className="num">{building.building}</span> في شارع <span className="num">{building.street}</span>.
             </p>
           )}
-          {building.status === 'error' && <p className="px-3 py-2 text-xs text-danger-600">{building.message}</p>}
+          {building.status === 'error' && <p className="px-3 py-2 text-xs text-accent-danger-600">{building.message}</p>}
           {loading && <p className="px-3 py-2 text-xs text-muted">جارٍ تحميل أماكن المدينة…</p>}
           {!flat.length && !loading && building.status === 'idle' && <p className="px-3 py-3 text-sm text-muted">لا توجد نتائج داخل مدينة غزة.</p>}
         </div>

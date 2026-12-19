@@ -71,12 +71,18 @@ describe('UrgentComplaintsPage', () => {
     expect(await screen.findByText('انقطاع مياه')).toBeInTheDocument()
     expect(urgentApi.list.mock.calls[0][0]).toMatchObject({ status: 'unresolved', page: 1 })
     expect(screen.getByRole('tab', { name: /لم يتم الحل/ })).toHaveAttribute('aria-selected', 'true')
-    expect(screen.getByText('منذ 8 أيام')).toBeInTheDocument()
-    // every field is shown in the card (the number too); no «سُجّلت … بواسطة» line
-    for (const label of ['رقم الشكوى', 'اسم مقدم الشكوى', 'نوع الشكوى', 'رقم الجوال', 'مقدمة منذ', 'العنوان']) {
-      expect(screen.getByText(label)).toBeInTheDocument()
+    // the card: number, type, age, who and where
+    for (const text of ['12345', 'منذ 8 أيام', 'أحمد علي', '0599123456', 'عاجل جداً']) {
+      expect(screen.getByText(text)).toBeInTheDocument()
     }
-    expect(screen.getByText('12345')).toBeInTheDocument()
+    // a click on it shows every field beside the list; no «سُجّلت … بواسطة» line
+    await userEvent.click(screen.getByRole('button', { name: 'انقطاع مياه' }))
+    const panel = screen.getByRole('dialog', { name: 'شكوى رقم 12345' })
+    for (const label of ['رقم الشكوى', 'اسم مقدم الشكوى', 'نوع الشكوى', 'رقم الجوال', 'مقدمة منذ', 'العنوان']) {
+      expect(within(panel).getByText(label)).toBeInTheDocument()
+    }
+    await userEvent.click(within(panel).getByRole('button', { name: 'إغلاق' }))
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
     expect(screen.queryByText(/سُجّلت/)).not.toBeInTheDocument()
     expect(screen.getByRole('link', { name: /تصدير Excel/ })).toHaveAttribute('href', '/api/urgent-complaints/export/?status=unresolved')
     await userEvent.click(screen.getByRole('tab', { name: 'الكل' }))

@@ -72,7 +72,7 @@ function Phone({ number }) {
     <span className="mx-0.5 inline-flex items-center gap-1 align-middle whitespace-nowrap">
       <a
         href={`tel:${number}`}
-        className="num inline-block rounded-md bg-white px-1.5 font-semibold leading-7 text-brand-700 ring-1 ring-brand-100 transition-colors hover:bg-brand-50"
+        className="num inline-block rounded-md bg-surface px-1.5 font-semibold leading-7 text-accent-700 ring-1 ring-brand-100 transition-colors hover:bg-brand-50"
       >
         {number}
       </a>
@@ -81,9 +81,9 @@ function Phone({ number }) {
         onClick={copy}
         aria-label={label}
         title={label}
-        className="inline-flex h-7 w-7 items-center justify-center rounded-md text-muted transition-colors hover:bg-brand-50 hover:text-brand-700"
+        className="inline-flex h-7 w-7 items-center justify-center rounded-md text-muted transition-colors hover:bg-brand-50 hover:text-accent-700"
       >
-        {copied ? <CheckIcon className="h-4 w-4 text-brand-600" /> : <CopyIcon className="h-4 w-4" />}
+        {copied ? <CheckIcon className="h-4 w-4 text-accent-600" /> : <CopyIcon className="h-4 w-4" />}
       </button>
     </span>
   )
@@ -145,7 +145,7 @@ function CopyButton({ text }) {
     <button
       type="button"
       onClick={copy}
-      className="tap inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium text-brand-700 transition-colors hover:bg-brand-50"
+      className="tap inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium text-accent-700 transition-colors hover:bg-brand-50"
     >
       {copied ? <CheckIcon className="h-4 w-4" /> : <CopyIcon className="h-4 w-4" />}
       {copied ? 'تم النسخ' : 'نسخ النص'}
@@ -169,7 +169,7 @@ function CircularCard({ circular: c, terms, canEdit, onEdit, onDelete, focused }
       <div className="flex items-start gap-3.5 p-4 sm:p-5">
         <span
           className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ring-1 ${
-            c.pinned ? 'bg-gold-100 text-gold-700 ring-gold-400/40' : 'bg-brand-50 text-brand-700 ring-brand-100'
+            c.pinned ? 'bg-gold-100 text-accent-gold ring-gold-400/40' : 'bg-brand-50 text-accent-700 ring-brand-100'
           }`}
           aria-hidden="true"
         >
@@ -177,10 +177,10 @@ function CircularCard({ circular: c, terms, canEdit, onEdit, onDelete, focused }
         </span>
         <h2 className="flex min-w-0 flex-1 flex-wrap items-center gap-2 self-center text-[1.05rem] leading-snug font-bold text-ink">
           <Highlight text={c.title} terms={terms} />
-          {c.pinned && <span className="badge bg-gold-100 text-gold-700">مثبّت</span>}
+          {c.pinned && <span className="badge bg-gold-100 text-accent-gold">مثبّت</span>}
         </h2>
         {canEdit && (
-          <div className="-mt-1 -me-1 flex shrink-0 gap-0.5">
+          <div className="row-actions -mt-1 -me-1 flex shrink-0 gap-0.5">
             <button type="button" className="icon-action" aria-label={`تعديل ${c.title}`} title="تعديل" onClick={onEdit}>
               <EditIcon className="h-[1.1rem] w-[1.1rem]" />
             </button>
@@ -197,7 +197,7 @@ function CircularCard({ circular: c, terms, canEdit, onEdit, onDelete, focused }
             type="button"
             onClick={() => setExpanded((e) => !e)}
             aria-expanded={expanded}
-            className="mt-1 inline-flex items-center gap-1 text-sm font-semibold text-brand-700 hover:underline"
+            className="mt-1 inline-flex items-center gap-1 text-sm font-semibold text-accent-700 hover:underline"
           >
             {expanded ? 'عرض أقل' : 'عرض النص كاملاً'}
             <ChevronDownIcon className={`h-4 w-4 transition-transform ${expanded ? 'rotate-180' : ''}`} />
@@ -221,7 +221,7 @@ function GroupTitle({ icon: Icon, children, count }) {
     <h3 className="mb-2.5 flex items-center gap-2 text-sm font-bold text-muted">
       <Icon className="h-4 w-4" />
       {children}
-      <span className="num rounded-full bg-white px-2 text-xs leading-5 ring-1 ring-line">{count}</span>
+      <span className="num rounded-full bg-surface px-2 text-xs leading-5 ring-1 ring-line">{count}</span>
     </h3>
   )
 }

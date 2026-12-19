@@ -60,7 +60,7 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="grid min-h-screen lg:grid-cols-2">
+    <div className="light-scope grid min-h-screen lg:grid-cols-2">
       {/* Identity panel with the dedication "أثرٌ جميل ... قبل الرحيل" */}
       <aside className="relative flex flex-col items-center justify-center overflow-hidden bg-brand-800 px-6 py-10 text-white lg:py-10">
         <div className="harlequin" aria-hidden="true" />
@@ -104,7 +104,7 @@ export default function LoginPage() {
           <form
             onSubmit={handleSubmit}
             noValidate
-            className="login-card overflow-hidden rounded-3xl bg-white shadow-xl ring-1 shadow-brand-800/5 ring-line"
+            className="login-card overflow-hidden rounded-3xl bg-surface shadow-xl ring-1 shadow-brand-800/5 ring-line"
           >
             <Tricolor />
 
@@ -181,7 +181,7 @@ export default function LoginPage() {
 
           {publicSearch && (
             <p className="mt-5 text-center text-sm">
-              <button type="button" className="font-medium text-brand-700 hover:underline" onClick={() => navigate('/search')}>
+              <button type="button" className="font-medium text-accent-700 hover:underline" onClick={() => navigate('/search')}>
                 البحث بدون تسجيل دخول
               </button>
             </p>

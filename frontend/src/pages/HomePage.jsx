@@ -174,28 +174,27 @@ function CountUp({ value }) {
 
 /**
  * One status box (they all look alike, whatever their state): an icon, a label, then either the figure
- * waiting (a coloured stripe on top: red for the urgent complaints, gold for the rest) or a green ✓
- * when nothing waits. Links to its page.
+ * waiting (only the urgent complaints get a red stripe on top) or a green ✓ when nothing waits. Links to its page.
  */
 function StatusTile({ to, icon: Icon, label, value, text, hint, tone, calm, calmText }) {
   const tones = {
-    danger: { tile: 'bg-danger-50 text-danger-700', stripe: 'bg-danger-600', text: 'text-danger-700' },
-    gold: { tile: 'bg-gold-100 text-gold-700', stripe: 'bg-gold-400', text: 'text-gold-700' },
+    danger: { tile: 'bg-danger-50 text-accent-danger-700', stripe: 'bg-danger-600', text: 'text-accent-danger-700' },
+    gold: { tile: 'bg-gold-100 text-accent-gold', text: 'text-accent-gold' },
   }
   const look = tones[tone]
   return (
-    <Link to={to} className="card card-lift group relative flex flex-col gap-3 overflow-hidden p-4 sm:p-5">
-      {!calm && <span className={`absolute inset-x-0 top-0 h-1 ${look.stripe}`} aria-hidden="true" />}
+    <Link to={to} className="card card-lift group relative flex flex-col gap-4 overflow-hidden p-4 sm:p-6">
+      {!calm && look.stripe && <span className={`absolute inset-x-0 top-0 h-1 ${look.stripe}`} aria-hidden="true" />}
       <div className="flex items-center justify-between gap-2">
-        <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${calm ? 'bg-brand-50 text-brand-700' : look.tile}`}>
+        <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl ${calm ? 'bg-brand-50 text-accent-700' : look.tile}`}>
           {calm ? <CheckIcon className="h-5 w-5" /> : <Icon className="h-5 w-5" />}
         </span>
-        <ArrowLeftIcon className="h-4 w-4 shrink-0 text-gray-300 transition-transform group-hover:-translate-x-1 group-hover:text-brand-600" />
+        <ArrowLeftIcon className="h-4 w-4 shrink-0 text-gray-300 transition-transform group-hover:-translate-x-1 group-hover:text-accent-600" />
       </div>
       <div className="flex flex-1 flex-col">
         <p className="text-xs font-semibold text-muted sm:text-sm">{label}</p>
         {calm ? (
-          <p className="mt-1 text-base font-bold text-brand-700 sm:text-lg">{calmText}</p>
+          <p className="mt-1 text-base font-bold text-accent-700 sm:text-lg">{calmText}</p>
         ) : text ? (
           <p className={`mt-1 text-base font-bold sm:text-lg ${look.text}`}>{text}</p>
         ) : (
@@ -213,7 +212,7 @@ function StatusTile({ to, icon: Icon, label, value, text, hint, tone, calm, calm
 function Attention({ items }) {
   const ordered = [...items.filter((i) => !i.calm), ...items.filter((i) => i.calm)]
   return (
-    <section aria-label="يحتاج انتباهك" className={`stagger grid auto-rows-fr gap-3 ${TILE_COLUMNS[Math.min(ordered.length, 4)]}`}>
+    <section aria-label="يحتاج انتباهك" className={`stagger grid auto-rows-fr gap-3 sm:gap-5 ${TILE_COLUMNS[Math.min(ordered.length, 4)]}`}>
       {ordered.map((t) => (
         <StatusTile key={t.to} {...t} />
       ))}
@@ -225,19 +224,19 @@ function Attention({ items }) {
 function Panel({ icon: Icon, title, badge, tools, to, linkLabel = 'عرض الكل', children, className = '' }) {
   return (
     <section className={`card flex flex-col overflow-hidden ${className}`} aria-label={title}>
-      <header className="flex flex-wrap items-center gap-x-2.5 gap-y-2 border-b border-line px-4 py-3 sm:px-5">
-        <Icon className="h-5 w-5 text-brand-600" />
+      <header className="flex flex-wrap items-center gap-x-2.5 gap-y-2 px-4 pt-4 sm:px-6 sm:pt-5">
+        <Icon className="h-5 w-5 text-accent-600" />
         <h2 className="font-bold text-ink">{title}</h2>
         {badge}
         {tools}
         {to && (
-          <Link to={to} className="ms-auto inline-flex items-center gap-1 text-sm font-medium text-brand-700 hover:underline">
+          <Link to={to} className="ms-auto inline-flex items-center gap-1 text-sm font-medium text-accent-700 hover:underline">
             {linkLabel}
             <ArrowLeftIcon className="h-3.5 w-3.5" />
           </Link>
         )}
       </header>
-      <div className="flex-1 p-4 sm:p-5">{children}</div>
+      <div className="flex-1 p-4 sm:px-6 sm:pt-4 sm:pb-6">{children}</div>
     </section>
   )
 }
@@ -257,7 +256,7 @@ function WaterPanel({ water, className }) {
     <Panel
       icon={DropIcon}
       title={when === 'tomorrow' ? 'تصل المياه غداً' : 'تصل المياه اليوم'}
-      badge={<span className="badge bg-brand-50 text-brand-700">{day.display}</span>}
+      badge={<span className="badge bg-brand-50 text-accent-700">{day.display}</span>}
       to="/water"
       linkLabel="الجدول كاملاً"
       className={className}
@@ -293,12 +292,12 @@ function WaterPanel({ water, className }) {
             ))}
           </ul>
           {hiddenOnPhone && (
-            <button type="button" onClick={() => setExpanded(true)} className="mt-2 text-sm font-medium text-brand-700 hover:underline sm:hidden">
+            <button type="button" onClick={() => setExpanded(true)} className="mt-2 text-sm font-medium text-accent-700 hover:underline sm:hidden">
               عرض كل المناطق (<span className="num">{sorted.length}</span>)
             </button>
           )}
           {more > 0 && (
-            <Link to="/water" className={`mt-3 text-sm font-medium text-brand-700 hover:underline ${hiddenOnPhone ? 'hidden sm:inline-block' : 'inline-block'}`}>
+            <Link to="/water" className={`mt-3 text-sm font-medium text-accent-700 hover:underline ${hiddenOnPhone ? 'hidden sm:inline-block' : 'inline-block'}`}>
               و<span className="num">{more}</span> مناطق أخرى في الجدول…
             </Link>
           )}
@@ -330,12 +329,12 @@ function CircularsPanel({ circulars, className }) {
               {/* opens the circulars page on this circular */}
               <Link to={`/circulars?open=${c.id}`} className="group flex items-start gap-2.5">
                 {c.pinned ? (
-                  <PinIcon className="mt-0.5 h-4 w-4 shrink-0 text-gold-700" />
+                  <PinIcon className="mt-0.5 h-4 w-4 shrink-0 text-accent-gold" />
                 ) : (
                   <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-500" aria-hidden="true" />
                 )}
                 <span className="min-w-0">
-                  <span className="block font-semibold leading-snug text-ink group-hover:text-brand-700">{c.title}</span>
+                  <span className="block font-semibold leading-snug text-ink group-hover:text-accent-700">{c.title}</span>
                   <span className="mt-0.5 block text-xs text-muted">{daysAgo(c.updated_at)}</span>
                 </span>
               </Link>
@@ -396,22 +395,21 @@ function CitizenTips({ tips }) {
     <Link
       to="/guide?tab=citizens"
       aria-label="نصائح للتعامل مع المواطن، افتح «التعامل مع المواطن» في دليل القسم"
-      className="card card-lift group relative block overflow-hidden p-4 sm:p-5"
+      className="card card-lift group relative block overflow-hidden p-4 sm:p-6"
     >
-      <span className="absolute inset-y-0 start-0 w-1 bg-brand-500" aria-hidden="true" />
       <h2 className="flex items-center gap-2 font-bold text-ink">
-        <BulbIcon className="h-5 w-5 text-brand-600" />
+        <BulbIcon className="h-5 w-5 text-accent-600" />
         نصائح للتعامل مع المواطن
       </h2>
       <ul className="mt-3 grid gap-x-6 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
         {tips.slice(0, TIPS_SHOWN).map((tip) => (
           <li key={tip} className="flex items-start gap-2 text-sm leading-6 text-ink">
-            <CheckIcon className="mt-1 h-4 w-4 shrink-0 text-brand-600" />
+            <CheckIcon className="mt-1 h-4 w-4 shrink-0 text-accent-600" />
             {tip}
           </li>
         ))}
       </ul>
-      <span className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-brand-700 group-hover:underline">
+      <span className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-accent-700 group-hover:underline">
         المزيد في دليل القسم
         <ArrowLeftIcon className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-1" />
       </span>
@@ -423,18 +421,18 @@ function CitizenTips({ tips }) {
 function HomeSkeleton() {
   const bar = (className) => <span className={`skeleton block rounded-md ${className}`} />
   return (
-    <div role="status" aria-live="polite" className="space-y-7">
+    <div role="status" aria-live="polite" className="space-y-6 sm:space-y-8">
       <span className="sr-only">جارٍ تحميل ملخص اليوم…</span>
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4" aria-hidden="true">
+      <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4" aria-hidden="true">
         {[0, 1, 2, 3].map((i) => (
-          <div key={i} className="card space-y-3 p-4 sm:p-5">
-            {bar('h-10 w-10 rounded-xl')}
+          <div key={i} className="card space-y-4 p-4 sm:p-6">
+            {bar('h-11 w-11 rounded-2xl')}
             {bar('h-3 w-24')}
             {bar('h-6 w-12')}
           </div>
         ))}
       </div>
-      <div className="grid gap-4 lg:grid-cols-3" aria-hidden="true">
+      <div className="grid gap-5 lg:grid-cols-3" aria-hidden="true">
         <div className="card space-y-3 p-5 lg:col-span-2">
           {bar('h-4 w-40')}
           {[0, 1, 2, 3, 4].map((i) => (
@@ -516,7 +514,7 @@ export default function HomePage() {
   else if (data || error) summary = 'أهلاً بك في قسم المعلومات والشكاوي.'
 
   return (
-    <div className="space-y-7">
+    <div className="space-y-6 sm:space-y-8">
       <WelcomeBand name={name} summary={summary} loadedAt={loadedAt} now={now} error={error && Boolean(data)} />
 
       {!data && error ? (
@@ -543,7 +541,7 @@ export default function HomePage() {
 
           {/* water and circulars side by side, the same height; the citizen tips across the page below */}
           {(data.water || data.circulars) && (
-            <div className="grid gap-4 lg:grid-cols-3">
+            <div className="stagger grid gap-5 lg:grid-cols-3">
               {data.water && <WaterPanel water={data.water} className={data.circulars ? 'lg:col-span-2' : 'lg:col-span-3'} />}
               {data.circulars && <CircularsPanel circulars={data.circulars} className={data.water ? '' : 'lg:col-span-3'} />}
             </div>

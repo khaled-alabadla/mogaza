@@ -34,7 +34,7 @@ export default function Pagination({ page, pageSize, count, onChange }) {
               aria-current={p === page ? 'page' : undefined}
               aria-label={`صفحة ${p}`}
               className={`num tap hidden h-10 min-w-10 rounded-lg px-2 text-sm font-semibold transition-colors sm:inline-block ${
-                p === page ? 'bg-brand-600 text-white shadow-sm' : 'text-ink hover:bg-white hover:ring-1 hover:ring-line'
+                p === page ? 'bg-brand-600 text-white shadow-sm' : 'text-ink hover:bg-surface hover:ring-1 hover:ring-line'
               }`}
             >
               {p}

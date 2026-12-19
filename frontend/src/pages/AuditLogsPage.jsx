@@ -15,12 +15,12 @@ const PAGE_SIZE = 25
 
 // tone: the label pill; dot: the timeline marker
 const ACTIONS = {
-  CREATE: { label: 'إضافة', tone: 'bg-brand-50 text-brand-700', dot: 'bg-brand-600 text-white', icon: PlusIcon },
-  UPDATE: { label: 'تعديل', tone: 'bg-gold-100 text-gold-700', dot: 'bg-gold-400 text-ink', icon: EditIcon },
-  DELETE: { label: 'حذف', tone: 'bg-danger-50 text-danger-700', dot: 'bg-danger-600 text-white', icon: TrashIcon },
-  RESTORE: { label: 'استعادة', tone: 'bg-brand-50 text-brand-700', dot: 'bg-brand-100 text-brand-700', icon: RestoreIcon },
+  CREATE: { label: 'إضافة', tone: 'bg-brand-50 text-accent-700', dot: 'bg-brand-600 text-white', icon: PlusIcon },
+  UPDATE: { label: 'تعديل', tone: 'bg-gold-100 text-accent-gold', dot: 'bg-gold-400 text-on-gold', icon: EditIcon },
+  DELETE: { label: 'حذف', tone: 'bg-danger-50 text-accent-danger-700', dot: 'bg-danger-600 text-white', icon: TrashIcon },
+  RESTORE: { label: 'استعادة', tone: 'bg-brand-50 text-accent-700', dot: 'bg-brand-100 text-accent-700', icon: RestoreIcon },
   LOGIN: { label: 'تسجيل دخول', tone: 'bg-gray-100 text-muted', dot: 'bg-gray-100 text-muted', icon: UserIcon },
-  LOGIN_FAILED: { label: 'دخول فاشل', tone: 'bg-danger-50 text-danger-700', dot: 'bg-danger-50 text-danger-700', icon: LockIcon },
+  LOGIN_FAILED: { label: 'دخول فاشل', tone: 'bg-danger-50 text-accent-danger-700', dot: 'bg-danger-50 text-accent-danger-700', icon: LockIcon },
   LOGOUT: { label: 'تسجيل خروج', tone: 'bg-gray-100 text-muted', dot: 'bg-gray-100 text-muted', icon: LogoutIcon },
   IMPORT: { label: 'استيراد', tone: 'bg-gray-100 text-muted', dot: 'bg-gray-100 text-muted', icon: DownloadIcon },
 }
@@ -105,9 +105,9 @@ function Changes({ before, after }) {
           <dd className="text-ink">
             {before && after ? (
               <>
-                <span className="text-danger-700 line-through decoration-1">{show(before[k])}</span>
+                <span className="text-accent-danger-700 line-through decoration-1">{show(before[k])}</span>
                 {' ← '}
-                <span className="font-semibold text-brand-700">{show(after[k])}</span>
+                <span className="font-semibold text-accent-700">{show(after[k])}</span>
               </>
             ) : (
               show((after || before)[k])

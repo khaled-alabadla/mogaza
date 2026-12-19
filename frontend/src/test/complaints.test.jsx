@@ -103,13 +103,20 @@ describe('ComplaintsPage («الشكاوى»)', () => {
     expect(screen.getByRole('heading', { name: 'الشكاوى' })).toBeInTheDocument()
     expect(screen.queryByRole('tab', { name: 'الاستفسارات' })).not.toBeInTheDocument() // no more kind tabs
     expect(complaintsApi.list.mock.calls[0][0]).toMatchObject({ kind: 'complaint', upload: 'pending', page: 1 })
-    for (const text of ['محمد أحمد', '401234567', '0599123456', '5A', 'واتساب']) {
+    // the card: who, where, and the start of the text
+    for (const text of ['محمد أحمد', '0599123456', 'منطقة قديمة', 'بيانات صاحب الشكوى مخفية', /السطر الأول/]) {
       expect(screen.getByText(text)).toBeInTheDocument()
     }
-    expect(screen.getByText('منطقة قديمة')).toBeInTheDocument()
-    expect(screen.getByText('بيانات صاحب الشكوى مخفية')).toBeInTheDocument()
-    expect(screen.queryByText('اشتراك')).not.toBeInTheDocument() // empty fields are not listed
-    expect(screen.getByText(/السطر الأول/)).toBeInTheDocument()
+    expect(screen.queryByText('401234567')).not.toBeInTheDocument()
+    // a click on it: everything, beside the list
+    await userEvent.click(screen.getByRole('button', { name: 'انقطاع مياه' }))
+    const panel = screen.getByRole('dialog', { name: 'انقطاع مياه' })
+    for (const text of ['محمد أحمد', '401234567', '0599123456', '5A', 'واتساب', 'منطقة قديمة', /السطر الأول/, /بواسطة محرر/]) {
+      expect(within(panel).getByText(text)).toBeInTheDocument()
+    }
+    expect(within(panel).queryByText('اشتراك')).not.toBeInTheDocument() // empty fields are not listed
+    expect(within(panel).getByRole('button', { name: 'تم الرفع' })).toBeInTheDocument()
+    await userEvent.keyboard('{Escape}')
     // adding is its own page: the list only links to it
     expect(screen.getAllByRole('link', { name: /إضافة شكوى/ })[0]).toHaveAttribute('href', '/complaints/new')
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
@@ -238,7 +245,6 @@ describe('InquiriesPage («الاستفسارات»)', () => {
     complaintsApi.update.mockResolvedValue({})
     renderAt(<InquiriesPage />)
     expect(await screen.findByText('حي قديم')).toBeInTheDocument() // the card shows the stored name
-    expect(screen.getByText('تطبيق البلدية')).toBeInTheDocument()
     await userEvent.click(screen.getByRole('button', { name: /تعديل/ }))
     const dialog = screen.getByRole('dialog')
     const area = await within(dialog).findByLabelText(/^الحي/)

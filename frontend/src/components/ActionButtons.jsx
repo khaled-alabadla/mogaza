@@ -38,7 +38,7 @@ function IconAction({ label, icon: Icon, danger, onClick }) {
 export function RecordCardActions({ record, canEdit, deletedView, canRestore, onEdit, onDelete, onRestore }) {
   if (deletedView ? !canRestore : !canEdit) return null
   return (
-    <div className="flex shrink-0 gap-0.5 print:hidden">
+    <div className={`flex shrink-0 gap-0.5 print:hidden ${deletedView ? '' : 'row-actions'}`}>
       {deletedView ? (
         <IconButton variant="btn-secondary" icon={RestoreIcon} onClick={() => onRestore(record)}>
           استعادة

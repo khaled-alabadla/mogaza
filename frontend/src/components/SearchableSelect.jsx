@@ -115,7 +115,7 @@ export default function SearchableSelect({ id, value, options, onChange, placeho
           ref={listRef}
           id={listId}
           role="listbox"
-          className="absolute inset-x-0 top-full z-20 mt-1 max-h-60 overflow-y-auto rounded-xl border border-line bg-white p-1 shadow-lg"
+          className="absolute inset-x-0 top-full z-20 mt-1 max-h-60 overflow-y-auto rounded-xl border border-line bg-surface p-1 shadow-lg"
         >
           {matches.length ? (
             matches.map((o, i) => (
@@ -129,7 +129,7 @@ export default function SearchableSelect({ id, value, options, onChange, placeho
                 onClick={() => pick(o)}
                 onMouseEnter={() => setActive(i)}
                 className={`cursor-pointer rounded-lg px-3 py-2 text-sm ${
-                  i === active ? 'bg-brand-50 text-brand-700' : 'text-ink'
+                  i === active ? 'bg-brand-50 text-accent-700' : 'text-ink'
                 } ${o === selected ? 'font-bold' : ''}`}
               >
                 {o.label}

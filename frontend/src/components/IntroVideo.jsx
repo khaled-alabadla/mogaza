@@ -48,7 +48,7 @@ export function IntroVideoButton({ className = '' }) {
       <button
         type="button"
         onClick={video.open}
-        className={`inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-brand-700 shadow-sm ring-1 ring-brand-100 transition hover:bg-brand-50 ${className}`}
+        className={`inline-flex items-center gap-2 rounded-full bg-surface px-4 py-2 text-sm font-semibold text-accent-700 shadow-sm ring-1 ring-brand-100 transition hover:bg-brand-50 ${className}`}
       >
         <span className="flex h-6 w-6 items-center justify-center rounded-full bg-brand-600 text-white">
           <PlayIcon className="h-3.5 w-3.5" />
@@ -69,7 +69,7 @@ export function IntroVideoCard({ className = '' }) {
       <button
         type="button"
         onClick={video.open}
-        className={`group flex w-full items-center gap-4 overflow-hidden rounded-2xl bg-gradient-to-l from-brand-800 to-brand-600 p-4 text-start text-white shadow-sm ring-1 ring-brand-700/30 transition hover:shadow-md sm:p-5 ${className}`}
+        className={`group flex w-full items-center gap-4 overflow-hidden rounded-3xl bg-gradient-to-l from-brand-800 to-brand-600 p-4 text-start text-white shadow-sm ring-1 ring-brand-700/30 transition hover:shadow-md sm:p-5 ${className}`}
       >
         <span className="flex h-14 w-14 flex-none items-center justify-center rounded-full bg-white text-brand-700 shadow-lg ring-4 ring-gold-400/60 transition group-hover:scale-105">
           <PlayIcon className="h-6 w-6 translate-x-[-1px]" />

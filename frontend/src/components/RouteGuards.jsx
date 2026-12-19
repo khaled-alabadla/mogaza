@@ -11,7 +11,7 @@ import { firstAllowedPath } from './navLinks'
 export function NoAccess() {
   return (
     <div className="card mx-auto max-w-md p-8 text-center">
-      <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-gold-100 text-gold-700">
+      <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-gold-100 text-accent-gold">
         <ShieldIcon className="h-6 w-6" />
       </span>
       <h1 className="mt-4 text-xl font-bold text-ink">لا تملك صلاحية</h1>
@@ -26,7 +26,7 @@ export function UnderDevelopment() {
     <div className="page-enter flex min-h-[60vh] items-center justify-center px-4">
       <div className="card relative w-full max-w-lg overflow-hidden p-10 text-center">
         <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-l from-brand-600 via-gold-400 to-brand-600" aria-hidden="true" />
-        <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-brand-50 text-brand-700 ring-8 ring-brand-50/50">
+        <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-brand-50 text-accent-700 ring-8 ring-brand-50/50">
           <ToolsIcon className="h-8 w-8" />
         </span>
         <h1 className="mt-6 text-2xl font-bold text-ink">الصفحة قيد التطوير</h1>
@@ -44,7 +44,7 @@ export function UnderDevelopment() {
 /** The developer's view of such a page: a strip says only he sees it. */
 function DevelopmentNotice() {
   return (
-    <p className="mb-4 flex items-center gap-2 rounded-xl bg-gold-100 px-4 py-2.5 text-sm font-semibold text-gold-700 ring-1 ring-gold-400/40">
+    <p className="mb-4 flex items-center gap-2 rounded-xl bg-gold-100 px-4 py-2.5 text-sm font-semibold text-accent-gold ring-1 ring-gold-400/40">
       <ToolsIcon className="h-4 w-4 flex-none" />
       هذه الصفحة «قيد التطوير»: تظهر لك فقط، وبقية المستخدمين يرون شاشة «قيد التطوير».
     </p>

@@ -100,7 +100,6 @@ export const CONTENT_GROUPS = [
   {
     title: 'تذييل الصفحة',
     fields: [
-      { key: 'footer.about', label: 'وصف الموقع', type: 'textarea', default: 'قاعدة بيانات المواقع والتقاطعات وجدول توزيع المياه لخدمة المواطنين.' },
       { key: 'footer.rights', label: 'سطر الحقوق (بعد السنة)', default: 'بلدية غزة، جميع الحقوق محفوظة' },
     ],
   },

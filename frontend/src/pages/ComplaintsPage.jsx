@@ -9,6 +9,7 @@ import Modal from '../components/Modal'
 import PageHeader from '../components/PageHeader'
 import Pagination from '../components/Pagination'
 import RecordForm from '../components/RecordForm'
+import RowTitle from '../components/RowTitle'
 import { complaintFields } from '../components/recordFields'
 import SearchInput from '../components/SearchInput'
 import Segmented from '../components/Segmented'
@@ -25,7 +26,7 @@ import { useText } from '../context/ContentContext'
 
 const PAGE_SIZE = 20
 
-const STATUS_TONES = { pending: 'bg-gold-100 text-gold-700 ring-1 ring-gold-400/40', uploaded: 'bg-brand-50 text-brand-700 ring-1 ring-brand-100' }
+const STATUS_TONES = { pending: 'bg-gold-100 text-accent-gold ring-1 ring-gold-400/40', uploaded: 'bg-brand-50 text-accent-700 ring-1 ring-brand-100' }
 // Shown in the card header / text block rather than in the details grid
 const OWN_PLACE = new Set(['hide_identity', 'category', 'details'])
 const LTR_FIELDS = new Set(['national_id', 'phone', 'point', 'building_number', 'street_number', 'subscription'])
@@ -33,7 +34,7 @@ const LTR_FIELDS = new Set(['national_id', 'phone', 'point', 'building_number', 
 function Detail({ label, value, name }) {
   const shown =
     name === 'phone' ? (
-      <a href={`tel:${value}`} className="hover:text-brand-700 hover:underline">
+      <a href={`tel:${value}`} className="text-accent-700 hover:underline">
         {value}
       </a>
     ) : (
@@ -43,21 +44,46 @@ function Detail({ label, value, name }) {
     <div className="min-w-0">
       <dt className="text-xs text-muted">{label}</dt>
       {/* numbers keep their LTR order (isolated span) but stay right-aligned like the Arabic values */}
-      <dd className="truncate text-sm font-medium text-ink">{LTR_FIELDS.has(name) ? <span className="num">{shown}</span> : shown}</dd>
+      <dd className="mt-0.5 font-semibold break-words text-ink">{LTR_FIELDS.has(name) ? <span className="num">{shown}</span> : shown}</dd>
     </div>
   )
 }
 
-function ComplaintCard({ complaint: c, fields, canEdit, selected, onSelect, onToggleUploaded, onEdit, onDelete }) {
+const titleOf = (c) => c.category || `${c.kind_display} بدون تصنيف`
+
+function Badges({ complaint: c }) {
+  return (
+    <>
+      <span className={`badge ${STATUS_TONES[c.status]}`}>{c.status_display}</span>
+      {c.hide_identity && <span className="badge bg-gray-100 text-muted ring-1 ring-line">بيانات صاحب الشكوى مخفية</span>}
+    </>
+  )
+}
+
+function UploadedButton({ complaint: c, onToggleUploaded, className = '' }) {
   const uploaded = c.status === 'uploaded'
-  const details = fields.filter((f) => !OWN_PLACE.has(f.name) && c[f.name])
+  return (
+    <button
+      type="button"
+      className={`btn py-2 ${uploaded ? 'btn-secondary' : 'border-brand-100 bg-brand-50 text-accent-700 hover:bg-brand-100'} ${className}`}
+      onClick={() => onToggleUploaded([c.id], !uploaded)}
+    >
+      {uploaded ? <RestoreIcon className="h-4 w-4" /> : <CheckIcon className="h-4 w-4" />}
+      {uploaded ? 'إرجاع إلى بانتظار الرفع' : 'تم الرفع'}
+    </button>
+  )
+}
+
+/** One record, in short: its type, who and where, the start of its text. The rest is one click away. */
+function ComplaintCard({ complaint: c, canEdit, selected, onSelect, onOpen, onToggleUploaded, onEdit, onDelete }) {
+  const uploaded = c.status === 'uploaded'
   return (
     <li className={`card card-lift relative overflow-hidden p-4 sm:p-5 ${selected ? 'border-brand-500 ring-2 ring-brand-100' : ''}`}>
       {/* status edge: gold while waiting, green once uploaded */}
       <span className={`absolute inset-y-0 start-0 w-1 ${uploaded ? 'bg-brand-500' : 'bg-gold-400'}`} aria-hidden="true" />
       <div className="flex items-start gap-3">
         {canEdit && (
-          <label className="tap -m-2 flex shrink-0 cursor-pointer items-start justify-center p-2">
+          <label className="tap relative z-10 -m-2 flex shrink-0 cursor-pointer items-start justify-center p-2">
             <input
               type="checkbox"
               className="mt-1 h-4 w-4 accent-brand-600"
@@ -69,20 +95,12 @@ function ComplaintCard({ complaint: c, fields, canEdit, selected, onSelect, onTo
         )}
         <div className="min-w-0 flex-1">
           <div className="flex items-start gap-3">
-            <div className="min-w-0 flex-1">
-              <div className="flex flex-wrap items-center gap-2">
-                <h3 className="text-[1.05rem] font-bold text-ink">{c.category || `${c.kind_display} بدون تصنيف`}</h3>
-                <span className={`badge ${STATUS_TONES[c.status]}`}>{c.status_display}</span>
-                {c.hide_identity && <span className="badge bg-gray-100 text-muted ring-1 ring-line">بيانات صاحب الشكوى مخفية</span>}
-              </div>
-              <p className="mt-1 text-xs text-muted">
-                سُجّل {formatDateTime(c.created_at)}
-                {c.created_by_name && ` بواسطة ${c.created_by_name}`}
-                {uploaded && c.uploaded_at && ` · رُفع ${formatDateTime(c.uploaded_at)}`}
-              </p>
+            <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2.5 gap-y-1.5">
+              <RowTitle onOpen={() => onOpen(c)}>{titleOf(c)}</RowTitle>
+              <Badges complaint={c} />
             </div>
             {canEdit && (
-              <div className="-mt-1 -me-1 flex shrink-0 gap-0.5">
+              <div className="row-actions relative z-10 -mt-1 -me-1 flex shrink-0 gap-0.5">
                 <button type="button" className="icon-action" aria-label="تعديل" title="تعديل" onClick={() => onEdit(c)}>
                   <EditIcon className="h-[1.1rem] w-[1.1rem]" />
                 </button>
@@ -93,39 +111,50 @@ function ComplaintCard({ complaint: c, fields, canEdit, selected, onSelect, onTo
             )}
           </div>
 
-          {details.length > 0 && (
-            <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-3 lg:grid-cols-4">
-              {details.map((f) => (
-                // a choice (e.g. «المصدر») shows its Arabic label; «الحي» is stored as its name
-                <Detail
-                  key={f.name}
-                  name={f.name}
-                  label={f.label}
-                  value={(f.type === 'select' && c[`${f.name}_display`]) || c[f.name]}
-                />
-              ))}
-            </dl>
-          )}
+          <p className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted">
+            {c.name && <span className="font-semibold text-ink">{c.name}</span>}
+            {c.phone && (
+              <a href={`tel:${c.phone}`} className="num relative z-10 hover:text-accent-700 hover:underline">
+                {c.phone}
+              </a>
+            )}
+            {c.area && <span>{c.area}</span>}
+          </p>
+          {c.details && <p className="mt-2 line-clamp-2 text-sm leading-6 text-muted">{c.details}</p>}
 
-          {c.details && (
-            <p className="mt-3 border-s-2 border-line ps-3 text-sm leading-7 whitespace-pre-line text-ink">{c.details}</p>
-          )}
-
-          {canEdit && (
-            <div className="mt-4 flex justify-end">
-              <button
-                type="button"
-                className={`btn py-2 ${uploaded ? 'btn-secondary' : 'border-brand-100 bg-brand-50 text-brand-700 hover:bg-brand-100'}`}
-                onClick={() => onToggleUploaded([c.id], !uploaded)}
-              >
-                {uploaded ? <RestoreIcon className="h-4 w-4" /> : <CheckIcon className="h-4 w-4" />}
-                {uploaded ? 'إرجاع إلى بانتظار الرفع' : 'تم الرفع'}
-              </button>
-            </div>
-          )}
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+            <p className="text-xs text-muted">{formatDateTime(c.created_at)}</p>
+            {canEdit && <UploadedButton complaint={c} onToggleUploaded={onToggleUploaded} className="relative z-10" />}
+          </div>
         </div>
       </div>
     </li>
+  )
+}
+
+/** Everything recorded about one complaint / inquiry, beside the list. */
+function ComplaintDetails({ complaint: c, fields }) {
+  const details = fields.filter((f) => !OWN_PLACE.has(f.name) && c[f.name])
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-wrap gap-2">
+        <Badges complaint={c} />
+      </div>
+      {details.length > 0 && (
+        <dl className="grid grid-cols-2 gap-x-5 gap-y-5">
+          {details.map((f) => (
+            // a choice (e.g. «المصدر») shows its Arabic label; «الحي» is stored as its name
+            <Detail key={f.name} name={f.name} label={f.label} value={(f.type === 'select' && c[`${f.name}_display`]) || c[f.name]} />
+          ))}
+        </dl>
+      )}
+      {c.details && <p className="rounded-2xl bg-canvas px-4 py-3 leading-8 whitespace-pre-line text-ink">{c.details}</p>}
+      <p className="text-xs leading-6 text-muted">
+        سُجّل {formatDateTime(c.created_at)}
+        {c.created_by_name && ` بواسطة ${c.created_by_name}`}
+        {c.status === 'uploaded' && c.uploaded_at && ` · رُفع ${formatDateTime(c.uploaded_at)}`}
+      </p>
+    </div>
   )
 }
 
@@ -147,6 +176,7 @@ export function ComplaintsLog({ kind }) {
   const [page, setPage] = useState(1)
   const [selected, setSelected] = useState(() => new Set())
   const [editing, setEditing] = useState(null) // { complaint | null }
+  const [openId, setOpenId] = useState(null) // the record whose details are shown beside the list
   const [lists, setLists] = useState(null) // «نوع الاستفسار» and «الحي»
   const debounced = useDebouncedValue(search)
 
@@ -221,6 +251,7 @@ export function ComplaintsLog({ kind }) {
       return next
     })
   }
+  const opened = data.results.find((c) => c.id === openId) // closes by itself when the record leaves the list
   const pageIds = data.results.map((c) => c.id)
   const allOnPage = pageIds.length > 0 && pageIds.every((id) => selected.has(id))
   const openAdd = () => setEditing({ complaint: null })
@@ -269,8 +300,8 @@ export function ComplaintsLog({ kind }) {
 
       {canEdit && data.results.length > 0 && (
         <div
-          className={`mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border px-4 py-2.5 transition-colors ${
-            selected.size ? 'border-brand-500/40 bg-brand-50' : 'border-line bg-white'
+          className={`mb-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl border px-4 py-2.5 transition-colors ${
+            selected.size ? 'border-brand-500/40 bg-brand-50' : 'border-line bg-surface'
           }`}
         >
           <label className="tap flex cursor-pointer items-center gap-2 text-sm text-ink">
@@ -313,12 +344,12 @@ export function ComplaintsLog({ kind }) {
           />
         }
       >
-        <ul className="stagger space-y-2.5">
+        <ul className="stagger space-y-3">
           {data.results.map((c) => (
             <ComplaintCard
               key={c.id}
               complaint={c}
-              fields={fields}
+              onOpen={(complaint) => setOpenId(complaint.id)}
               canEdit={canEdit}
               selected={selected.has(c.id)}
               onSelect={select}
@@ -330,6 +361,28 @@ export function ComplaintsLog({ kind }) {
         </ul>
         <Pagination page={page} pageSize={PAGE_SIZE} count={data.count} onChange={setPage} />
       </AsyncContent>
+
+      <Modal
+        size="side"
+        open={Boolean(opened)}
+        title={opened ? titleOf(opened) : ''}
+        onClose={() => setOpenId(null)}
+        footer={
+          opened && canEdit ? (
+            <>
+              <UploadedButton complaint={opened} onToggleUploaded={setUploaded} />
+              <button type="button" className="btn btn-secondary py-2" onClick={() => (setOpenId(null), openEdit(opened))}>
+                <EditIcon className="h-4 w-4" /> تعديل
+              </button>
+              <button type="button" className="btn btn-ghost-danger ms-auto py-2" onClick={() => (setOpenId(null), deletion.ask(opened))}>
+                <TrashIcon className="h-4 w-4" /> حذف
+              </button>
+            </>
+          ) : null
+        }
+      >
+        {opened && <ComplaintDetails complaint={opened} fields={fields} />}
+      </Modal>
 
       <Modal size="form" open={Boolean(editing)} title={editing?.complaint ? k.editTitle : k.addTitle} onClose={() => setEditing(null)}>
         {editing && (

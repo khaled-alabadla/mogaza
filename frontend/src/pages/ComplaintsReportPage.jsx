@@ -120,7 +120,7 @@ export default function ComplaintsReportPage({ kind }) {
   const filterText = [`حالة الرفع: ${uploadLabel}`, search && `عبارة البحث: «${search}»`].filter(Boolean).join('، ')
 
   return (
-    <div dir="rtl" className="min-h-screen bg-canvas text-ink print:min-h-0 print:bg-white">
+    <div dir="rtl" className="light-scope min-h-screen bg-canvas text-ink print:min-h-0 print:bg-white">
       <style>{PRINT_CSS}</style>
 
       <div className="sticky top-0 z-10 border-b border-line bg-white/95 backdrop-blur print:hidden">
@@ -154,7 +154,7 @@ export default function ComplaintsReportPage({ kind }) {
             </div>
           </div>
           <div className="text-center">
-            <h1 className="text-2xl font-bold text-brand-700">{k.reportTitle}</h1>
+            <h1 className="text-2xl font-bold text-accent-700">{k.reportTitle}</h1>
             <p className="mt-1 text-sm text-muted">{filterText}</p>
           </div>
           <dl className="space-y-1 text-sm">
@@ -171,7 +171,7 @@ export default function ComplaintsReportPage({ kind }) {
 
         {error ? (
           <div className="py-12 text-center" role="alert">
-            <p className="font-semibold text-danger-700">{error}</p>
+            <p className="font-semibold text-accent-danger-700">{error}</p>
             <button type="button" className="btn btn-secondary mt-4 print:hidden" onClick={() => setAttempt((a) => a + 1)}>
               إعادة المحاولة
             </button>

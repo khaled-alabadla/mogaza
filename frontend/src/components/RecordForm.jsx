@@ -85,7 +85,7 @@ export default function RecordForm({ fields: allFields, initial, submitLabel, on
           }
           const label = (
             <>
-              {f.label} {f.required && <span className="text-danger-600">*</span>}
+              {f.label} {f.required && <span className="text-accent-danger-600">*</span>}
             </>
           )
           return (

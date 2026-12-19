@@ -188,7 +188,7 @@ export default function DashboardPage() {
             {heading}
             {/* kept in place (hidden) while loading so the heading doesn't jump */}
             <span
-              className={`badge bg-brand-50 text-sm text-brand-700 ring-1 ring-brand-100 ${loading || error ? 'invisible' : ''}`}
+              className={`badge bg-brand-50 text-sm text-accent-700 ring-1 ring-brand-100 ${loading || error ? 'invisible' : ''}`}
             >
               <span className="num">{data.count}</span>
             </span>
@@ -223,7 +223,7 @@ export default function DashboardPage() {
             />
           }
         >
-          <div className="stagger space-y-2.5">
+          <div className="stagger space-y-3">
             {data.results.map((record) => (
               <Card
                 key={record.id}

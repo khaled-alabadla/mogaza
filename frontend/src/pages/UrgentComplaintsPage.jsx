@@ -10,6 +10,7 @@ import Modal from '../components/Modal'
 import PageHeader from '../components/PageHeader'
 import Pagination from '../components/Pagination'
 import RecordForm from '../components/RecordForm'
+import RowTitle from '../components/RowTitle'
 import SearchInput from '../components/SearchInput'
 import Segmented from '../components/Segmented'
 import { useAuth } from '../context/AuthContext'
@@ -75,7 +76,7 @@ function PasteMessage({ onParsed, onManual, onCancel }) {
           }}
         />
       </Field>
-      <button type="button" className="text-sm font-semibold text-brand-700 hover:underline" onClick={onManual}>
+      <button type="button" className="text-sm font-semibold text-accent-700 hover:underline" onClick={onManual}>
         إدخال البيانات يدوياً
       </button>
       <FormActions submitLabel="تعبئة الحقول" onCancel={onCancel} />
@@ -96,9 +97,9 @@ export function ageText(days) {
 /** The older the complaint, the warmer its colour (a week or more is red). */
 function ageTone(days) {
   if (days === null || days === undefined) return 'bg-gray-100 text-muted'
-  if (days >= 7) return 'bg-danger-50 text-danger-700 ring-1 ring-danger-100'
-  if (days >= 3) return 'bg-gold-100 text-gold-700 ring-1 ring-gold-400/40'
-  return 'bg-brand-50 text-brand-700 ring-1 ring-brand-100'
+  if (days >= 7) return 'bg-danger-50 text-accent-danger-700 ring-1 ring-danger-100'
+  if (days >= 3) return 'bg-gold-100 text-accent-gold ring-1 ring-gold-400/40'
+  return 'bg-brand-50 text-accent-700 ring-1 ring-brand-100'
 }
 
 const toDays = (value) => {
@@ -110,67 +111,98 @@ function Detail({ label, children, className = '' }) {
   return (
     <div className={`min-w-0 ${className}`}>
       <dt className="text-xs text-muted">{label}</dt>
-      <dd className="mt-0.5 truncate text-[0.95rem] font-semibold text-ink">{children || <span className="font-normal text-gray-300">—</span>}</dd>
+      <dd className="mt-0.5 font-semibold break-words text-ink">{children || <span className="font-normal text-gray-300">—</span>}</dd>
     </div>
   )
 }
 
-/** One urgent complaint: all its fields in a grid, its notes under them, the actions at the end. */
-function UrgentRow({ item, canEdit, onToggle, onEdit, onDelete }) {
-  const resolved = item.status === 'resolved'
+const isResolved = (item) => item.status === 'resolved'
+
+function AgeBadge({ item }) {
+  if (item.age_days === null || item.age_days === undefined) return null
+  return <span className={`badge ${isResolved(item) ? 'bg-gray-100 text-muted' : ageTone(item.age_days)}`}>{ageText(item.age_days)}</span>
+}
+
+function Phone({ number, className = '' }) {
   return (
-    <li className="card card-lift relative overflow-hidden">
+    <a href={`tel:${number}`} className={`num hover:text-accent-700 hover:underline ${className}`}>
+      {number}
+    </a>
+  )
+}
+
+function ResolvedButton({ item, onToggle, className = '' }) {
+  const resolved = isResolved(item)
+  return (
+    <button
+      type="button"
+      className={`btn py-2 ${resolved ? 'btn-secondary' : 'border-brand-100 bg-brand-50 text-accent-700 hover:bg-brand-100'} ${className}`}
+      onClick={() => onToggle(item, !resolved)}
+    >
+      {resolved ? <RestoreIcon className="h-4 w-4" /> : <CheckIcon className="h-4 w-4" />}
+      {resolved ? 'إرجاع إلى «لم يتم الحل»' : 'تم الحل'}
+    </button>
+  )
+}
+
+/** One urgent complaint, in short: its number and type, how old it is, who and where. */
+function UrgentRow({ item, canEdit, onOpen, onToggle, onEdit, onDelete }) {
+  const resolved = isResolved(item)
+  return (
+    <li className="card card-lift relative overflow-hidden p-4 sm:p-5">
       <span className={`absolute inset-y-0 start-0 w-1 ${resolved ? 'bg-brand-500' : 'bg-danger-600'}`} aria-hidden="true" />
-      <dl className="grid grid-cols-2 gap-x-6 gap-y-4 p-4 sm:grid-cols-3 sm:p-5 lg:grid-cols-5">
-        <Detail label="رقم الشكوى">{item.number && <span className="num">{item.number}</span>}</Detail>
-        <Detail label="اسم مقدم الشكوى">{item.name}</Detail>
-        <Detail label="نوع الشكوى">{item.category}</Detail>
-        <Detail label="رقم الجوال">
-          {item.phone && (
-            <a href={`tel:${item.phone}`} className="num hover:text-brand-700 hover:underline">
-              {item.phone}
-            </a>
-          )}
-        </Detail>
-        <Detail label="مقدمة منذ">
-          {item.age_days !== null && item.age_days !== undefined && (
-            <span className={`badge text-[0.8rem] ${resolved ? 'bg-gray-100 text-muted' : ageTone(item.age_days)}`}>{ageText(item.age_days)}</span>
-          )}
-        </Detail>
-        {item.notes && (
-          <div className="col-span-full">
-            <dt className="text-xs text-muted">العنوان</dt>
-            <dd className="mt-1 rounded-lg bg-canvas px-3 py-2 text-sm leading-7 whitespace-pre-line text-ink">{item.notes}</dd>
+      <div className="flex items-start gap-3">
+        <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2.5 gap-y-1.5">
+          <RowTitle onOpen={() => onOpen(item)}>
+            {item.category || 'شكوى عاجلة'}
+          </RowTitle>
+          {item.number && <span className="num text-sm font-semibold text-muted">{item.number}</span>}
+          <AgeBadge item={item} />
+          {resolved && <span className="badge bg-brand-50 text-accent-700 ring-1 ring-brand-100">تم الحل</span>}
+        </div>
+        {canEdit && (
+          <div className="row-actions relative z-10 -mt-1 -me-1 flex shrink-0 gap-0.5">
+            <button type="button" className="icon-action" aria-label="تعديل" title="تعديل" onClick={() => onEdit(item)}>
+              <EditIcon className="h-[1.1rem] w-[1.1rem]" />
+            </button>
+            <button type="button" className="icon-action icon-action-danger" aria-label="حذف" title="حذف" onClick={() => onDelete(item)}>
+              <TrashIcon className="h-[1.1rem] w-[1.1rem]" />
+            </button>
           </div>
         )}
-      </dl>
+      </div>
+      <div className="mt-2 flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
+        <div className="min-w-0 flex-1 basis-60 text-sm text-muted">
+          <p className="flex flex-wrap gap-x-4 gap-y-1">
+            {item.name && <span className="font-semibold text-ink">{item.name}</span>}
+            {item.phone && <Phone number={item.phone} className="relative z-10" />}
+          </p>
+          {item.notes && <p className="mt-1.5 line-clamp-2 leading-6">{item.notes}</p>}
+        </div>
+        {canEdit && <ResolvedButton item={item} onToggle={onToggle} className="relative z-10" />}
+      </div>
+    </li>
+  )
+}
 
-      {(canEdit || resolved) && (
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line px-4 py-2.5 sm:px-5">
-          <div>
-            {resolved && <span className="badge bg-brand-50 text-brand-700 ring-1 ring-brand-100">تم الحل</span>}
-          </div>
-          {canEdit && (
-            <div className="flex items-center gap-1">
-              <button
-                type="button"
-                className={`btn me-1 py-1.5 ${resolved ? 'btn-secondary' : 'border-brand-100 bg-brand-50 text-brand-700 hover:bg-brand-100'}`}
-                onClick={() => onToggle(item, !resolved)}
-              >
-                {resolved ? <RestoreIcon className="h-4 w-4" /> : <CheckIcon className="h-4 w-4" />}
-                {resolved ? 'إرجاع إلى «لم يتم الحل»' : 'تم الحل'}
-              </button>
-              <button type="button" className="icon-action" aria-label="تعديل" title="تعديل" onClick={() => onEdit(item)}>
-                <EditIcon className="h-[1.1rem] w-[1.1rem]" />
-              </button>
-              <button type="button" className="icon-action icon-action-danger" aria-label="حذف" title="حذف" onClick={() => onDelete(item)}>
-                <TrashIcon className="h-[1.1rem] w-[1.1rem]" />
-              </button>
-            </div>
-          )}
+/** Every field of one urgent complaint, beside the list. */
+function UrgentDetails({ item }) {
+  return (
+    <dl className="grid grid-cols-2 gap-x-5 gap-y-5">
+      <Detail label="رقم الشكوى">{item.number && <span className="num">{item.number}</span>}</Detail>
+      <Detail label="مقدمة منذ">{item.age_days !== null && item.age_days !== undefined && <AgeBadge item={item} />}</Detail>
+      <Detail label="اسم مقدم الشكوى">{item.name}</Detail>
+      <Detail label="رقم الجوال">{item.phone && <Phone number={item.phone} className="text-accent-700" />}</Detail>
+      <Detail label="نوع الشكوى" className="col-span-full">
+        {item.category}
+      </Detail>
+      {item.notes && (
+        <div className="col-span-full">
+          <dt className="text-xs text-muted">العنوان</dt>
+          <dd className="mt-1.5 rounded-2xl bg-canvas px-4 py-3 leading-8 whitespace-pre-line text-ink">{item.notes}</dd>
         </div>
       )}
-    </li>
+    </dl>
   )
 }
 
@@ -186,6 +218,7 @@ export default function UrgentComplaintsPage() {
   const [search, setSearch] = useState('')
   const [page, setPage] = useState(1)
   const [editing, setEditing] = useState(null) // { item | null, pasting, fields (read from the message) }
+  const [openId, setOpenId] = useState(null) // the complaint whose details are shown beside the list
   const debounced = useDebouncedValue(search)
 
   const filters = useMemo(() => {
@@ -234,6 +267,7 @@ export default function UrgentComplaintsPage() {
   const openAdd = () => setEditing({ item: null, pasting: true })
   const addButton = canEdit ? <AddButton onClick={openAdd}>إضافة شكوى عاجلة</AddButton> : null
   const searching = Boolean(debounced.trim())
+  const opened = data.results.find((i) => i.id === openId) // closes by itself when the complaint leaves the list
   const initial = editing?.item
     ? { ...editing.item, submitted_days_ago: String(editing.item.age_days ?? '') }
     : editing?.fields || {}
@@ -279,12 +313,13 @@ export default function UrgentComplaintsPage() {
           />
         }
       >
-        <ul className="stagger space-y-2.5">
+        <ul className="stagger space-y-3">
           {data.results.map((item) => (
             <UrgentRow
               key={item.id}
               item={item}
               canEdit={canEdit}
+              onOpen={(i) => setOpenId(i.id)}
               onToggle={toggleResolved}
               onEdit={(i) => setEditing({ item: i })}
               onDelete={deletion.ask}
@@ -293,6 +328,28 @@ export default function UrgentComplaintsPage() {
         </ul>
         <Pagination page={page} pageSize={PAGE_SIZE} count={data.count} onChange={setPage} />
       </AsyncContent>
+
+      <Modal
+        size="side"
+        open={Boolean(opened)}
+        title={opened?.number ? `شكوى رقم ${opened.number}` : 'شكوى عاجلة'}
+        onClose={() => setOpenId(null)}
+        footer={
+          opened && canEdit ? (
+            <>
+              <ResolvedButton item={opened} onToggle={toggleResolved} />
+              <button type="button" className="btn btn-secondary py-2" onClick={() => (setOpenId(null), setEditing({ item: opened }))}>
+                <EditIcon className="h-4 w-4" /> تعديل
+              </button>
+              <button type="button" className="btn btn-ghost-danger ms-auto py-2" onClick={() => (setOpenId(null), deletion.ask(opened))}>
+                <TrashIcon className="h-4 w-4" /> حذف
+              </button>
+            </>
+          ) : null
+        }
+      >
+        {opened && <UrgentDetails item={opened} />}
+      </Modal>
 
       <Modal size="form" open={Boolean(editing)} title={editing?.item ? 'تعديل الشكوى العاجلة' : 'إضافة شكوى عاجلة'} onClose={() => setEditing(null)}>
         {editing?.pasting && (

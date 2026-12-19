@@ -2,7 +2,7 @@ import { CloseIcon } from './Icons'
 
 export default function Toast({ message, type, onClose }) {
   const tone =
-    type === 'error' ? 'border-danger-100 bg-danger-50 text-danger-700' : 'border-brand-100 bg-brand-50 text-brand-800'
+    type === 'error' ? 'border-danger-100 bg-danger-50 text-accent-danger-700' : 'border-brand-100 bg-brand-50 text-accent-800'
   return (
     <div
       role={type === 'error' ? 'alert' : 'status'}

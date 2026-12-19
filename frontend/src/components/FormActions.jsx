@@ -3,7 +3,7 @@
  * window; on a page of its own (`pinned={false}`) it simply comes after the last field.
  */
 export default function FormActions({ saving, submitLabel, onCancel, pinned = true }) {
-  const place = pinned ? 'sticky bottom-0 z-10 -mx-5 mt-auto bg-white px-5 py-4' : 'pt-4'
+  const place = pinned ? 'sticky bottom-0 z-10 -mx-5 mt-auto bg-surface px-5 py-4' : 'pt-4'
   return (
     <div className={`flex flex-col-reverse gap-2 border-t border-line sm:flex-row sm:justify-end ${place}`}>
       <button type="button" className="btn btn-secondary" onClick={onCancel} disabled={saving}>

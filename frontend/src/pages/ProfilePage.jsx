@@ -19,7 +19,7 @@ function Section({ icon: Icon, title, hint, children }) {
   return (
     <section className="card overflow-hidden" aria-label={title}>
       <header className="flex items-center gap-2.5 border-b border-line px-4 py-3 sm:px-5">
-        <Icon className="h-5 w-5 text-brand-600" />
+        <Icon className="h-5 w-5 text-accent-600" />
         <div>
           <h2 className="font-bold text-ink">{title}</h2>
           {hint && <p className="text-xs text-muted">{hint}</p>}
@@ -87,7 +87,7 @@ function AvatarPicker({ user, onChanged }) {
         <span className="sr-only">{user.avatar ? 'تغيير الصورة' : 'إضافة صورة'}</span>
         <Avatar user={user} className="h-16 w-16 text-2xl ring-4 ring-brand-50" />
         <span
-          className="absolute inset-0 flex items-center justify-center rounded-full bg-ink/45 text-white opacity-0 transition-opacity group-hover:opacity-100"
+          className="absolute inset-0 flex items-center justify-center rounded-full bg-black/45 text-white opacity-0 transition-opacity group-hover:opacity-100"
           aria-hidden="true"
         >
           <CameraIcon className="h-6 w-6" />
@@ -105,7 +105,7 @@ function AvatarPicker({ user, onChanged }) {
         )}
       </label>
       {user.avatar && (
-        <button type="button" className="text-[0.7rem] font-medium text-danger-700 hover:underline" onClick={remove} disabled={busy}>
+        <button type="button" className="text-[0.7rem] font-medium text-accent-danger-700 hover:underline" onClick={remove} disabled={busy}>
           إزالة الصورة
         </button>
       )}
@@ -169,7 +169,7 @@ function DetailsForm({ user, onSaved }) {
       </div>
       {usernameChanged && (
         <div className="rounded-xl bg-gold-100/60 p-4 ring-1 ring-gold-400/40">
-          <p className="mb-3 text-sm text-gold-700">ستسجّل الدخول لاحقاً باسم المستخدم الجديد. للتأكيد، أدخل كلمة المرور الحالية.</p>
+          <p className="mb-3 text-sm text-accent-gold">ستسجّل الدخول لاحقاً باسم المستخدم الجديد. للتأكيد، أدخل كلمة المرور الحالية.</p>
           {text('current_password', 'كلمة المرور الحالية', { type: 'password', autoComplete: 'current-password' })}
         </div>
       )}
@@ -204,7 +204,7 @@ export default function ProfilePage() {
             @{user.username}
           </p>
         </div>
-        <span className="badge bg-brand-50 text-brand-700">{user.role_display}</span>
+        <span className="badge bg-brand-50 text-accent-700">{user.role_display}</span>
       </div>
 
       <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
@@ -237,7 +237,7 @@ export default function ProfilePage() {
             <ul className="grid gap-1.5">
               {links.map(({ to, label, icon: Icon }) => (
                 <li key={to} className="flex items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm text-ink">
-                  <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-brand-50 text-brand-700">
+                  <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-brand-50 text-accent-700">
                     <Icon className="h-4 w-4" />
                   </span>
                   {label}

@@ -24,11 +24,11 @@ import { useText } from '../context/ContentContext'
 
 const PAGE_SIZE = 20
 const ROLE_TONES = {
-  admin: 'bg-gold-100 text-gold-700 ring-1 ring-gold-400/40',
-  editor: 'bg-brand-50 text-brand-700 ring-1 ring-brand-100',
+  admin: 'bg-gold-100 text-accent-gold ring-1 ring-gold-400/40',
+  editor: 'bg-brand-50 text-accent-700 ring-1 ring-brand-100',
   viewer: 'bg-gray-100 text-muted ring-1 ring-line',
 }
-const AVATAR_TONES = { admin: 'bg-brand-800 text-gold-400', editor: 'bg-brand-100 text-brand-700', viewer: 'bg-gray-100 text-muted' }
+const AVATAR_TONES = { admin: 'bg-brand-800 text-gold-400', editor: 'bg-brand-100 text-accent-700', viewer: 'bg-gray-100 text-muted' }
 
 /** 'complaints.edit' → 'complaints' (the section a key belongs to). */
 const sectionOf = (key) => key.split('.')[0]
@@ -304,7 +304,7 @@ export default function UsersPage() {
       >
         <div className="card overflow-hidden">
           {/* column titles (wide screens) */}
-          <div className="hidden grid-cols-[minmax(0,2fr)_minmax(0,1.3fr)_minmax(0,1fr)_7.5rem] gap-4 border-b border-line bg-canvas px-5 py-2.5 text-xs font-bold text-muted lg:grid">
+          <div className="hidden grid-cols-[minmax(0,2fr)_minmax(0,1.3fr)_minmax(0,1fr)_7.5rem] gap-4 border-b border-line bg-brand-50/60 px-5 py-2.5 text-xs font-bold text-muted lg:grid">
             <span>المستخدم</span>
             <span>الدور والصلاحيات</span>
             <span>آخر دخول</span>
@@ -332,8 +332,8 @@ export default function UsersPage() {
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="truncate font-bold text-ink">{displayName(u)}</span>
-                      {u.id === me?.id && <span className="badge bg-brand-50 text-brand-700 ring-1 ring-brand-100">حسابك</span>}
-                      {!u.is_active && <span className="badge bg-danger-50 text-danger-700 ring-1 ring-danger-100">معطّل</span>}
+                      {u.id === me?.id && <span className="badge bg-brand-50 text-accent-700 ring-1 ring-brand-100">حسابك</span>}
+                      {!u.is_active && <span className="badge bg-danger-50 text-accent-danger-700 ring-1 ring-danger-100">معطّل</span>}
                     </div>
                     <div className="mt-0.5 truncate text-xs text-muted">
                       <span className="num">@{u.username}</span>
@@ -350,7 +350,7 @@ export default function UsersPage() {
                   <span className={`badge ${ROLE_TONES[u.role] || ROLE_TONES.viewer}`}>{ROLE_LABELS[u.role]}</span>
                   {hasCustomPermissions(u, catalog) && (
                     <span
-                      className="badge bg-white text-ink ring-1 ring-line"
+                      className="badge bg-surface text-ink ring-1 ring-line"
                       title={(catalog?.permissions || [])
                         .filter((p) => (u.permissions || []).includes(p.key))
                         .map((p) => `${p.group}: ${p.label}`)

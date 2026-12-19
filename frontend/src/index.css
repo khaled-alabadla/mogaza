@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 /* Palette derived from the Gaza Municipality logo, used as restrained accents. */
 @theme {
@@ -28,6 +29,114 @@
   --color-muted: #565b62;
   --color-line: #e3e6e9;
   --color-canvas: #f6f7f6;
+  --color-surface: #ffffff; /* cards, inputs, menus */
+
+  /* Coloured text. Apart from the fills of the same colour, so the dark theme can lighten the text
+     while the buttons keep their green. */
+  --color-accent-600: #0a6b38;
+  --color-accent-700: #085a2f;
+  --color-accent-800: #06462a;
+  --color-accent-gold: #8a6a00;
+  --color-accent-danger-600: #c62a31;
+  --color-accent-danger-700: #a82229;
+  --color-on-gold: #26282b;
+}
+
+:root {
+  --card-edge: transparent;
+  --skeleton: #eceeef;
+  --skeleton-shine: #f6f7f8;
+}
+
+/* «الوضع الليلي»: <html data-theme="dark"> (utils/theme.js). On screen only: paper is always light. */
+@media screen {
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+    --color-canvas: #0d1512;
+    --color-surface: #16211c;
+    --color-line: #27362f;
+    --color-ink: #e8eeea;
+    --color-muted: #9fb2a7;
+
+    --color-brand-50: #183024;
+    --color-brand-100: #244534;
+    --color-accent-600: #4cc486;
+    --color-accent-700: #6fd6a1;
+    --color-accent-800: #a5e8c5;
+
+    --color-danger-50: #371c1f;
+    --color-danger-100: #57292d;
+    --color-accent-danger-600: #f4868b;
+    --color-accent-danger-700: #f7a1a5;
+    --color-gold-100: #393013;
+    --color-accent-gold: #f2cf5b;
+
+    --color-gray-50: #1b2822;
+    --color-gray-100: #1f2d26;
+    --color-gray-200: #2c3a33;
+    --color-gray-300: #4d5f56;
+    --color-gray-400: #7d8f85;
+    --color-gray-500: #8fa297;
+    --color-gray-700: #c3d0c8;
+    --color-sky-50: #10283a;
+    --color-sky-100: #1b3d55;
+    --color-sky-700: #7cc7f5;
+    --color-sky-800: #a5d8f8;
+    --color-amber-50: #33290f;
+    --color-amber-100: #463813;
+    --color-amber-200: #5a4818;
+    --color-amber-300: #6d571c;
+    --color-amber-700: #f3cd72;
+    --color-amber-800: #f3cd72;
+    --color-amber-900: #f7dc9a;
+    --color-red-50: #371c1f;
+    --color-red-100: #57292d;
+    --color-red-700: #f7a1a5;
+
+    --card-edge: rgb(255 255 255 / 0.06);
+    --skeleton: #1d2a24;
+    --skeleton-shine: #26352e;
+  }
+  /* What keeps its light look in the dark: the map, the login page, the official reports. */
+  :root[data-theme='dark'] .light-scope {
+    color-scheme: light;
+    color: #26282b;
+    --color-canvas: #f6f7f6;
+    --color-surface: #ffffff;
+    --color-line: #e3e6e9;
+    --color-ink: #26282b;
+    --color-muted: #565b62;
+    --color-brand-50: #eef7f1;
+    --color-brand-100: #d6ecde;
+    --color-accent-600: #0a6b38;
+    --color-accent-700: #085a2f;
+    --color-accent-800: #06462a;
+    --color-danger-50: #fdeeee;
+    --color-danger-100: #f9d6d7;
+    --color-accent-danger-600: #c62a31;
+    --color-accent-danger-700: #a82229;
+    --color-gold-100: #fdf3cf;
+    --color-accent-gold: #8a6a00;
+    --color-gray-50: #f9fafb;
+    --color-gray-100: #f3f4f6;
+    --color-gray-200: #e5e7eb;
+    --color-gray-300: #d1d5dc;
+    --color-gray-400: #99a1af;
+    --color-gray-500: #6a7282;
+    --color-gray-700: #364153;
+    --color-sky-50: #f0f9ff;
+    --color-sky-100: #dff2fe;
+    --color-sky-700: #0069a8;
+    --color-sky-800: #00598a;
+    --color-amber-50: #fffbeb;
+    --color-amber-100: #fef3c6;
+    --color-amber-200: #fee685;
+    --color-amber-300: #ffd230;
+    --color-amber-700: #bb4d00;
+    --color-amber-800: #973c00;
+    --color-amber-900: #7b3306;
+    --card-edge: transparent;
+  }
 }
 
 @layer base {
@@ -52,7 +161,7 @@
     color: var(--color-brand-800);
   }
   html {
-    scrollbar-color: #c9cdd1 transparent;
+    scrollbar-color: var(--color-gray-300) transparent;
   }
   :focus-visible {
     outline: 2px solid var(--color-brand-500);
@@ -79,20 +188,20 @@
     @apply bg-brand-600 text-white shadow-[0_1px_2px_rgb(6_70_42/0.25),inset_0_1px_0_rgb(255_255_255/0.12)] hover:bg-brand-700;
   }
   .btn-secondary {
-    @apply border-line bg-white text-ink shadow-[0_1px_2px_rgb(16_24_40/0.05)] hover:border-gray-300 hover:bg-gray-50;
+    @apply border-line bg-surface text-ink shadow-[0_1px_2px_rgb(16_24_40/0.05)] hover:border-gray-300 hover:bg-gray-50;
   }
   .btn-danger {
     @apply bg-danger-600 text-white hover:bg-danger-700;
   }
   .btn-ghost-danger {
-    @apply border-danger-100 bg-white text-danger-700 hover:border-danger-600/30 hover:bg-danger-50;
+    @apply border-danger-100 bg-surface text-accent-danger-700 hover:border-danger-600/30 hover:bg-danger-50;
   }
   /* Compact icon-only action on a record (edit / delete / restore); its name is in aria-label + title */
   .icon-action {
-    @apply tap inline-flex h-9 w-9 items-center justify-center rounded-lg border border-transparent text-muted transition-colors hover:border-line hover:bg-white hover:text-brand-700;
+    @apply tap inline-flex h-9 w-9 items-center justify-center rounded-lg border border-transparent text-muted transition-colors hover:border-line hover:bg-surface hover:text-accent-700;
   }
   .icon-action-danger {
-    @apply hover:border-danger-100 hover:bg-danger-50 hover:text-danger-700;
+    @apply hover:border-danger-100 hover:bg-danger-50 hover:text-accent-danger-700;
   }
   /* Square icon-only button (dialog / toast close) */
   .icon-btn {
@@ -103,7 +212,7 @@
     @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap;
   }
   .input {
-    @apply w-full rounded-lg border border-line bg-white px-3.5 py-2.5 text-base text-ink placeholder:text-gray-500 hover:border-gray-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-100 focus:outline-none disabled:cursor-not-allowed disabled:bg-canvas disabled:text-muted;
+    @apply w-full rounded-lg border border-line bg-surface px-3.5 py-2.5 text-base text-ink placeholder:text-gray-500 hover:border-gray-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-100 focus:outline-none disabled:cursor-not-allowed disabled:bg-canvas disabled:text-muted;
   }
   /* selects render 1px taller than text inputs: match them when they sit in the same row */
   select.input {
@@ -112,19 +221,20 @@
   .label {
     @apply mb-1.5 block text-sm font-medium text-ink;
   }
-  /* A hairline border plus a barely-there shadow: cards read as raised without looking heavy. */
+  /* Round and calm: a soft shadow instead of a border. The border stays (transparent) for the states that
+     colour it (pinned, selected…), and on paper, where the shadow is gone, it shows. */
   .card {
-    @apply rounded-xl border border-line bg-white shadow-[0_1px_2px_rgb(16_24_40/0.04)];
+    @apply rounded-3xl border border-(--card-edge) bg-surface shadow-[0_1px_2px_rgb(16_24_40/0.05),0_8px_24px_-12px_rgb(6_70_42/0.14)] print:border-line print:shadow-none;
   }
-  /* Record cards: on hover the border turns faintly green and the card lifts by a pixel. */
+  /* Record cards: on hover the shadow deepens and the card lifts by a pixel. */
   .card-lift {
-    @apply transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-px hover:border-brand-100 hover:shadow-[0_6px_16px_-6px_rgb(6_70_42/0.15)] print:transform-none;
+    @apply transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-px hover:shadow-[0_2px_4px_rgb(16_24_40/0.05),0_16px_32px_-14px_rgb(6_70_42/0.24)] print:transform-none;
   }
   .field-error {
-    @apply mt-1 text-sm text-danger-700;
+    @apply mt-1 text-sm text-accent-danger-700;
   }
   .login-input {
-    @apply w-full rounded-xl border border-line bg-canvas py-3.5 text-base text-ink transition-colors placeholder:text-gray-500 hover:border-gray-300 focus:border-brand-500 focus:bg-white focus:ring-4 focus:ring-brand-100 focus:outline-none;
+    @apply w-full rounded-xl border border-line bg-canvas py-3.5 text-base text-ink transition-colors placeholder:text-gray-500 hover:border-gray-300 focus:border-brand-500 focus:bg-surface focus:ring-4 focus:ring-brand-100 focus:outline-none;
   }
 }
 
@@ -224,9 +334,46 @@
   }
 }
 
+/* A record's details: the panel slides in from the left edge. */
+.side-panel {
+  animation: side-in 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes side-in {
+  from {
+    transform: translateX(-100%);
+  }
+}
+/* The white shape behind the open page in the menu slides from one link to the next. */
+.nav-pill {
+  transition:
+    transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+    height 0.2s;
+}
+/* A record's edit / delete: shown when its card is pointed at or holds the focus. Screens without a
+   mouse always show them. */
+@media (hover: hover) and (pointer: fine) {
+  .row-actions {
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+  :is(.card, li):hover > .row-actions,
+  .card:hover .row-actions,
+  .card:focus-within .row-actions {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .side-panel {
+    animation: none;
+  }
+  .nav-pill {
+    transition: none;
+  }
+}
+
 /* Loading placeholders: a light sweep across grey bars. */
 .skeleton {
-  background: linear-gradient(90deg, #eceeef 0%, #f6f7f8 40%, #eceeef 80%) 0 0 / 300% 100%;
+  background: linear-gradient(90deg, var(--skeleton) 0%, var(--skeleton-shine) 40%, var(--skeleton) 80%) 0 0 / 300% 100%;
   animation: skeleton-sweep 1.4s ease-in-out infinite;
 }
 @keyframes skeleton-sweep {
@@ -240,24 +387,24 @@
 
 /* Each page fades in and rises a few pixels when it opens. */
 .page-enter {
-  animation: page-enter 0.28s ease-out both;
+  animation: page-enter 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 @keyframes page-enter {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(10px);
   }
 }
 
 /* Lists: the first cards come in one after another (a short cascade, then the rest at once). */
 .stagger > * {
-  animation: page-enter 0.3s ease-out both;
+  animation: page-enter 0.4s ease-out both;
 }
-.stagger > :nth-child(2) { animation-delay: 40ms; }
-.stagger > :nth-child(3) { animation-delay: 80ms; }
-.stagger > :nth-child(4) { animation-delay: 120ms; }
-.stagger > :nth-child(5) { animation-delay: 160ms; }
-.stagger > :nth-child(n + 6) { animation-delay: 200ms; }
+.stagger > :nth-child(2) { animation-delay: 60ms; }
+.stagger > :nth-child(3) { animation-delay: 120ms; }
+.stagger > :nth-child(4) { animation-delay: 180ms; }
+.stagger > :nth-child(5) { animation-delay: 220ms; }
+.stagger > :nth-child(n + 6) { animation-delay: 260ms; }
 
 /* Login: the form rises into place after the page opens. */
 .login-card {
@@ -521,7 +668,7 @@
   display: flex;
   flex-direction: column;
   border-radius: 0;
-  background: #fff;
+  background: var(--color-surface);
 }
 .map-card:fullscreen .map-shell {
   flex: 1;

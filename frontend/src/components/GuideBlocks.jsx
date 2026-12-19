@@ -15,7 +15,7 @@ function BlockTitle({ title, lead }) {
   if (!title && !lead) return null
   return (
     <div className="mb-3">
-      {title && <h4 className="font-bold text-brand-700">{title}</h4>}
+      {title && <h4 className="font-bold text-accent-700">{title}</h4>}
       {lead && <p className={`text-[0.95rem] leading-7 text-ink ${title ? 'mt-1' : ''}`}>{lead}</p>}
     </div>
   )
@@ -24,7 +24,7 @@ function BlockTitle({ title, lead }) {
 function Paragraph({ title, text }) {
   return (
     <div>
-      {title && <h4 className="mb-1.5 font-bold text-brand-700">{title}</h4>}
+      {title && <h4 className="mb-1.5 font-bold text-accent-700">{title}</h4>}
       <p className="text-[0.95rem] leading-8 text-ink">{text}</p>
     </div>
   )
@@ -38,7 +38,7 @@ function Steps({ title, lead, items }) {
       <ol className="space-y-2">
         {items.map((item, i) => (
           <li key={i} className="flex gap-3">
-            <span className="num mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-50 text-xs font-bold text-brand-700">
+            <span className="num mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-50 text-xs font-bold text-accent-700">
               {i + 1}
             </span>
             <p className="text-[0.95rem] leading-7 text-ink">{item}</p>
@@ -66,8 +66,8 @@ function Bullets({ title, lead, items }) {
 }
 
 const TONE_MARK = {
-  do: <CheckIcon className="h-4 w-4 text-brand-600" />,
-  dont: <CloseIcon className="h-4 w-4 text-danger-600" />,
+  do: <CheckIcon className="h-4 w-4 text-accent-600" />,
+  dont: <CloseIcon className="h-4 w-4 text-accent-danger-600" />,
 }
 
 const PHONE = /^0\d{8,9}$/
@@ -77,7 +77,7 @@ function Cell({ value }) {
   const text = String(value ?? '')
   if (PHONE.test(text.trim())) {
     return (
-      <a href={`tel:${text.trim()}`} className="num font-semibold text-brand-700 hover:underline">
+      <a href={`tel:${text.trim()}`} className="num font-semibold text-accent-700 hover:underline">
         {text.trim()}
       </a>
     )
@@ -106,7 +106,7 @@ function Table({ title, lead, head, rows, tones = [] }) {
           </thead>
           <tbody>
             {rows.map((row, r) => (
-              <tr key={r} className="border-t border-line bg-white">
+              <tr key={r} className="border-t border-line bg-surface">
                 {row.map((cell, c) => (
                   <td
                     key={c}
@@ -128,10 +128,10 @@ function Table({ title, lead, head, rows, tones = [] }) {
 
 // Calm notes: a soft background and a coloured icon; only «danger» uses red.
 const NOTE_TONES = {
-  tip: { box: 'bg-canvas', title: 'text-brand-700', icon: BulbIcon, label: 'نصيحة' },
-  info: { box: 'bg-canvas', title: 'text-brand-700', icon: InfoIcon, label: 'معلومة' },
-  warn: { box: 'bg-gold-100/50', title: 'text-gold-700', icon: AlertIcon, label: 'تنبيه' },
-  danger: { box: 'bg-danger-50/70', title: 'text-danger-700', icon: AlertIcon, label: 'انتبه' },
+  tip: { box: 'bg-canvas', title: 'text-accent-700', icon: BulbIcon, label: 'نصيحة' },
+  info: { box: 'bg-canvas', title: 'text-accent-700', icon: InfoIcon, label: 'معلومة' },
+  warn: { box: 'bg-gold-100/50', title: 'text-accent-gold', icon: AlertIcon, label: 'تنبيه' },
+  danger: { box: 'bg-danger-50/70', title: 'text-accent-danger-700', icon: AlertIcon, label: 'انتبه' },
 }
 
 function Note({ tone = 'info', title, text, quote }) {
@@ -165,11 +165,11 @@ function Script({ title, lines, letter }) {
   }
 
   return (
-    <figure className="overflow-hidden rounded-xl border border-line bg-white">
+    <figure className="overflow-hidden rounded-xl border border-line bg-surface">
       <figcaption className="flex items-center justify-between gap-2 px-4 pt-3">
         <span className="text-sm font-semibold text-muted">{title}</span>
-        <button type="button" onClick={copy} className="tap flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-semibold text-muted hover:bg-white hover:text-ink">
-          {copied ? <CheckIcon className="h-4 w-4 text-brand-600" /> : <CopyIcon className="h-4 w-4" />}
+        <button type="button" onClick={copy} className="tap flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-semibold text-muted hover:bg-surface hover:text-ink">
+          {copied ? <CheckIcon className="h-4 w-4 text-accent-600" /> : <CopyIcon className="h-4 w-4" />}
           {copied ? 'تم النسخ' : 'نسخ'}
         </button>
       </figcaption>
@@ -201,7 +201,7 @@ function Figure({ image, caption }) {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="group block w-full overflow-hidden rounded-xl border border-line bg-white shadow-sm transition hover:shadow-md"
+        className="group block w-full overflow-hidden rounded-xl border border-line bg-surface shadow-sm transition hover:shadow-md"
         aria-label={`تكبير الصورة: ${caption}`}
       >
         <img src={src} alt={caption} loading="lazy" className="w-full transition duration-300 group-hover:scale-[1.015]" />
@@ -245,9 +245,9 @@ function Checklist({ lead, items }) {
       <ul className="divide-y divide-line overflow-hidden rounded-xl border border-line">
         {items.map((item, i) => (
           <li key={item}>
-            <label className={`flex cursor-pointer items-center gap-3 px-4 py-2.5 transition-colors ${done.has(i) ? 'bg-brand-50' : 'bg-white hover:bg-canvas'}`}>
+            <label className={`flex cursor-pointer items-center gap-3 px-4 py-2.5 transition-colors ${done.has(i) ? 'bg-brand-50' : 'bg-surface hover:bg-canvas'}`}>
               <input type="checkbox" className="h-4 w-4 shrink-0 accent-brand-600" checked={done.has(i)} onChange={() => toggle(i)} />
-              <span className={`text-[0.95rem] ${done.has(i) ? 'text-brand-700' : 'text-ink'}`}>{item}</span>
+              <span className={`text-[0.95rem] ${done.has(i) ? 'text-accent-700' : 'text-ink'}`}>{item}</span>
             </label>
           </li>
         ))}
@@ -266,7 +266,7 @@ function Ref({ section, stage, text, onNavigate }) {
     <button
       type="button"
       onClick={() => onNavigate(section, stage)}
-      className="tap inline-flex items-center gap-2 rounded-lg text-sm font-semibold text-brand-700 hover:underline"
+      className="tap inline-flex items-center gap-2 rounded-lg text-sm font-semibold text-accent-700 hover:underline"
     >
       {text}
       <ArrowLeftIcon className="h-4 w-4" />

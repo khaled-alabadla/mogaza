@@ -48,18 +48,18 @@ function SectionNav({ sections, value, onChange }) {
             aria-label={s.title}
             onClick={() => onChange(s.id)}
             className={`tap flex shrink-0 items-center gap-3 rounded-xl border px-3 py-2.5 text-start transition-colors lg:py-3 ${
-              active ? 'border-brand-500 bg-white shadow-sm ring-2 ring-brand-100' : 'border-line bg-white hover:border-gray-300 lg:border-transparent lg:bg-transparent lg:hover:border-line lg:hover:bg-white'
+              active ? 'border-brand-500 bg-surface shadow-sm ring-2 ring-brand-100' : 'border-line bg-surface hover:border-gray-300 lg:border-transparent lg:bg-transparent lg:hover:border-line lg:hover:bg-surface'
             }`}
           >
             <span
               className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
-                active ? 'bg-brand-600 text-white' : 'bg-brand-50 text-brand-700'
+                active ? 'bg-brand-600 text-white' : 'bg-brand-50 text-accent-700'
               }`}
             >
               <Icon className="h-[1.1rem] w-[1.1rem]" />
             </span>
             <span className="min-w-0">
-              <span className={`block text-sm font-semibold whitespace-nowrap ${active ? 'text-brand-700' : 'text-ink'}`}>{s.title}</span>
+              <span className={`block text-sm font-semibold whitespace-nowrap ${active ? 'text-accent-700' : 'text-ink'}`}>{s.title}</span>
             </span>
           </button>
         )
@@ -83,7 +83,7 @@ function EmbeddedPage({ section }) {
   const [reloadKey, setReloadKey] = useState(0)
   return (
     <div className="card overflow-hidden">
-      <div className="flex items-center justify-between gap-2 border-b border-line bg-canvas px-4 py-2.5">
+      <div className="flex items-center justify-between gap-2 border-b border-line bg-brand-50/60 px-4 py-2.5">
         <span className="min-w-0 truncate text-xs text-muted" dir="ltr">
           {section.url}
         </span>
@@ -100,7 +100,7 @@ function EmbeddedPage({ section }) {
       </div>
       <div className="relative">
         {loading && (
-          <div className="absolute inset-0 flex items-center justify-center bg-white text-sm text-muted" role="status">
+          <div className="absolute inset-0 flex items-center justify-center bg-surface text-sm text-muted" role="status">
             جارٍ تحميل الصفحة…
           </div>
         )}
@@ -124,7 +124,7 @@ function SectionIntro({ section }) {
   return (
     <div className="card relative flex flex-wrap items-center gap-4 overflow-hidden p-4 sm:p-5">
       <span className="absolute inset-y-0 start-0 w-1 bg-brand-500" aria-hidden="true" />
-      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700 ring-1 ring-brand-100">
+      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-accent-700 ring-1 ring-brand-100">
         <Icon className="h-6 w-6" />
       </span>
       <div className="min-w-0 flex-1">
@@ -157,12 +157,12 @@ function Stage({ stage, number, last, open, onToggle, onNavigate }) {
         >
           <span
             className={`num flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold transition-colors ${
-              open ? 'bg-brand-600 text-white shadow-sm' : 'bg-white text-brand-700 ring-1 ring-brand-100 group-hover:bg-brand-50'
+              open ? 'bg-brand-600 text-white shadow-sm' : 'bg-surface text-accent-700 ring-1 ring-brand-100 group-hover:bg-brand-50'
             }`}
           >
             {number}
           </span>
-          <span className={`flex-1 font-semibold transition-colors ${open ? 'text-brand-700' : 'text-ink group-hover:text-brand-700'}`}>{stage.title}</span>
+          <span className={`flex-1 font-semibold transition-colors ${open ? 'text-accent-700' : 'text-ink group-hover:text-accent-700'}`}>{stage.title}</span>
           <ChevronDownIcon className={`h-5 w-5 text-gray-400 transition-transform ${open ? 'rotate-180' : ''}`} />
         </button>
       </h3>
@@ -236,14 +236,14 @@ export default function GuidePage() {
           {stages.length > 0 && (
             <div className="card overflow-hidden">
               {stages.length > 0 && (
-                <div className="flex items-center justify-between gap-3 border-b border-line bg-canvas/60 px-4 py-2.5 sm:px-5">
+                <div className="flex items-center justify-between gap-3 border-b border-line bg-brand-50/60 px-4 py-2.5 sm:px-5">
                   <p className="text-sm text-muted">
                     <span className="num font-semibold text-ink">{stages.length}</span> مراحل
                   </p>
                   <button
                     type="button"
                     onClick={() => setOpen(allOpen ? new Set() : new Set(stages.map((s) => s.id)))}
-                    className="tap shrink-0 rounded-lg px-2 py-1 text-sm font-medium text-brand-700 hover:bg-brand-50"
+                    className="tap shrink-0 rounded-lg px-2 py-1 text-sm font-medium text-accent-700 hover:bg-brand-50"
                   >
                     {allOpen ? 'طي الكل' : 'فتح الكل'}
                   </button>

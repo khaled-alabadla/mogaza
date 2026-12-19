@@ -24,7 +24,7 @@ function CopyNumbersButton({ location }) {
   return (
     <button
       type="button"
-      className={`icon-action ${state === 'copied' ? 'text-brand-600' : ''}`}
+      className={`icon-action ${state === 'copied' ? 'text-accent-600' : ''}`}
       aria-label={label}
       title={label}
       onClick={() => copyText(text).then(() => setState('copied'), () => setState('failed'))}
@@ -46,7 +46,7 @@ export default function LocationCard({ location, ...actions }) {
         <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
           <h3 className="text-lg leading-snug font-bold text-ink">{location.place_name}</h3>
           {location.neighborhood_name && (
-            <span className="badge bg-brand-50 font-medium text-brand-700 ring-1 ring-brand-100">
+            <span className="badge bg-brand-50 font-medium text-accent-700 ring-1 ring-brand-100">
               <MapIcon className="h-3.5 w-3.5" />
               <span className="sr-only">الحي: </span>
               {location.neighborhood_name}
@@ -55,12 +55,13 @@ export default function LocationCard({ location, ...actions }) {
         </div>
         {location.description && (
           <p className="mt-1.5 flex items-start gap-1.5 text-[0.95rem] leading-7 text-muted">
-            <PinIcon className="mt-1 h-4 w-4 shrink-0 text-danger-600/80" />
+            <PinIcon className="mt-1 h-4 w-4 shrink-0 text-accent-danger-600/80" />
             <span>{location.description}</span>
           </p>
         )}
       </div>
-      <div className="flex items-center gap-3 sm:gap-4">
+      {/* on a phone the actions go under the numbers when they don't fit beside them */}
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2 sm:flex-nowrap sm:gap-4">
         <div className="flex items-center gap-2">
           <NumberBadge label="رقم المبنى" value={location.building_number} />
           <NumberBadge label="رقم الشارع" value={location.street_number} />

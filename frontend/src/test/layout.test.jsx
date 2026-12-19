@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { useCallback, useRef, useState } from 'react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
@@ -21,6 +21,8 @@ function resetAuth(extra = {}) {
 }
 resetAuth()
 vi.mock('../context/AuthContext', () => ({ useAuth: () => auth }))
+const home = vi.hoisted(() => ({ get: vi.fn(async () => ({})) }))
+vi.mock('../services/api', async (original) => ({ ...(await original()), homeApi: home }))
 vi.mock('../context/ToastContext', () => ({ useToast: () => ({ success: vi.fn(), error: vi.fn() }) }))
 
 const { default: UserMenu } = await import('../components/UserMenu')
@@ -169,6 +171,41 @@ describe('MainLayout', () => {
     expect(within(nav).queryByRole('link', { name: 'المستخدمون' })).not.toBeInTheDocument()
     expect(within(nav).getByRole('link', { name: 'الرئيسية' })).toHaveAttribute('aria-current', 'page')
     expect(within(nav).getByRole('link', { name: 'البحث عن المواقع' })).toHaveAttribute('href', '/search')
+  })
+
+  it('shows what waits beside its page', async () => {
+    home.get.mockResolvedValueOnce({ inquiries: { pending: 5 } })
+    renderLayout()
+    const nav = screen.getAllByRole('navigation', { name: 'القائمة الرئيسية' })[0]
+    expect(await within(nav).findByText('5')).toBeInTheDocument()
+    expect(within(nav).getByRole('link', { name: 'الاستفسارات' })).toHaveAttribute('aria-description', '5 بانتظارك')
+  })
+
+  it('Ctrl + K: part of a name, Enter opens the page (also on an Arabic keyboard)', async () => {
+    renderLayout()
+    fireEvent.keyDown(document.body, { code: 'KeyK', key: 'ن', ctrlKey: true })
+    const box = screen.getByRole('combobox', { name: 'إلى أين تريد الانتقال؟' })
+    expect(box).toHaveFocus()
+    expect(screen.queryByRole('option', { name: /المستخدمون/ })).not.toBeInTheDocument() // only the allowed pages
+    await userEvent.type(box, 'مياه')
+    expect(screen.getAllByRole('option')[0]).toHaveTextContent('جدول المياه')
+    await userEvent.keyboard('{Enter}')
+    expect(screen.getByText('محتوى المياه')).toBeInTheDocument()
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'انتقال سريع' }))
+    await userEvent.keyboard('{Escape}')
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+  })
+
+  it('the dark theme is switched on and remembered', async () => {
+    renderLayout()
+    const toggle = screen.getByRole('button', { name: 'الوضع الليلي' })
+    await userEvent.click(toggle)
+    expect(document.documentElement.dataset.theme).toBe('dark')
+    expect(window.localStorage.getItem('theme')).toBe('dark')
+    await userEvent.click(toggle)
+    expect(document.documentElement.dataset.theme).toBeUndefined()
+    expect(window.localStorage.getItem('theme')).toBe('light')
   })
 
   it('opens each new page at its top', async () => {

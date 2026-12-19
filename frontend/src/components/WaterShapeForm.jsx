@@ -111,7 +111,7 @@ export default function WaterShapeForm({ shape, rows, onSubmit, onCancel }) {
 
       <fieldset>
         <legend className="label">
-          أيام وصول المياه <span className="text-danger-600">*</span>
+          أيام وصول المياه <span className="text-accent-danger-600">*</span>
         </legend>
         <div className="flex flex-wrap gap-2">
           {DAYS.map((label, d) => {
@@ -123,7 +123,7 @@ export default function WaterShapeForm({ shape, rows, onSubmit, onCancel }) {
                 onClick={() => toggleDay(d)}
                 aria-pressed={on}
                 className={`tap rounded-lg border px-3.5 py-2 text-sm font-semibold transition-colors ${
-                  on ? 'border-sky-600 bg-sky-600 text-white' : 'border-line bg-white text-ink hover:border-gray-300 hover:bg-gray-50'
+                  on ? 'border-sky-600 bg-sky-600 text-white' : 'border-line bg-surface text-ink hover:border-gray-300 hover:bg-gray-50'
                 }`}
               >
                 {label}
@@ -188,7 +188,7 @@ export default function WaterShapeForm({ shape, rows, onSubmit, onCancel }) {
 
       <fieldset>
         <legend className="label">
-          مصدر المياه <span className="text-danger-600">*</span>
+          مصدر المياه <span className="text-accent-danger-600">*</span>
         </legend>
         <div className="flex flex-wrap gap-2">
           {SOURCE_KINDS.map(([value, label]) => (
@@ -201,7 +201,7 @@ export default function WaterShapeForm({ shape, rows, onSubmit, onCancel }) {
                 pickSupply(value === 'mekorot' ? mekorot : wells.find((w) => String(w.id) === wellId))
               }}
               className={`tap rounded-lg border px-3.5 py-2 text-sm font-semibold transition-colors ${
-                kind === value ? 'border-sky-600 bg-sky-600 text-white' : 'border-line bg-white text-ink hover:border-gray-300 hover:bg-gray-50'
+                kind === value ? 'border-sky-600 bg-sky-600 text-white' : 'border-line bg-surface text-ink hover:border-gray-300 hover:bg-gray-50'
               }`}
             >
               {label}
@@ -212,7 +212,7 @@ export default function WaterShapeForm({ shape, rows, onSubmit, onCancel }) {
         {kind === 'well' && (
           <div className="mt-3 space-y-2">
             <label htmlFor="shape-well" className="label">
-              اسم البئر <span className="text-danger-600">*</span>
+              اسم البئر <span className="text-accent-danger-600">*</span>
             </label>
             <select
               id="shape-well"
