@@ -67,6 +67,22 @@ class UrgentComplaintTests(APITestCase):
         self.assertEqual(self.client.post(URL, {"name": "x"}, format="json").status_code, 403)
         self.assertEqual(self.client.get(f"{URL}export/").status_code, 403)
 
+    def test_main_type_filter_and_counts(self):
+        self.client.force_authenticate(User.objects.create_user("types1", password="pass1234", role=User.Role.ADMIN))
+        for category in ("طرق - إزالة ردم", "طرق- فتح طريق", "صرف صحي - طفح صرف صحي", "طرقات", ""):
+            res = self.client.post(URL, {"name": "مواطن", "category": category}, format="json")
+            self.assertEqual(res.status_code, 201, res.data)
+        data = self.client.get(URL, {"type": "طرق"}).data
+        self.assertEqual(data["count"], 2)  # «طرقات» is another type
+        self.assertEqual({r["category"] for r in data["results"]}, {"طرق - إزالة ردم", "طرق- فتح طريق"})
+        # the counts ignore the chosen type, so the other types stay on offer
+        self.assertEqual({t["name"]: t["count"] for t in data["types"]}, {"طرق": 2, "صرف صحي": 1, "طرقات": 1})
+        res = self.client.get(f"{URL}export/", {"type": "صرف صحي"})
+        sheet = openpyxl.load_workbook(io.BytesIO(res.content)).active
+        text = " ".join(str(c.value) for row in sheet.iter_rows() for c in row if c.value)
+        self.assertIn("النوع: صرف صحي", text)
+        self.assertNotIn("إزالة ردم", text)
+
     def test_excel_export(self):
         self.create(number="00777", name="سعاد", category="صرف صحي", phone="0599000000", submitted_days_ago=4,
                     notes="=HYPERLINK(1)")

@@ -66,6 +66,18 @@ describe('ageText', () => {
 })
 
 describe('UrgentComplaintsPage', () => {
+  it('filters by the main type, in the list and in the Excel link', async () => {
+    urgentApi.list.mockResolvedValue({ ...page([ITEM]), types: [{ name: 'طرق', count: 4 }, { name: 'صرف صحي', count: 2 }] })
+    renderPage()
+    const chips = within(await screen.findByRole('group', { name: 'تصفية حسب النوع' }))
+    expect(chips.getByRole('button', { name: 'كل الأنواع' })).toHaveAttribute('aria-pressed', 'true')
+    await userEvent.click(chips.getByRole('button', { name: /صرف صحي/ }))
+    expect(urgentApi.list.mock.lastCall[0]).toMatchObject({ type: 'صرف صحي', status: 'unresolved', page: 1 })
+    expect(decodeURIComponent(screen.getByRole('link', { name: /تصدير Excel/ }).getAttribute('href'))).toContain('type=صرف+صحي')
+    await userEvent.click(chips.getByRole('button', { name: 'كل الأنواع' }))
+    expect(urgentApi.list.mock.lastCall[0]).not.toHaveProperty('type')
+  })
+
   it('opens on «لم يتم الحل» with the count, the age and an Excel link with the filters', async () => {
     renderPage()
     expect(await screen.findByText('انقطاع مياه')).toBeInTheDocument()

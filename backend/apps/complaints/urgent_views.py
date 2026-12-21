@@ -1,13 +1,19 @@
 """
 «الشكاوى العاجلة» — complaints of the main system followed up here until they are resolved:
 
-    GET/POST             /api/urgent-complaints/                ?status=unresolved|resolved  ?search=
+    GET/POST             /api/urgent-complaints/                ?status=unresolved|resolved  ?search=  ?type=
     GET/PUT/PATCH/DELETE /api/urgent-complaints/{id}/          (DELETE = soft delete, admin can restore)
     POST                 /api/urgent-complaints/mark-resolved/  {"ids": [...], "resolved": true|false}
     GET                  /api/urgent-complaints/export/         the list's filters → Excel (.xlsx)
 
+The main type is the part of «نوع الشكوى» before the dash («طرق - إزالة ردم» → «طرق»). The list also returns
+`types` (each with its count under the other filters).
+
 Permissions: urgent.view (read), urgent.edit (add / edit / delete / mark), urgent.export (Excel).
 """
+import re
+from collections import Counter
+
 from django.db.models import F
 from django.utils import timezone
 from rest_framework.decorators import action
@@ -36,6 +42,11 @@ EXPORT_COLUMNS = [
 ]
 
 
+def main_type(category):
+    """«طرق - إزالة ردم» → «طرق»: the part before the first dash (the whole text when there is none)."""
+    return " ".join(re.split(r"[-–—]", category or "", maxsplit=1)[0].split())
+
+
 class UrgentPermission(BasePermission):
     message = DENIED
 
@@ -57,6 +68,13 @@ class UrgentComplaintViewSet(TrackedViewSet):
     primary_name_field = "name"
 
     def get_queryset(self):
+        qs = self.queryset_of_all_types()
+        wanted = main_type(text_param(self.request, "type"))
+        if wanted and self.action in ("list", "export"):
+            qs = qs.filter(pk__in=[pk for pk, category in qs.values_list("pk", "category") if main_type(category) == wanted])
+        return qs
+
+    def queryset_of_all_types(self):
         qs = super().get_queryset().select_related("resolved_by")
         if not text_param(self.request, "search"):
             # the oldest complaints first: they are the most urgent (unknown dates after them)
@@ -70,6 +88,10 @@ class UrgentComplaintViewSet(TrackedViewSet):
         response = super().list(request, *args, **kwargs)
         response.data["unresolved_count"] = UrgentComplaint.active.filter(
             status=UrgentComplaint.Status.UNRESOLVED).count()
+        counts = Counter(main_type(c) for c in self.queryset_of_all_types().values_list("category", flat=True))
+        counts.pop("", None)
+        response.data["types"] = [{"name": name, "count": count}
+                                  for name, count in sorted(counts.items(), key=lambda i: (-i[1], i[0]))]
         return response
 
     @action(detail=False, methods=["post"], url_path="mark-resolved")
@@ -100,6 +122,8 @@ class UrgentComplaintViewSet(TrackedViewSet):
         status_filter = text_param(request, "status")
         filters = [f"الحالة: {UrgentComplaint.Status(status_filter).label}" if status_filter in UrgentComplaint.Status.values
                    else "الحالة: الكل"]
+        if main_type(text_param(request, "type")):
+            filters.append(f"النوع: {main_type(text_param(request, 'type'))[:100]}")
         search = text_param(request, "search")
         if search:
             filters.append(f"البحث: «{search[:100]}»")

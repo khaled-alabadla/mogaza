@@ -31,6 +31,38 @@ const STATUS_TABS = [
   { value: '', label: 'الكل' },
 ]
 
+/**
+ * The main types (the part of «نوع الشكوى» before the dash) as chips with their counts. The chosen one stays
+ * listed even when nothing of it is left, so it can always be left again.
+ */
+function TypeChips({ types, value, onChange }) {
+  const listed = value && !types.some((t) => t.name === value) ? [...types, { name: value, count: 0 }] : types
+  if (!listed.length) return null
+  return (
+    <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label="تصفية حسب النوع">
+      {[{ name: '' }, ...listed].map(({ name, count }) => {
+        const active = name === value
+        return (
+          <button
+            key={name || 'all'}
+            type="button"
+            aria-pressed={active}
+            onClick={() => onChange(name)}
+            className={`tap flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-semibold transition-colors ${
+              active ? 'bg-brand-700 text-white shadow-sm' : 'bg-surface text-muted ring-1 ring-line hover:text-ink'
+            }`}
+          >
+            {name || 'كل الأنواع'}
+            {count !== undefined && (
+              <span className={`num min-w-5 rounded-full px-1.5 text-center text-xs leading-5 ${active ? 'bg-white/20' : 'bg-canvas'}`}>{count}</span>
+            )}
+          </button>
+        )
+      })}
+    </div>
+  )
+}
+
 /** The form (three to a row on wide screens). «مقدمة منذ» is typed in days; the server keeps the date. */
 const FIELDS = [
   { name: 'number', label: 'رقم الشكوى', maxLength: 50, numeric: true, inputMode: 'numeric', third: true },
@@ -218,6 +250,7 @@ export default function UrgentComplaintsPage() {
   const subtitle = useText('urgent.subtitle')
   const [tab, setTab] = useState('unresolved')
   const [search, setSearch] = useState('')
+  const [type, setType] = useState('') // the main type, '' = all of them
   const [page, setPage] = useState(1)
   const [editing, setEditing] = useState(null) // { item | null, pasting, fields (read from the message) }
   const [openId, setOpenId] = useState(null) // the complaint whose details are shown beside the list
@@ -227,8 +260,9 @@ export default function UrgentComplaintsPage() {
     const f = {}
     if (tab) f.status = tab
     if (debounced.trim()) f.search = debounced.trim()
+    if (type) f.type = type
     return f
-  }, [tab, debounced])
+  }, [tab, debounced, type])
   const params = useMemo(() => ({ ...filters, page, page_size: PAGE_SIZE }), [filters, page])
   const { data, loading, error, reload } = usePagedList(urgentApi.list, params)
 
@@ -302,6 +336,8 @@ export default function UrgentComplaintsPage() {
         />
       </div>
 
+      <TypeChips types={data.types || []} value={type} onChange={changeFilter(setType)} />
+
       <AsyncContent
         loading={loading}
         error={error}
@@ -310,7 +346,7 @@ export default function UrgentComplaintsPage() {
         empty={
           <EmptyState
             icon={AlertIcon}
-            title={searching ? 'لا توجد نتائج مطابقة' : tab === 'unresolved' ? 'لا توجد شكاوى عاجلة بانتظار الحل' : 'لا توجد شكاوى'}
+            title={searching || type ? 'لا توجد نتائج مطابقة' : tab === 'unresolved' ? 'لا توجد شكاوى عاجلة بانتظار الحل' : 'لا توجد شكاوى'}
             action={addButton}
           />
         }
