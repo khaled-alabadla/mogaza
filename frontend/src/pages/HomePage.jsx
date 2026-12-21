@@ -411,21 +411,12 @@ function WelcomeBand({ name, summary, loadedAt, now, error }) {
 }
 
 const CLOCK = new Intl.DateTimeFormat('ar-u-nu-latn', { hour: 'numeric', minute: '2-digit', hour12: true })
-const WORK_START = 8 // the working day, for its progress line
-const WORK_END = 15
-
-/**
- * «يومك»: the time in large figures and how far the working day has gone, on the banner's liquid panel.
- * Decorative and calm: it only echoes the clock.
- */
+/** «الوقت الآن»: the time in large figures on the banner's liquid panel. Decorative: it only echoes the clock. */
 function DayCard({ now }) {
   const date = new Date(now)
-  const hours = date.getHours() + date.getMinutes() / 60
-  const progress = Math.min(1, Math.max(0, (hours - WORK_START) / (WORK_END - WORK_START)))
   const parts = CLOCK.formatToParts(date)
   const time = parts.filter((p) => p.type === 'hour' || p.type === 'minute' || p.type === 'literal').map((p) => p.value).join('')
   const period = parts.find((p) => p.type === 'dayPeriod')?.value
-  const working = hours >= WORK_START && hours < WORK_END // outside the working day only the time shows
   return (
     <div className="w-48 text-center xl:w-56" aria-hidden="true">
       <p className="text-xs text-muted">الوقت الآن</p>
@@ -433,14 +424,6 @@ function DayCard({ now }) {
         {time}
         <span className="text-base font-medium text-muted">{period}</span>
       </p>
-      {working && (
-        <div className="mt-5">
-          <div className="h-2 overflow-hidden rounded-full bg-brand-100">
-            <div className="h-full rounded-full bg-brand-600 transition-[width] duration-700" style={{ width: `${progress * 100}%` }} />
-          </div>
-          <p className="mt-2 text-xs text-muted">مضى {Math.round(progress * 100)}% من الدوام</p>
-        </div>
-      )}
     </div>
   )
 }
