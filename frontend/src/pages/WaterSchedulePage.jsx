@@ -29,7 +29,33 @@ const VIEWS = [
 ]
 
 /** The printed page: A4 portrait, a row never split across two pages. */
-const PRINT_CSS = '@page { size: A4 portrait; margin: 12mm; }'
+const PRINT_CSS =
+  '@page { size: A4 portrait; margin: 9mm 10mm 13mm; @bottom-center { content: "صفحة " counter(page) " من " counter(pages); font-size: 9pt; color: #555; } }'
+
+/** The printed «حسب الأيام» sheet: one bordered row per day, Saturday first, the day in a shaded cell. Print only. */
+function PrintDays({ days, columns }) {
+  return (
+    <div className="hidden space-y-1.5 px-px print:block" data-print-sheet>
+      {days.map(({ day, name, areas }) => (
+        <section key={day} aria-label={name} className="grid break-inside-avoid grid-cols-[5.5rem_1fr] border border-gray-500">
+          <h3 className="flex items-center justify-center border-e border-gray-500 bg-gray-200 px-2 text-[13px] font-bold text-black">{name}</h3>
+          {areas.length ? (
+            <ul className="gap-x-3 px-2.5 py-1.5 text-[10.5px] leading-[1.55] text-black" style={{ columnCount: columns }}>
+              {[...areas].sort(byArabicName).map((a) => (
+                <li key={a.name} className="flex items-baseline gap-1.5 break-inside-avoid">
+                  <span className="h-1 w-1 shrink-0 translate-y-[-1px] bg-gray-700" aria-hidden="true" />
+                  {a.name}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="px-2.5 py-1.5 text-[10.5px] text-gray-600">لا توجد مواعيد في هذا اليوم.</p>
+          )}
+        </section>
+      ))}
+    </div>
+  )
+}
 
 /** Two ways to read the same table: one row per weekday (the default), or as on the paper (one row per set of days). */
 const MODES = [
@@ -53,11 +79,11 @@ const byArabicName = (a, b) => a.name.localeCompare(b.name, 'ar')
 /** A compact list (icon, choice, arrow) used for the display mode and the water source. */
 function PillSelect({ label, icon: Icon, value, onChange, options }) {
   return (
-    <div className="relative flex h-[2.625rem] items-center rounded-xl bg-surface shadow-[0_1px_2px_rgb(16_24_40/0.05)] ring-1 ring-line transition-shadow focus-within:ring-2 focus-within:ring-brand-500 hover:ring-gray-300">
+    <div className="relative flex h-[2.625rem] items-center rounded-full bg-surface shadow-[0_1px_2px_rgb(16_24_40/0.05)] ring-1 ring-line transition-shadow focus-within:ring-2 focus-within:ring-brand-500 hover:ring-gray-300">
       <Icon className="pointer-events-none absolute start-3 h-4 w-4 text-accent-600" />
       <select
         aria-label={label}
-        className="h-full cursor-pointer appearance-none rounded-xl bg-transparent ps-9 pe-9 text-sm font-semibold text-ink focus:outline-none"
+        className="h-full cursor-pointer appearance-none rounded-full bg-transparent ps-9 pe-9 text-sm font-semibold text-ink focus:outline-none"
         value={value}
         onChange={(e) => onChange(e.target.value)}
       >
@@ -101,11 +127,22 @@ export default function WaterSchedulePage() {
   const [editing, setEditing] = useState(null) // { row | null }
   const [printedAt, setPrintedAt] = useState(() => new Date())
 
-  // the printed header shows when it was printed (button or Ctrl+P)
+  // the printed header shows when it was printed (button or Ctrl+P). The one-page sheet exists only while
+  // printing (so the screen list isn't doubled), drawn before the browser takes the page
+  const [printing, setPrinting] = useState(false)
   useEffect(() => {
-    const stamp = () => flushSync(() => setPrintedAt(new Date()))
+    const stamp = () =>
+      flushSync(() => {
+        setPrintedAt(new Date())
+        setPrinting(true)
+      })
+    const done = () => setPrinting(false)
     window.addEventListener('beforeprint', stamp)
-    return () => window.removeEventListener('beforeprint', stamp)
+    window.addEventListener('afterprint', done)
+    return () => {
+      window.removeEventListener('beforeprint', stamp)
+      window.removeEventListener('afterprint', done)
+    }
   }, [])
 
   const load = useCallback((signal) => {
@@ -244,15 +281,23 @@ export default function WaterSchedulePage() {
   // the original row (all sources), so editing from a source view never drops the other areas
   const fullRow = (row) => data.results.find((r) => r.id === row.id) || row
 
+  // On paper the week always runs Saturday → Friday (the screen starts from today). Wider tables get more columns
+  // so the whole sheet stays on one page.
+  const printDays = byDay
+    .filter((d) => (searchedDay === null ? d.areas.length || !query.trim() : d.day === searchedDay))
+    .sort((a, b) => a.day - b.day)
+  const widest = Math.max(0, ...printDays.map((d) => d.areas.length))
+  const printColumns = widest <= 12 ? 3 : widest <= 24 ? 4 : 5
+
   return (
     <div>
       <style>{PRINT_CSS}</style>
       {/* the printed page gets a formal letterhead instead of the screen header */}
-      <header className="mb-4 hidden items-center gap-4 border-b-2 border-gray-700 pb-3 print:flex">
-        <img src={logo} alt="" className="h-16 w-16 object-contain" />
+      <header className="mb-3 hidden items-center gap-4 border-b-[3px] border-double border-gray-700 pb-2 print:flex">
+        <img src={logo} alt="" className="h-12 w-12 object-contain" />
         <div className="flex-1">
           <p className="text-base font-bold text-black">بلدية غزة | قسم المعلومات والشكاوي</p>
-          <p className="mt-0.5 text-xl font-bold text-black">
+          <p className="mt-0.5 text-lg font-bold text-black">
             {view.title}
             {mode === 'days' && ' (حسب الأيام)'}
           </p>
@@ -355,7 +400,8 @@ export default function WaterSchedulePage() {
         {!rows.length ? (
           <EmptyState title={`لا توجد نتائج مطابقة لـ «${query}»`} hint="جرّب كتابة جزء أقصر من اسم المنطقة." />
         ) : mode === 'days' ? (
-          <div className="card divide-y divide-line overflow-hidden print:rounded-none print:border-gray-600 print:shadow-none print:divide-gray-600">
+          <>
+          <div className={`card divide-y divide-line overflow-hidden ${printing ? 'print:hidden' : ''}`}>
             {byDay
               // searching a weekday («الثلاثاء») shows that day only; otherwise days without a match are hidden
               .filter((d) => (searchedDay === null ? d.areas.length || !query.trim() : d.day === searchedDay))
@@ -364,8 +410,8 @@ export default function WaterSchedulePage() {
                 const isTomorrow = data.today !== null && data.today !== undefined && day === (data.today + 1) % 7
                 const sorted = [...areas].sort(byArabicName)
                 return (
-                  <section key={day} aria-label={name} className={`break-inside-avoid ${isToday ? 'bg-brand-50/40 print:bg-transparent' : ''}`}>
-                    <h3 className="flex items-center gap-3 px-4 pt-3.5 pb-2 sm:px-5 print:py-2">
+                  <section key={day} aria-label={name} className={`break-inside-avoid print:grid print:grid-cols-[6.5rem_1fr] print:border print:border-gray-500 ${isToday ? 'bg-brand-50/40 print:bg-transparent' : ''}`}>
+                    <h3 className="flex items-center gap-3 px-4 pt-3.5 pb-2 sm:px-5 print:items-start print:border-e print:border-gray-500 print:bg-gray-200 print:px-3 print:py-2">
                       <span className={`text-base font-bold ${isToday ? 'text-accent-700' : 'text-ink'} print:text-ink`}>{name}</span>
                       {isToday && (
                         <span className="badge bg-brand-600 text-white shadow-sm print:hidden">
@@ -375,13 +421,13 @@ export default function WaterSchedulePage() {
                       )}
                       {isTomorrow && <span className="badge bg-gold-100 text-accent-gold print:hidden">غداً</span>}
                     </h3>
-                    <div className="px-4 pb-4 sm:px-5">
+                    <div className="px-4 pb-4 sm:px-5 print:px-3 print:py-2">
                       {sorted.length ? (
-                        <ul className="columns-2 gap-x-6 text-[0.95rem] leading-8 text-ink sm:columns-3 lg:columns-4">
+                        <ul className="columns-2 gap-x-6 text-[0.95rem] leading-8 text-ink sm:columns-3 lg:columns-4 print:columns-4 print:gap-x-3 print:text-[10.5px] print:leading-[1.55]">
                           {sorted.map((a) => (
                             <li key={a.name} className="flex items-baseline gap-2 break-inside-avoid">
                               <span
-                                className={`mt-[0.6rem] h-1.5 w-1.5 shrink-0 rounded-full ${(!view.value && SOURCE_DOTS[a.source]) || 'bg-gray-300'} print:bg-gray-500`}
+                                className={`mt-[0.6rem] h-1.5 w-1.5 shrink-0 rounded-full ${(!view.value && SOURCE_DOTS[a.source]) || 'bg-gray-300'} print:bg-gray-700`}
                                 title={a.source ? a.source_display : undefined}
                                 aria-hidden="true"
                               />
@@ -397,16 +443,18 @@ export default function WaterSchedulePage() {
                 )
               })}
           </div>
+          {printing && <PrintDays days={printDays} columns={printColumns} />}
+          </>
         ) : (
-          <ul className="card divide-y divide-line overflow-hidden print:rounded-none print:border-gray-600 print:shadow-none print:divide-gray-600">
+          <ul className="card divide-y divide-line overflow-hidden print:space-y-2.5 print:divide-y-0 print:overflow-visible print:rounded-none print:border-0 print:bg-transparent print:shadow-none">
             {rows.map(({ row, matches }) => {
               const isToday = row.days.includes(data.today)
               const isTomorrow = !isToday && data.today !== null && data.today !== undefined && row.days.includes((data.today + 1) % 7)
               const sorted = [...row.area_list].sort(byArabicName)
               return (
-                <li key={row.id} className={`break-inside-avoid ${isToday ? 'bg-brand-50/40 print:bg-transparent' : ''}`}>
-                  <div className="flex items-center gap-2 pe-2 sm:pe-3">
-                    <h3 className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-1 px-4 pt-3.5 pb-2 sm:px-5 print:py-2">
+                <li key={row.id} className={`break-inside-avoid print:grid print:grid-cols-[6.5rem_1fr] print:border print:border-gray-500 ${isToday ? 'bg-brand-50/40 print:bg-transparent' : ''}`}>
+                  <div className="flex items-center gap-2 pe-2 sm:pe-3 print:contents">
+                    <h3 className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-1 px-4 pt-3.5 pb-2 sm:px-5 print:items-start print:border-e print:border-gray-500 print:bg-gray-200 print:px-3 print:py-2">
                       <span className={`text-base font-bold ${isToday ? 'text-accent-700' : 'text-ink'} print:text-ink`}>{formatDays(row.days)}</span>
                       {isToday && (
                         <span className="badge bg-brand-600 text-white shadow-sm print:hidden">
@@ -427,18 +475,18 @@ export default function WaterSchedulePage() {
                       </div>
                     )}
                   </div>
-                  <div className="px-4 pb-4 sm:px-5">
-                    <ul className="columns-2 gap-x-6 text-[0.95rem] leading-8 text-ink sm:columns-3 lg:columns-4">
+                  <div className="px-4 pb-4 sm:px-5 print:px-2.5 print:py-1.5">
+                    <ul className="columns-2 gap-x-6 text-[0.95rem] leading-8 text-ink sm:columns-3 lg:columns-4 print:columns-4 print:gap-x-3 print:text-[10.5px] print:leading-[1.55]">
                       {sorted.map((a) => (
                         <li key={a.id} className="flex items-baseline gap-2 break-inside-avoid">
                           {!view.value && SOURCE_DOTS[a.source] ? (
                             <span
-                              className={`mt-[0.6rem] h-1.5 w-1.5 shrink-0 rounded-full ${SOURCE_DOTS[a.source]} print:bg-gray-500`}
+                              className={`mt-[0.6rem] h-1.5 w-1.5 shrink-0 rounded-full ${SOURCE_DOTS[a.source]} print:bg-gray-700`}
                               title={a.source_display}
                               aria-label={a.source_display}
                             />
                           ) : (
-                            <span className="mt-[0.6rem] h-1.5 w-1.5 shrink-0 rounded-full bg-gray-300 print:bg-gray-500" aria-hidden="true" />
+                            <span className="mt-[0.6rem] h-1.5 w-1.5 shrink-0 rounded-full bg-gray-300 print:bg-gray-700" aria-hidden="true" />
                           )}
                           <span className={matches && matches.has(a.id) ? 'rounded bg-gold-100 px-1 font-semibold' : undefined}>{a.name}</span>
                         </li>

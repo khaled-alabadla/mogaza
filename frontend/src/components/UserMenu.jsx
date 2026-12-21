@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
+import { NAV_LINKS, canOpen } from './navLinks'
 import useDismiss from '../hooks/useDismiss'
 import { displayName } from '../utils/format'
 import Avatar from './Avatar'
@@ -11,7 +12,8 @@ const itemClass =
 
 /** Account button (avatar + name + role) with a small menu: the profile page, sign out. */
 export default function UserMenu() {
-  const { user, loading, logout } = useAuth()
+  const auth = useAuth()
+  const { user, loading, logout } = auth
   const navigate = useNavigate()
   const [menuOpen, setMenuOpen] = useState(false)
   const buttonRef = useRef(null)
@@ -44,6 +46,7 @@ export default function UserMenu() {
   }
 
   const name = displayName(user)
+  const accountLinks = NAV_LINKS.filter((l) => l.account && canOpen(auth, l)) // «المستخدمون»، «سجل العمليات»
 
   return (
     <div className="relative md:border-s md:border-line md:ps-3">
@@ -74,7 +77,7 @@ export default function UserMenu() {
           role="menu"
           aria-label={`حساب ${name}`}
           onKeyDown={onMenuKeyDown}
-          className="absolute end-0 top-full z-40 mt-2 w-60 overflow-hidden rounded-xl border border-line bg-surface p-1.5 shadow-lg"
+          className="absolute end-0 top-full z-40 mt-2 w-60 overflow-hidden rounded-2xl border border-line bg-surface p-1.5 shadow-lg"
         >
           <div className="border-b border-line px-3 pt-2 pb-3 sm:hidden">
             <div className="text-sm font-semibold text-ink">{name}</div>
@@ -92,6 +95,21 @@ export default function UserMenu() {
             <UserIcon className="h-4 w-4 text-muted" />
             الملف الشخصي
           </button>
+          {accountLinks.map(({ to, label, icon: Icon }) => (
+            <button
+              key={to}
+              type="button"
+              role="menuitem"
+              className={`${itemClass} text-ink hover:bg-canvas focus-visible:bg-canvas`}
+              onClick={() => {
+                setMenuOpen(false)
+                navigate(to)
+              }}
+            >
+              <Icon className="h-4 w-4 text-muted" />
+              {label}
+            </button>
+          ))}
           <button
             type="button"
             role="menuitem"

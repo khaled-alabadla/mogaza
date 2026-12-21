@@ -15,11 +15,11 @@ export default function useNavCounts(enabled, pathname) {
     loadedAt.current = Date.now()
     try {
       const data = await homeApi.get()
-      setCounts({
-        '/urgent': data?.urgent?.open || 0,
-        '/complaints': data?.complaints?.pending || 0,
-        '/inquiries': data?.inquiries?.pending || 0,
-      })
+      const next = {}
+      if (data?.urgent) next['/urgent'] = data.urgent.open || 0
+      if (data?.complaints) next['/complaints'] = data.complaints.pending || 0
+      if (data?.inquiries) next['/inquiries'] = data.inquiries.pending || 0
+      setCounts(next)
     } catch {
       /* the menu works without its counts */
     }

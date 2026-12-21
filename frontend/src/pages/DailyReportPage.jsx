@@ -71,7 +71,7 @@ function ReportCard({ report, cardRef }) {
           <p className="mt-1 text-sm text-white/75">قسم المعلومات والشكاوي · بلدية غزة</p>
         </div>
         <div className="relative rounded-xl bg-white/10 px-5 py-3 text-center ring-1 ring-white/15">
-          <p className="text-sm font-semibold text-gold-400">{dayName(report.report_date)}</p>
+          <p className="text-sm font-semibold text-brand-100">{dayName(report.report_date)}</p>
           <p className="num mt-0.5 text-2xl font-bold">{shortDate(report.report_date)}</p>
         </div>
       </header>

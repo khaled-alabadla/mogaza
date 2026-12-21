@@ -249,7 +249,7 @@ describe('MainLayout', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
 
-  it('collapses the desktop sidebar to icons and remembers it', async () => {
+  it('folds the desktop sidebar to icons and remembers it', async () => {
     window.localStorage.removeItem('sidebar-collapsed')
     const { unmount } = renderLayout()
     await userEvent.click(screen.getByRole('button', { name: 'طي القائمة' }))
@@ -258,6 +258,16 @@ describe('MainLayout', () => {
     renderLayout()
     expect(screen.getByRole('button', { name: 'توسيع القائمة' })).toHaveAttribute('aria-pressed', 'true')
     window.localStorage.removeItem('sidebar-collapsed')
+  })
+
+  it('keeps the admin pages in the account menu, not in the sidebar', async () => {
+    resetAuth({ user: { username: 'a', role_display: 'مدير' }, isAuthenticated: true, isAdmin: true, permissions: [] })
+    renderLayout()
+    const nav = screen.getAllByRole('navigation', { name: 'القائمة الرئيسية' })[0]
+    expect(within(nav).queryByRole('link', { name: 'المستخدمون' })).not.toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: /^حساب/ }))
+    expect(screen.getByRole('menuitem', { name: 'المستخدمون' })).toBeInTheDocument()
+    expect(screen.getByRole('menuitem', { name: 'سجل العمليات' })).toBeInTheDocument()
   })
 
   it('has no sidebar nor menu button for signed-out visitors without public search', () => {

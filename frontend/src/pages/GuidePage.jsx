@@ -47,7 +47,7 @@ function SectionNav({ sections, value, onChange }) {
             aria-selected={active}
             aria-label={s.title}
             onClick={() => onChange(s.id)}
-            className={`tap flex shrink-0 items-center gap-3 rounded-xl border px-3 py-2.5 text-start transition-colors lg:py-3 ${
+            className={`tap flex shrink-0 items-center gap-3 rounded-2xl border px-3 py-2.5 text-start transition-colors lg:py-3 ${
               active ? 'border-brand-500 bg-surface shadow-sm ring-2 ring-brand-100' : 'border-line bg-surface hover:border-gray-300 lg:border-transparent lg:bg-transparent lg:hover:border-line lg:hover:bg-surface'
             }`}
           >

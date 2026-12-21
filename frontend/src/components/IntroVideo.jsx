@@ -71,7 +71,7 @@ export function IntroVideoCard({ className = '' }) {
         onClick={video.open}
         className={`group flex w-full items-center gap-4 overflow-hidden rounded-3xl bg-gradient-to-l from-brand-800 to-brand-600 p-4 text-start text-white shadow-sm ring-1 ring-brand-700/30 transition hover:shadow-md sm:p-5 ${className}`}
       >
-        <span className="flex h-14 w-14 flex-none items-center justify-center rounded-full bg-white text-brand-700 shadow-lg ring-4 ring-gold-400/60 transition group-hover:scale-105">
+        <span className="flex h-14 w-14 flex-none items-center justify-center rounded-full bg-white text-brand-700 shadow-lg ring-4 ring-white/25 transition group-hover:scale-105">
           <PlayIcon className="h-6 w-6 translate-x-[-1px]" />
         </span>
         <span className="min-w-0">

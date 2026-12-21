@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import EmptyState from '../components/EmptyState'
+import { Banner } from '../components/PageHeader'
 import {
   AlertIcon,
   ArrowLeftIcon,
@@ -12,10 +13,10 @@ import {
   MegaphoneIcon,
   PinIcon,
   QuestionIcon,
+  SearchIcon,
   ShieldIcon,
 } from '../components/Icons'
 import Segmented from '../components/Segmented'
-import BrandBand from '../components/BrandBand'
 import { useAuth } from '../context/AuthContext'
 import { useContentValue } from '../context/ContentContext'
 import { homeApi } from '../services/api'
@@ -29,7 +30,7 @@ const SOURCES = [
   { value: 'wells', label: 'الآبار المحلية', dot: 'bg-gold-400' },
 ]
 const SOURCE_DOTS = Object.fromEntries(SOURCES.map((s) => [s.value, s.dot]))
-const AREAS_SHOWN = 24 // on large screens
+const AREAS_SHOWN = 15 // on large screens: as tall as the circulars beside it
 const AREAS_SHOWN_PHONE = 10 // on phones, so the circulars below stay close
 const TIPS_SHOWN = 6 // two even rows of three on a wide screen
 const REPORT_DATE = new Intl.DateTimeFormat('ar-u-nu-latn', { weekday: 'long', day: 'numeric', month: 'long' })
@@ -178,31 +179,41 @@ function CountUp({ value }) {
  */
 function StatusTile({ to, icon: Icon, label, value, text, hint, tone, calm, calmText }) {
   const tones = {
-    danger: { tile: 'bg-danger-50 text-accent-danger-700', stripe: 'bg-danger-600', text: 'text-accent-danger-700' },
+    danger: { tile: 'bg-white/15 text-white', dark: true, text: 'text-white' },
     gold: { tile: 'bg-gold-100 text-accent-gold', text: 'text-accent-gold' },
   }
   const look = tones[tone]
+  const dark = !calm && look.dark // the urgent complaints stand out as the dark green card
   return (
-    <Link to={to} className="card card-lift group relative flex flex-col gap-4 overflow-hidden p-4 sm:p-6">
-      {!calm && look.stripe && <span className={`absolute inset-x-0 top-0 h-1 ${look.stripe}`} aria-hidden="true" />}
+    <Link
+      to={to}
+      className={`card card-lift group relative flex flex-col gap-5 overflow-hidden p-5 sm:p-6 ${dark ? 'border-transparent bg-brand-800 text-white' : ''}`}
+    >
       <div className="flex items-center justify-between gap-2">
-        <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl ${calm ? 'bg-brand-50 text-accent-700' : look.tile}`}>
+        <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full ${calm ? 'bg-brand-50 text-accent-700' : look.tile}`}>
           {calm ? <CheckIcon className="h-5 w-5" /> : <Icon className="h-5 w-5" />}
         </span>
-        <ArrowLeftIcon className="h-4 w-4 shrink-0 text-gray-300 transition-transform group-hover:-translate-x-1 group-hover:text-accent-600" />
+        <span
+          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-colors ${
+            dark ? 'border-white/25 text-white group-hover:bg-white group-hover:text-brand-800' : 'border-line text-muted group-hover:bg-brand-700 group-hover:text-white'
+          }`}
+          aria-hidden="true"
+        >
+          <ArrowLeftIcon className="h-4 w-4" />
+        </span>
       </div>
       <div className="flex flex-1 flex-col">
-        <p className="text-xs font-semibold text-muted sm:text-sm">{label}</p>
+        <p className={`text-xs font-semibold sm:text-sm ${dark ? 'text-white/75' : 'text-muted'}`}>{label}</p>
         {calm ? (
           <p className="mt-1 text-base font-bold text-accent-700 sm:text-lg">{calmText}</p>
         ) : text ? (
           <p className={`mt-1 text-base font-bold sm:text-lg ${look.text}`}>{text}</p>
         ) : (
-          <p className="mt-0.5 text-2xl font-bold text-ink sm:text-3xl">
+          <p className={`mt-0.5 text-3xl font-semibold sm:text-[2.6rem] sm:leading-tight ${dark ? 'text-white' : 'text-ink'}`}>
             <CountUp value={value} />
           </p>
         )}
-        {hint && <p className="mt-auto pt-1.5 text-xs text-muted">{hint}</p>}
+        {hint && <p className={`mt-auto pt-1.5 text-xs ${dark ? 'text-white/70' : 'text-muted'}`}>{hint}</p>}
       </div>
     </Link>
   )
@@ -225,12 +236,12 @@ function Panel({ icon: Icon, title, badge, tools, to, linkLabel = 'عرض الك
   return (
     <section className={`card flex flex-col overflow-hidden ${className}`} aria-label={title}>
       <header className="flex flex-wrap items-center gap-x-2.5 gap-y-2 px-4 pt-4 sm:px-6 sm:pt-5">
-        <Icon className="h-5 w-5 text-accent-600" />
-        <h2 className="font-bold text-ink">{title}</h2>
+        <Icon className="h-9 w-9 rounded-full bg-brand-50 p-2 text-accent-600" />
+        <h2 className="font-semibold text-ink">{title}</h2>
         {badge}
         {tools}
         {to && (
-          <Link to={to} className="ms-auto inline-flex items-center gap-1 text-sm font-medium text-accent-700 hover:underline">
+          <Link to={to} className="hit ms-auto inline-flex items-center gap-1 text-sm font-medium text-accent-700 hover:underline">
             {linkLabel}
             <ArrowLeftIcon className="h-3.5 w-3.5" />
           </Link>
@@ -292,7 +303,7 @@ function WaterPanel({ water, className }) {
             ))}
           </ul>
           {hiddenOnPhone && (
-            <button type="button" onClick={() => setExpanded(true)} className="mt-2 text-sm font-medium text-accent-700 hover:underline sm:hidden">
+            <button type="button" onClick={() => setExpanded(true)} className="hit mt-2 text-sm font-medium text-accent-700 hover:underline sm:hidden">
               عرض كل المناطق (<span className="num">{sorted.length}</span>)
             </button>
           )}
@@ -355,34 +366,82 @@ function CircularsPanel({ circulars, className }) {
 function WelcomeBand({ name, summary, loadedAt, now, error }) {
   const today = new Date(now)
   const hijri = hijriDate(today)
+  const { can } = useAuth()
+  const actions = [
+    can('water.view') && { to: '/water', label: 'جدول المياه', icon: DropIcon, primary: true },
+    can('search.view') && { to: '/search', label: 'البحث عن موقع', icon: SearchIcon },
+  ].filter(Boolean)
   return (
-    <BrandBand label="ترحيب" className="px-5 pt-7 pb-6 sm:px-8 sm:pt-8 sm:pb-7">
-      <div>
-        <p className="text-sm text-white/70">
-          {GREGORIAN.format(today)}
-          {hijri && (
-            <>
-              <span className="mx-2 text-gold-400" aria-hidden="true">
-                ◆
-              </span>
-              {hijri}
-            </>
-          )}
-        </p>
-        <h1 className="mt-1.5 text-2xl font-bold tracking-tight sm:text-3xl">
-          {greeting()}
-          {name && `، ${name}`}
-        </h1>
-        <p className="mt-2 text-base text-white/90">{summary}</p>
-        {loadedAt && (
-          <p className="mt-4 inline-flex items-center gap-1.5 text-xs text-white/60" aria-live="polite">
-            <span className={`h-1.5 w-1.5 rounded-full ${error ? 'bg-danger-600' : 'bg-gold-400'}`} aria-hidden="true" />
-            آخر تحديث {updatedAgo(loadedAt, now)}
-            {error && <span className="text-white/80">(تعذر التحديث، سنحاول مجدداً)</span>}
-          </p>
+    <Banner label="ترحيب" aside={<DayCard now={now} />} className="!mb-6 sm:!mb-8">
+      <p className="text-sm text-white/70">
+        {GREGORIAN.format(today)}
+        {hijri && (
+          <>
+            <span className="mx-2 text-white/50" aria-hidden="true">
+              ·
+            </span>
+            {hijri}
+          </>
         )}
-      </div>
-    </BrandBand>
+      </p>
+      <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-[2.6rem] sm:leading-tight">
+        {greeting()}
+        {name && `، ${name}`}
+      </h1>
+      <p className="mt-2 text-base text-white/75">{summary}</p>
+      {actions.length > 0 && (
+        <div className="mt-5 flex flex-wrap gap-2.5">
+          {actions.map(({ to, label, icon: Icon, primary }) => (
+            <Link key={to} to={to} className={`btn ${primary ? 'btn-primary' : 'btn-secondary'}`}>
+              <Icon className="h-[1.1rem] w-[1.1rem]" />
+              {label}
+            </Link>
+          ))}
+        </div>
+      )}
+      {loadedAt && (
+        <p className="mt-4 inline-flex items-center gap-1.5 text-xs text-white/65" aria-live="polite">
+          <span className={`h-1.5 w-1.5 rounded-full ${error ? 'bg-danger-600' : 'bg-brand-500'}`} aria-hidden="true" />
+          آخر تحديث {updatedAgo(loadedAt, now)}
+          {error && <span>(تعذر التحديث، سنحاول مجدداً)</span>}
+        </p>
+      )}
+    </Banner>
+  )
+}
+
+const CLOCK = new Intl.DateTimeFormat('ar-u-nu-latn', { hour: 'numeric', minute: '2-digit', hour12: true })
+const WORK_START = 8 // the working day, for its progress line
+const WORK_END = 15
+
+/**
+ * «يومك»: the time in large figures and how far the working day has gone, on the banner's liquid panel.
+ * Decorative and calm: it only echoes the clock.
+ */
+function DayCard({ now }) {
+  const date = new Date(now)
+  const hours = date.getHours() + date.getMinutes() / 60
+  const progress = Math.min(1, Math.max(0, (hours - WORK_START) / (WORK_END - WORK_START)))
+  const parts = CLOCK.formatToParts(date)
+  const time = parts.filter((p) => p.type === 'hour' || p.type === 'minute' || p.type === 'literal').map((p) => p.value).join('')
+  const period = parts.find((p) => p.type === 'dayPeriod')?.value
+  const working = hours >= WORK_START && hours < WORK_END // outside the working day only the time shows
+  return (
+    <div className="w-48 text-center xl:w-56" aria-hidden="true">
+      <p className="text-xs text-muted">الوقت الآن</p>
+      <p className="num mt-1 flex items-baseline justify-center gap-2 text-5xl font-semibold text-ink" dir="ltr">
+        {time}
+        <span className="text-base font-medium text-muted">{period}</span>
+      </p>
+      {working && (
+        <div className="mt-5">
+          <div className="h-2 overflow-hidden rounded-full bg-brand-100">
+            <div className="h-full rounded-full bg-brand-600 transition-[width] duration-700" style={{ width: `${progress * 100}%` }} />
+          </div>
+          <p className="mt-2 text-xs text-muted">مضى {Math.round(progress * 100)}% من الدوام</p>
+        </div>
+      )}
+    </div>
   )
 }
 

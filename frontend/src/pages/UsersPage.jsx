@@ -28,7 +28,7 @@ const ROLE_TONES = {
   editor: 'bg-brand-50 text-accent-700 ring-1 ring-brand-100',
   viewer: 'bg-gray-100 text-muted ring-1 ring-line',
 }
-const AVATAR_TONES = { admin: 'bg-brand-800 text-gold-400', editor: 'bg-brand-100 text-accent-700', viewer: 'bg-gray-100 text-muted' }
+const AVATAR_TONES = { admin: 'bg-brand-800 text-brand-100', editor: 'bg-brand-100 text-accent-700', viewer: 'bg-gray-100 text-muted' }
 
 /** 'complaints.edit' → 'complaints' (the section a key belongs to). */
 const sectionOf = (key) => key.split('.')[0]
@@ -83,7 +83,7 @@ function PermissionsFieldset({ catalog, selected, disabled, onChange }) {
   }
 
   return (
-    <fieldset className="rounded-xl border border-line p-4">
+    <fieldset className="rounded-2xl border border-line p-4">
       <legend className="px-1 text-sm font-bold text-ink">الصلاحيات</legend>
       {disabled && <p className="mb-3 text-xs text-muted">مدير النظام يملك كل الصلاحيات.</p>}
       <div className="grid gap-3 sm:grid-cols-2">

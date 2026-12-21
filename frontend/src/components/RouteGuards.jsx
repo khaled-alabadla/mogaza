@@ -25,7 +25,7 @@ export function UnderDevelopment() {
   return (
     <div className="page-enter flex min-h-[60vh] items-center justify-center px-4">
       <div className="card relative w-full max-w-lg overflow-hidden p-10 text-center">
-        <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-l from-brand-600 via-gold-400 to-brand-600" aria-hidden="true" />
+        <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-l from-brand-600 via-brand-500 to-brand-600" aria-hidden="true" />
         <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-brand-50 text-accent-700 ring-8 ring-brand-50/50">
           <ToolsIcon className="h-8 w-8" />
         </span>

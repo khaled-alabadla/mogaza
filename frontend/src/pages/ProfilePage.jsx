@@ -105,7 +105,7 @@ function AvatarPicker({ user, onChanged }) {
         )}
       </label>
       {user.avatar && (
-        <button type="button" className="text-[0.7rem] font-medium text-accent-danger-700 hover:underline" onClick={remove} disabled={busy}>
+        <button type="button" className="text-xs font-medium text-accent-danger-700 hover:underline" onClick={remove} disabled={busy}>
           إزالة الصورة
         </button>
       )}

@@ -13,6 +13,7 @@ export function setDark(dark) {
   const apply = () => {
     if (dark) document.documentElement.dataset.theme = 'dark'
     else delete document.documentElement.dataset.theme
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0a1511' : '#1a6049')
     listeners.forEach((notify) => notify())
   }
   try {

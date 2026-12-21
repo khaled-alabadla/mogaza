@@ -22,7 +22,6 @@ import {
   UsersIcon,
 } from '../components/Icons'
 import LoadingState from '../components/LoadingState'
-import Tricolor from '../components/Tricolor'
 import { NAV_SECTIONS } from '../components/navLinks'
 import { CONTENT_GROUPS, WIP_KEY } from '../content/registry'
 import { useContentValue } from '../context/ContentContext'
@@ -85,7 +84,6 @@ function CodeLogin() {
           <p className="mt-1 text-sm text-muted">{sent ? 'أدخل الرمز المرسل إلى بريدك.' : 'سيصلك رمز دخول على بريدك الإلكتروني.'}</p>
         </div>
         <form onSubmit={sent ? verify : sendCode} noValidate className="card overflow-hidden">
-          <Tricolor />
           <div className="space-y-4 p-6">
             <FormAlert message={error} />
             {!sent ? (

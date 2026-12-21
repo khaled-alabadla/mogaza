@@ -1,5 +1,5 @@
 import { Suspense, useCallback, useEffect, useRef, useState } from 'react'
-import { Outlet, useLocation } from 'react-router-dom'
+import { Outlet, matchPath, useLocation } from 'react-router-dom'
 import CommandPalette from '../components/CommandPalette'
 import ErrorBoundary from '../components/ErrorBoundary'
 import Footer from '../components/Footer'
@@ -9,12 +9,25 @@ import Sidebar, { MobileDrawer } from '../components/Sidebar'
 import Topbar from '../components/Topbar'
 import { useAuth } from '../context/AuthContext'
 import useNavCounts from '../hooks/useNavCounts'
+import usePageTitle from '../utils/pageTitle'
+
+// pages that are not in the sidebar
+const EXTRA_TITLES = [['/profile', 'الملف الشخصي']]
+
+/** The title of the open page: the longest matching link of the sidebar, or one of the extra pages. */
+function titleOf(sections, pathname) {
+  const links = [...sections.flatMap((s) => s.links), ...EXTRA_TITLES.map(([to, label]) => ({ to, label }))]
+  const hit = links
+    .filter((l) => matchPath({ path: l.to, end: l.to === '/' }, pathname))
+    .sort((a, b) => b.to.length - a.to.length)[0]
+  return hit && hit.to !== '/' ? hit.label : ''
+}
 
 const COLLAPSED_KEY = 'sidebar-collapsed'
 
 function readCollapsed() {
   try {
-    return window.localStorage.getItem(COLLAPSED_KEY) === '1'
+    return window.localStorage.getItem(COLLAPSED_KEY) === '1' // the full menu, until someone folds it to icons
   } catch {
     return false
   }
@@ -28,6 +41,7 @@ export default function MainLayout() {
   const sections = useNavSections()
   const hasNav = sections.length > 0
   const { pathname } = useLocation()
+  usePageTitle(titleOf(sections, pathname))
   const [collapsed, setCollapsed] = useState(readCollapsed)
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [paletteOpen, setPaletteOpen] = useState(false)
@@ -79,6 +93,12 @@ export default function MainLayout() {
 
   return (
     <div className="flex min-h-screen">
+      <a
+        href="#main"
+        className="sr-only z-[60] rounded-full bg-brand-700 px-5 py-2.5 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:start-3 focus:top-3 print:hidden"
+      >
+        تخطّي إلى المحتوى
+      </a>
       {hasNav && <Sidebar sections={sections} counts={counts} collapsed={collapsed} onToggleCollapsed={toggleCollapsed} />}
 
       <div className="flex min-w-0 flex-1 flex-col">
@@ -92,7 +112,7 @@ export default function MainLayout() {
         />
         {/* At least one screen tall (minus the ~69px top bar): while a page or its data loads, the
             content is momentarily short, and the footer would otherwise flash into view and jump away. */}
-        <main className="mx-auto min-h-[calc(100svh-4.3rem)] w-full max-w-6xl flex-1 px-4 py-6 sm:py-8 lg:px-8 print:min-h-0 print:max-w-none print:p-0">
+        <main id="main" tabIndex={-1} className="mx-auto min-h-[calc(100svh-4.5rem)] outline-none w-full max-w-[84rem] flex-1 px-4 py-6 sm:py-8 lg:px-8 print:min-h-0 print:max-w-none print:p-0">
           {/* pages are lazy-loaded: keep the shell while a page's code downloads */}
           {/* an error in a page keeps the sidebar and offers to reload; another page tries again */}
           <ErrorBoundary resetKey={pathname}>

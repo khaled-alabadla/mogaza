@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react'
+import { act, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
@@ -166,6 +166,23 @@ describe('WaterSchedulePage', () => {
     await userEvent.clear(screen.getByLabelText('البحث في جدول المياه'))
     await userEvent.type(screen.getByLabelText('البحث في جدول المياه'), 'الدرج')
     expect(within(screen.getByRole('region', { name: 'موعد المياه للمنطقة' })).getByText('تصل المياه اليوم')).toBeInTheDocument()
+  })
+
+  it('prints a sheet that runs Saturday → Friday, whatever today is', async () => {
+    renderPage('/water')
+    await screen.findAllByText('الدرج')
+    expect(document.querySelector('[data-print-sheet]')).toBeNull() // only while printing
+    act(() => {
+      window.dispatchEvent(new Event('beforeprint'))
+    })
+    const sheet = document.querySelector('[data-print-sheet]')
+    expect([...sheet.querySelectorAll('section')].map((el) => el.getAttribute('aria-label'))).toEqual([
+      'السبت', 'الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة',
+    ])
+    act(() => {
+      window.dispatchEvent(new Event('afterprint'))
+    })
+    expect(document.querySelector('[data-print-sheet]')).toBeNull()
   })
 
   it('«حسب الأيام» follows the source tab and the search', async () => {

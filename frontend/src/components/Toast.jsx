@@ -6,7 +6,7 @@ export default function Toast({ message, type, onClose }) {
   return (
     <div
       role={type === 'error' ? 'alert' : 'status'}
-      className={`pointer-events-auto flex w-full max-w-md items-center gap-3 rounded-xl border py-2 ps-4 pe-2 text-sm font-medium shadow-lg ${tone}`}
+      className={`pointer-events-auto flex w-full max-w-md items-center gap-3 rounded-2xl border py-2 ps-4 pe-2 text-sm font-medium shadow-lg ${tone}`}
     >
       <span className="flex-1 py-1">{message}</span>
       <button

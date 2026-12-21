@@ -125,7 +125,7 @@ function AgeBadge({ item }) {
 
 function Phone({ number, className = '' }) {
   return (
-    <a href={`tel:${number}`} className={`num hover:text-accent-700 hover:underline ${className}`}>
+    <a href={`tel:${number}`} className={`hit num hover:text-accent-700 hover:underline ${className}`}>
       {number}
     </a>
   )
@@ -149,38 +149,40 @@ function ResolvedButton({ item, onToggle, className = '' }) {
 function UrgentRow({ item, canEdit, onOpen, onToggle, onEdit, onDelete }) {
   const resolved = isResolved(item)
   return (
-    <li className="card card-lift relative overflow-hidden p-4 sm:p-5">
+    <li className="card card-lift relative overflow-hidden p-4 sm:flex sm:items-center sm:gap-5 sm:p-5">
       <span className={`absolute inset-y-0 start-0 w-1 ${resolved ? 'bg-brand-500' : 'bg-danger-600'}`} aria-hidden="true" />
-      <div className="flex items-start gap-3">
-        <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2.5 gap-y-1.5">
-          <RowTitle onOpen={() => onOpen(item)}>
-            {item.category || 'شكوى عاجلة'}
-          </RowTitle>
-          {item.number && <span className="num text-sm font-semibold text-muted">{item.number}</span>}
-          <AgeBadge item={item} />
-          {resolved && <span className="badge bg-brand-50 text-accent-700 ring-1 ring-brand-100">تم الحل</span>}
-        </div>
-        {canEdit && (
-          <div className="row-actions relative z-10 -mt-1 -me-1 flex shrink-0 gap-0.5">
-            <button type="button" className="icon-action" aria-label="تعديل" title="تعديل" onClick={() => onEdit(item)}>
-              <EditIcon className="h-[1.1rem] w-[1.1rem]" />
-            </button>
-            <button type="button" className="icon-action icon-action-danger" aria-label="حذف" title="حذف" onClick={() => onDelete(item)}>
-              <TrashIcon className="h-[1.1rem] w-[1.1rem]" />
-            </button>
+      <div className="min-w-0 flex-1">
+        <div className="flex items-start gap-3">
+          <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2.5 gap-y-1.5">
+            <RowTitle onOpen={() => onOpen(item)}>
+              {item.category || 'شكوى عاجلة'}
+            </RowTitle>
+            {item.number && <span className="num text-sm font-semibold text-muted">{item.number}</span>}
+            <AgeBadge item={item} />
+            {resolved && <span className="badge bg-brand-50 text-accent-700 ring-1 ring-brand-100">تم الحل</span>}
           </div>
-        )}
-      </div>
-      <div className="mt-2 flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
-        <div className="min-w-0 flex-1 basis-60 text-sm text-muted">
-          <p className="flex flex-wrap gap-x-4 gap-y-1">
-            {item.name && <span className="font-semibold text-ink">{item.name}</span>}
-            {item.phone && <Phone number={item.phone} className="relative z-10" />}
-          </p>
-          {item.notes && <p className="mt-1.5 line-clamp-2 leading-6">{item.notes}</p>}
+          {canEdit && (
+            <div className="row-actions relative z-10 -mt-1 -me-1 flex shrink-0 gap-0.5">
+              <button type="button" className="icon-action" aria-label="تعديل" title="تعديل" onClick={() => onEdit(item)}>
+                <EditIcon className="h-[1.1rem] w-[1.1rem]" />
+              </button>
+              <button type="button" className="icon-action icon-action-danger" aria-label="حذف" title="حذف" onClick={() => onDelete(item)}>
+                <TrashIcon className="h-[1.1rem] w-[1.1rem]" />
+              </button>
+            </div>
+          )}
         </div>
-        {canEdit && <ResolvedButton item={item} onToggle={onToggle} className="relative z-10" />}
+        <div className="mt-2">
+          <div className="min-w-0 text-sm text-muted">
+            <p className="flex flex-wrap gap-x-4 gap-y-1">
+              {item.name && <span className="font-semibold text-ink">{item.name}</span>}
+              {item.phone && <Phone number={item.phone} className="relative z-10" />}
+            </p>
+            {item.notes && <p className="mt-1.5 line-clamp-2 leading-6">{item.notes}</p>}
+          </div>
+        </div>
       </div>
+      {canEdit && <ResolvedButton item={item} onToggle={onToggle} className="relative z-10 mt-3 sm:mt-0 sm:shrink-0" />}
     </li>
   )
 }

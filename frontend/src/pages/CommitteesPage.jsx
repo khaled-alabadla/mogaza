@@ -133,7 +133,7 @@ export default function CommitteesPage() {
                   <span className="block text-sm text-muted sm:text-[0.95rem] sm:text-ink">{rep.committee}</span>
                   <span className="mt-0.5 block sm:mt-0">
                     {rep.phone ? (
-                      <a href={`tel:${rep.phone}`} className="num font-semibold text-accent-700 hover:underline">
+                      <a href={`tel:${rep.phone}`} className="hit num font-semibold text-accent-700 hover:underline">
                         {rep.phone}
                       </a>
                     ) : (

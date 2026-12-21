@@ -77,7 +77,7 @@ function Cell({ value }) {
   const text = String(value ?? '')
   if (PHONE.test(text.trim())) {
     return (
-      <a href={`tel:${text.trim()}`} className="num font-semibold text-accent-700 hover:underline">
+      <a href={`tel:${text.trim()}`} className="hit num font-semibold text-accent-700 hover:underline">
         {text.trim()}
       </a>
     )
@@ -90,7 +90,7 @@ function Table({ title, lead, head, rows, tones = [] }) {
   return (
     <div>
       <BlockTitle title={title} lead={lead} />
-      <div className="overflow-x-auto rounded-xl border border-line">
+      <div className="overflow-x-auto rounded-2xl border border-line">
         <table className="w-full min-w-[32rem] border-collapse text-[0.92rem]">
           <thead>
             <tr className="bg-canvas text-ink">
@@ -165,7 +165,7 @@ function Script({ title, lines, letter }) {
   }
 
   return (
-    <figure className="overflow-hidden rounded-xl border border-line bg-surface">
+    <figure className="overflow-hidden rounded-2xl border border-line bg-surface">
       <figcaption className="flex items-center justify-between gap-2 px-4 pt-3">
         <span className="text-sm font-semibold text-muted">{title}</span>
         <button type="button" onClick={copy} className="tap flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-semibold text-muted hover:bg-surface hover:text-ink">
@@ -201,7 +201,7 @@ function Figure({ image, caption }) {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="group block w-full overflow-hidden rounded-xl border border-line bg-surface shadow-sm transition hover:shadow-md"
+        className="group block w-full overflow-hidden rounded-2xl border border-line bg-surface shadow-sm transition hover:shadow-md"
         aria-label={`تكبير الصورة: ${caption}`}
       >
         <img src={src} alt={caption} loading="lazy" className="w-full transition duration-300 group-hover:scale-[1.015]" />
@@ -242,7 +242,7 @@ function Checklist({ lead, items }) {
           </button>
         )}
       </div>
-      <ul className="divide-y divide-line overflow-hidden rounded-xl border border-line">
+      <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line">
         {items.map((item, i) => (
           <li key={item}>
             <label className={`flex cursor-pointer items-center gap-3 px-4 py-2.5 transition-colors ${done.has(i) ? 'bg-brand-50' : 'bg-surface hover:bg-canvas'}`}>

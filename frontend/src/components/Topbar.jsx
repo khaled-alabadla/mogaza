@@ -2,7 +2,6 @@ import { forwardRef, useEffect, useState } from 'react'
 import { Link, matchPath, useLocation } from 'react-router-dom'
 import logo from '../assets/logo-88.webp'
 import { CalendarIcon, MenuIcon, MoonIcon, SearchIcon, SunIcon } from './Icons'
-import Tricolor from './Tricolor'
 import UserMenu from './UserMenu'
 import { useText } from '../context/ContentContext'
 import { useTheme } from '../utils/theme'
@@ -44,20 +43,20 @@ const Topbar = forwardRef(function Topbar({ sections, hasNav, drawerOpen, onOpen
   const brandName = useText('brand.name')
   const brandOrg = useText('brand.org')
 
+  const CurrentIcon = current?.link.icon
   return (
-    <header
-      className={`sticky top-0 z-30 border-b transition-[background-color,border-color] duration-300 print:hidden ${
-        scrolled ? 'border-line/70 bg-surface/75 backdrop-blur-xl backdrop-saturate-150' : 'border-transparent bg-canvas'
-      }`}
-    >
-      {/* the desktop sidebar carries the stripe; without it, the bar does */}
-      <Tricolor className={`flex h-1 ${hasNav ? 'lg:hidden' : ''}`} />
-      <div className="flex h-16 items-center gap-3 px-4 lg:px-6">
+    <header className="sticky top-0 z-30 px-3 pt-3 lg:px-6 print:hidden">
+      {/* a floating, rounded dock: where you are · one wide place to search or jump · today, the theme, you */}
+      <div
+        className={`flex h-14 items-center gap-2 rounded-full bg-surface/75 px-2 ring-1 ring-line/70 backdrop-blur-xl backdrop-saturate-150 transition-shadow duration-300 sm:gap-3 sm:px-3 ${
+          scrolled ? 'shadow-[0_18px_40px_-22px_rgb(14_61_46/0.55)]' : 'shadow-[0_8px_24px_-20px_rgb(14_61_46/0.4)]'
+        }`}
+      >
         {hasNav && (
           <button
             ref={menuButtonRef}
             type="button"
-            className="btn btn-secondary h-11 w-11 shrink-0 p-0 lg:hidden"
+            className="btn btn-secondary h-10 w-10 shrink-0 p-0 lg:hidden"
             onClick={onOpenDrawer}
             aria-expanded={drawerOpen}
             aria-controls="app-drawer"
@@ -70,61 +69,62 @@ const Topbar = forwardRef(function Topbar({ sections, hasNav, drawerOpen, onOpen
 
         <Link
           to="/"
-          className={`flex min-w-0 items-center gap-3 rounded-lg ${hasNav ? 'lg:hidden' : ''}`}
+          className={`hit flex min-w-0 items-center gap-3 rounded-lg ${hasNav ? 'lg:hidden' : ''}`}
           aria-label="الصفحة الرئيسية"
         >
-          <img src={logo} alt="شعار بلدية غزة" className="h-10 w-auto shrink-0" width="22" height="40" decoding="async" />
-          <span className="min-w-0 leading-tight">
+          <img src={logo} alt="شعار بلدية غزة" className="h-9 w-auto shrink-0" width="22" height="40" decoding="async" />
+          <span className="hidden min-w-0 leading-tight min-[440px]:block">
             <span className="block truncate text-[0.95rem] font-bold text-ink">{brandName}</span>
             <span className="block text-xs text-muted">{brandOrg}</span>
           </span>
         </Link>
 
         {hasNav && current && (
-          <p className="hidden min-w-0 items-center gap-2 text-sm lg:flex">
-            {/* «الرئيسية» stands alone (it isn't one of the services) */}
-            {current.link.to !== '/' && (
-              <>
-                <span className="text-muted">{current.section.title}</span>
-                <span className="text-line" aria-hidden="true">
-                  /
-                </span>
-              </>
-            )}
-            <span className="truncate font-semibold text-ink" aria-current="page">
-              {current.link.label}
+          <p className="hidden min-w-0 shrink-0 items-center gap-2.5 text-sm lg:flex">
+            <span className="grid h-9 w-9 place-items-center rounded-full bg-brand-50 text-accent-700">
+              <CurrentIcon className="h-[1.15rem] w-[1.15rem]" />
+            </span>
+            <span className="leading-tight">
+              {/* «الرئيسية» stands alone (it isn't one of the services) */}
+              {current.link.to !== '/' && <span className="block text-xs text-muted">{current.section.title}</span>}
+              <span className="block truncate font-semibold text-ink" aria-current="page">
+                {current.link.label}
+              </span>
             </span>
           </p>
         )}
 
-        <div className="ms-auto flex shrink-0 items-center gap-1.5 sm:gap-3">
-          <p className="hidden items-center gap-2 text-sm text-muted xl:flex">
+        {hasNav ? (
+          <button
+            type="button"
+            onClick={onOpenPalette}
+            aria-label="انتقال سريع"
+            aria-keyshortcuts="Control+K"
+            title="انتقال سريع (Ctrl + K)"
+            className="tap ms-auto flex h-10 w-10 shrink-0 items-center justify-center gap-3 rounded-full bg-canvas text-sm text-muted transition-colors hover:bg-brand-100/70 hover:text-ink md:mx-auto md:h-10 md:w-auto md:max-w-xl md:flex-1 md:justify-start md:px-4"
+          >
+            <SearchIcon className="h-[1.1rem] w-[1.1rem] shrink-0" />
+            <span className="hidden min-w-0 flex-1 truncate text-start md:block">ابحث أو انتقل إلى أي صفحة…</span>
+            <kbd dir="ltr" className="hidden rounded-full bg-surface px-2.5 py-0.5 text-xs ring-1 ring-line md:block">
+              Ctrl K
+            </kbd>
+          </button>
+        ) : (
+          <span className="ms-auto" />
+        )}
+
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
+          <p className="hidden items-center gap-2 rounded-full bg-canvas px-3.5 py-2 text-sm text-muted xl:flex">
             <CalendarIcon className="h-4 w-4 text-accent-600" />
             {TODAY_FORMAT.format(new Date())}
           </p>
-          {hasNav && (
-            <button
-              type="button"
-              onClick={onOpenPalette}
-              aria-label="انتقال سريع"
-              aria-keyshortcuts="Control+K"
-              title="انتقال سريع (Ctrl + K)"
-              className="tap inline-flex h-10 items-center justify-center gap-2 rounded-xl px-2.5 text-sm text-muted transition-colors hover:text-ink md:bg-surface md:ring-1 md:ring-line md:hover:ring-gray-300"
-            >
-              <SearchIcon className="h-[1.1rem] w-[1.1rem]" />
-              <span className="hidden pe-6 md:block">انتقال سريع</span>
-              <kbd dir="ltr" className="hidden rounded-md bg-canvas px-1.5 py-0.5 text-[0.7rem] ring-1 ring-line md:block">
-                Ctrl K
-              </kbd>
-            </button>
-          )}
           <button
             type="button"
             onClick={toggleTheme}
             aria-pressed={dark}
             aria-label="الوضع الليلي"
             title={dark ? 'الوضع النهاري' : 'الوضع الليلي'}
-            className="icon-btn hover:bg-gray-100"
+            className="icon-btn h-10 w-10 bg-canvas hover:bg-brand-100/70"
           >
             {dark ? <SunIcon /> : <MoonIcon />}
           </button>

@@ -5,7 +5,8 @@ import { AlertIcon, BookIcon, GridIcon, MapIcon, ChartIcon, DropIcon, HomeIcon, 
 /**
  * The site's sections (sidebar + footer + route-guard fallbacks). Adding a page = adding one entry:
  * `perm` is the permission key (or keys, any of them) needed to open it, `admin: true` limits it to
- * administrators. `short` is the compact label (collapsed sidebar tooltip).
+ * administrators. `short` is the compact label (collapsed sidebar tooltip). `account: true` keeps a link out of the
+ * sidebar and puts it in the account menu (every other place, like Ctrl + K and the footer, still lists it).
  */
 export const NAV_SECTIONS = [
   // «الرئيسية» on its own, above the sections (its title is for screen readers only)
@@ -38,8 +39,8 @@ export const NAV_SECTIONS = [
     id: 'admin',
     title: 'الإدارة',
     links: [
-      { to: '/users', label: 'المستخدمون', short: 'المستخدمون', icon: UsersIcon, admin: true },
-      { to: '/audit-logs', label: 'سجل العمليات', short: 'السجل', icon: ListIcon, admin: true },
+      { to: '/users', label: 'المستخدمون', short: 'المستخدمون', icon: UsersIcon, admin: true, account: true },
+      { to: '/audit-logs', label: 'سجل العمليات', short: 'السجل', icon: ListIcon, admin: true, account: true },
     ],
   },
 ]

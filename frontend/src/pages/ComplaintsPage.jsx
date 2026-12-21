@@ -34,7 +34,7 @@ const LTR_FIELDS = new Set(['national_id', 'phone', 'point', 'building_number', 
 function Detail({ label, value, name }) {
   const shown =
     name === 'phone' ? (
-      <a href={`tel:${value}`} className="text-accent-700 hover:underline">
+      <a href={`tel:${value}`} className="hit text-accent-700 hover:underline">
         {value}
       </a>
     ) : (
@@ -114,7 +114,7 @@ function ComplaintCard({ complaint: c, canEdit, selected, onSelect, onOpen, onTo
           <p className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted">
             {c.name && <span className="font-semibold text-ink">{c.name}</span>}
             {c.phone && (
-              <a href={`tel:${c.phone}`} className="num relative z-10 hover:text-accent-700 hover:underline">
+              <a href={`tel:${c.phone}`} className="hit num relative z-10 hover:text-accent-700 hover:underline">
                 {c.phone}
               </a>
             )}

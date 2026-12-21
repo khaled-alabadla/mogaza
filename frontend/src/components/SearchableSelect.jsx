@@ -115,7 +115,7 @@ export default function SearchableSelect({ id, value, options, onChange, placeho
           ref={listRef}
           id={listId}
           role="listbox"
-          className="absolute inset-x-0 top-full z-20 mt-1 max-h-60 overflow-y-auto rounded-xl border border-line bg-surface p-1 shadow-lg"
+          className="absolute inset-x-0 top-full z-20 mt-1 max-h-60 overflow-y-auto rounded-2xl border border-line bg-surface p-1 shadow-lg"
         >
           {matches.length ? (
             matches.map((o, i) => (

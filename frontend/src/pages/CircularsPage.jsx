@@ -72,7 +72,7 @@ function Phone({ number }) {
     <span className="mx-0.5 inline-flex items-center gap-1 align-middle whitespace-nowrap">
       <a
         href={`tel:${number}`}
-        className="num inline-block rounded-md bg-surface px-1.5 font-semibold leading-7 text-accent-700 ring-1 ring-brand-100 transition-colors hover:bg-brand-50"
+        className="hit num inline-block rounded-md bg-surface px-1.5 font-semibold leading-7 text-accent-700 ring-1 ring-brand-100 transition-colors hover:bg-brand-50"
       >
         {number}
       </a>

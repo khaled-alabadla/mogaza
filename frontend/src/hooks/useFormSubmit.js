@@ -8,6 +8,11 @@ import { parseApiError } from '../utils/errors'
  *   const { errors, formError, saving, submit } = useFormSubmit('تعذر حفظ البيانات.')
  *   submit(clientErrors, () => api.save(payload), { mapFields, onError })
  */
+/** After the errors show: the cursor goes to the first wrong field (and the page scrolls to it). */
+function focusFirstInvalid() {
+  setTimeout(() => document.querySelector('[aria-invalid="true"]')?.focus(), 60)
+}
+
 export default function useFormSubmit(fallbackMessage) {
   const [errors, setErrors] = useState({})
   const [formError, setFormError] = useState('')
@@ -16,7 +21,10 @@ export default function useFormSubmit(fallbackMessage) {
   async function submit(clientErrors, action, { mapFields = (fields) => fields, onError } = {}) {
     setErrors(clientErrors)
     setFormError('')
-    if (Object.keys(clientErrors).length) return
+    if (Object.keys(clientErrors).length) {
+      focusFirstInvalid()
+      return
+    }
     setSaving(true)
     try {
       await action()
@@ -24,6 +32,7 @@ export default function useFormSubmit(fallbackMessage) {
       const parsed = parseApiError(err, fallbackMessage)
       setErrors(mapFields(parsed.fields))
       setFormError(parsed.message)
+      focusFirstInvalid()
       onError?.()
     } finally {
       setSaving(false)

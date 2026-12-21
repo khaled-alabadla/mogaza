@@ -13,13 +13,13 @@ export function useCredits() {
 const TONES = {
   // on the green identity panel
   dark: {
-    card: 'bg-white/[0.07] ring-1 ring-gold-400/50 shadow-lg shadow-black/10 backdrop-blur-sm',
-    role: 'text-gold-400',
+    card: 'bg-white/[0.07] ring-1 ring-white/20 shadow-lg shadow-black/10 backdrop-blur-sm',
+    role: 'text-brand-100',
     name: 'text-white',
   },
   // on the light background (small screens)
   light: {
-    card: 'bg-surface ring-1 ring-brand-100 shadow-sm',
+    card: 'bg-brand-50/80 ring-1 ring-brand-100',
     role: 'text-accent-700',
     name: 'text-ink',
   },

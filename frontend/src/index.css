@@ -6,12 +6,12 @@
   --font-sans: "IBM Plex Sans Arabic", system-ui, "Segoe UI", Tahoma, sans-serif;
   --font-ruqaa: "Aref Ruqaa", "IBM Plex Sans Arabic", serif;
 
-  --color-brand-50: #eef7f1;
-  --color-brand-100: #d6ecde;
-  --color-brand-500: #0f8a47;
-  --color-brand-600: #0a6b38;
-  --color-brand-700: #085a2f;
-  --color-brand-800: #06462a;
+  --color-brand-50: #e4efe9;
+  --color-brand-100: #cde1d6;
+  --color-brand-500: #2d8566;
+  --color-brand-600: #1a6049;
+  --color-brand-700: #134c3a;
+  --color-brand-800: #0e3d2e;
 
   --color-danger-50: #fdeeee;
   --color-danger-100: #f9d6d7;
@@ -22,24 +22,24 @@
      the active nav item, the search focus) plus the logo tricolor and the wells data colour. Never decoration:
      ornaments use brand green or neutrals. */
   --color-gold-100: #fdf3cf;
-  --color-gold-400: #f5c518;
+  --color-gold-400: #e9b949;
   --color-gold-700: #8a6a00;
 
-  --color-ink: #26282b;
-  --color-muted: #565b62;
-  --color-line: #e3e6e9;
-  --color-canvas: #f6f7f6;
-  --color-surface: #ffffff; /* cards, inputs, menus */
+  --color-ink: #1b2b24;
+  --color-muted: #55675e;
+  --color-line: #d3dfd7;
+  --color-canvas: #e3ece6;
+  --color-surface: #f6faf7; /* cards, inputs, menus */
 
   /* Coloured text. Apart from the fills of the same colour, so the dark theme can lighten the text
      while the buttons keep their green. */
-  --color-accent-600: #0a6b38;
-  --color-accent-700: #085a2f;
-  --color-accent-800: #06462a;
+  --color-accent-600: #1a6049;
+  --color-accent-700: #134c3a;
+  --color-accent-800: #0e3d2e;
   --color-accent-gold: #8a6a00;
   --color-accent-danger-600: #c62a31;
   --color-accent-danger-700: #a82229;
-  --color-on-gold: #26282b;
+  --color-on-gold: #1b2b24;
 }
 
 :root {
@@ -52,9 +52,9 @@
 @media screen {
   :root[data-theme='dark'] {
     color-scheme: dark;
-    --color-canvas: #0d1512;
-    --color-surface: #16211c;
-    --color-line: #27362f;
+    --color-canvas: #0a1511;
+    --color-surface: #13221b;
+    --color-line: #233630;
     --color-ink: #e8eeea;
     --color-muted: #9fb2a7;
 
@@ -100,17 +100,17 @@
   /* What keeps its light look in the dark: the map, the login page, the official reports. */
   :root[data-theme='dark'] .light-scope {
     color-scheme: light;
-    color: #26282b;
-    --color-canvas: #f6f7f6;
-    --color-surface: #ffffff;
-    --color-line: #e3e6e9;
-    --color-ink: #26282b;
-    --color-muted: #565b62;
-    --color-brand-50: #eef7f1;
-    --color-brand-100: #d6ecde;
-    --color-accent-600: #0a6b38;
-    --color-accent-700: #085a2f;
-    --color-accent-800: #06462a;
+    color: #1b2b24;
+    --color-canvas: #e3ece6;
+    --color-surface: #f6faf7;
+    --color-line: #d3dfd7;
+    --color-ink: #1b2b24;
+    --color-muted: #55675e;
+    --color-brand-50: #e4efe9;
+    --color-brand-100: #cde1d6;
+    --color-accent-600: #1a6049;
+    --color-accent-700: #134c3a;
+    --color-accent-800: #0e3d2e;
     --color-danger-50: #fdeeee;
     --color-danger-100: #f9d6d7;
     --color-accent-danger-600: #c62a31;
@@ -141,6 +141,7 @@
 
 @layer base {
   html {
+    scroll-padding-top: 6rem; /* what the page scrolls to (a wrong field, a link target) stays clear of the floating bar */
     -webkit-text-size-adjust: 100%;
     /* Always reserve the scrollbar's space so short and long pages have the same width:
        otherwise the centered navbar jumps sideways when navigating between them. */
@@ -177,18 +178,30 @@
   }
 }
 
+/* A small link or button keeps its look but gets a finger-sized area on touch screens. */
+@utility hit {
+  position: relative;
+  @media (pointer: coarse) {
+    &::after {
+      content: '';
+      position: absolute;
+      inset: -0.8rem -0.5rem;
+    }
+  }
+}
+
 @layer components {
   /* Every button has a 1px border (transparent unless coloured) so primary and secondary
      buttons placed side by side are exactly the same height. */
   .btn {
-    @apply tap inline-flex items-center justify-center gap-2 rounded-lg border border-transparent px-4 py-2.5 text-sm font-semibold whitespace-nowrap transition-[color,background-color,border-color,box-shadow,transform] duration-150 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 disabled:active:scale-100;
+    @apply tap inline-flex items-center justify-center gap-2 rounded-full border border-transparent px-5 py-2.5 text-sm font-semibold whitespace-nowrap transition-[color,background-color,border-color,box-shadow,transform] duration-150 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 disabled:active:scale-100;
   }
   /* use together with .btn, e.g. className="btn btn-primary" */
   .btn-primary {
-    @apply bg-brand-600 text-white shadow-[0_1px_2px_rgb(6_70_42/0.25),inset_0_1px_0_rgb(255_255_255/0.12)] hover:bg-brand-700;
+    @apply bg-brand-700 text-white hover:bg-brand-800;
   }
   .btn-secondary {
-    @apply border-line bg-surface text-ink shadow-[0_1px_2px_rgb(16_24_40/0.05)] hover:border-gray-300 hover:bg-gray-50;
+    @apply border-line bg-surface text-ink hover:border-gray-300 hover:bg-brand-50;
   }
   .btn-danger {
     @apply bg-danger-600 text-white hover:bg-danger-700;
@@ -198,25 +211,31 @@
   }
   /* Compact icon-only action on a record (edit / delete / restore); its name is in aria-label + title */
   .icon-action {
-    @apply tap inline-flex h-9 w-9 items-center justify-center rounded-lg border border-transparent text-muted transition-colors hover:border-line hover:bg-surface hover:text-accent-700;
+    @apply tap inline-flex h-9 w-9 items-center justify-center rounded-full border border-transparent text-muted transition-colors hover:border-line hover:bg-surface hover:text-accent-700;
   }
   .icon-action-danger {
     @apply hover:border-danger-100 hover:bg-danger-50 hover:text-accent-danger-700;
   }
   /* Square icon-only button (dialog / toast close) */
   .icon-btn {
-    @apply tap inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-muted transition-colors hover:bg-canvas hover:text-ink disabled:pointer-events-none disabled:opacity-40;
+    @apply tap inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-muted transition-colors hover:bg-canvas hover:text-ink disabled:pointer-events-none disabled:opacity-40;
   }
   /* Small status pill (roles, audit actions, neighbourhood, «اليوم»). Colours are added per use. */
   .badge {
     @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap;
   }
   .input {
-    @apply w-full rounded-lg border border-line bg-surface px-3.5 py-2.5 text-base text-ink placeholder:text-gray-500 hover:border-gray-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-100 focus:outline-none disabled:cursor-not-allowed disabled:bg-canvas disabled:text-muted;
+    @apply w-full rounded-2xl border border-line bg-surface px-4 py-2.5 text-base text-ink placeholder:text-gray-500 hover:border-gray-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-100 focus:outline-none disabled:cursor-not-allowed disabled:bg-canvas disabled:text-muted;
   }
   /* selects render 1px taller than text inputs: match them when they sit in the same row */
   select.input {
-    @apply h-[2.875rem];
+    @apply h-[2.875rem] cursor-pointer appearance-none bg-no-repeat pe-10;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2355675e' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 7.5 5 5 5-5'/%3E%3C/svg%3E");
+    background-position: left 1rem center;
+    background-size: 1rem;
+  }
+  :root[data-theme='dark'] select.input {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%239fb2a7' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 7.5 5 5 5-5'/%3E%3C/svg%3E");
   }
   .label {
     @apply mb-1.5 block text-sm font-medium text-ink;
@@ -224,17 +243,14 @@
   /* Round and calm: a soft shadow instead of a border. The border stays (transparent) for the states that
      colour it (pinned, selected…), and on paper, where the shadow is gone, it shows. */
   .card {
-    @apply rounded-3xl border border-(--card-edge) bg-surface shadow-[0_1px_2px_rgb(16_24_40/0.05),0_8px_24px_-12px_rgb(6_70_42/0.14)] print:border-line print:shadow-none;
+    @apply rounded-[1.75rem] border border-(--card-edge) bg-surface shadow-[0_14px_34px_-24px_rgb(14_61_46/0.45)] print:border-line print:shadow-none;
   }
   /* Record cards: on hover the shadow deepens and the card lifts by a pixel. */
   .card-lift {
-    @apply transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-px hover:shadow-[0_2px_4px_rgb(16_24_40/0.05),0_16px_32px_-14px_rgb(6_70_42/0.24)] print:transform-none;
+    @apply transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-px hover:shadow-[0_18px_38px_-22px_rgb(14_61_46/0.55)] print:transform-none;
   }
   .field-error {
     @apply mt-1 text-sm text-accent-danger-700;
-  }
-  .login-input {
-    @apply w-full rounded-xl border border-line bg-canvas py-3.5 text-base text-ink transition-colors placeholder:text-gray-500 hover:border-gray-300 focus:border-brand-500 focus:bg-surface focus:ring-4 focus:ring-brand-100 focus:outline-none;
   }
 }
 
@@ -406,6 +422,87 @@
 .stagger > :nth-child(5) { animation-delay: 220ms; }
 .stagger > :nth-child(n + 6) { animation-delay: 260ms; }
 
+/* Login: the dark green card rises into place, the light panel flows in from its edge, bubbles drift. */
+.liquid-in {
+  transform-origin: left center;
+  animation: liquid-in 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes liquid-in {
+  from {
+    opacity: 0;
+    transform: translateX(-22%) scaleX(0.6);
+  }
+}
+.login-bubble {
+  position: absolute;
+  border-radius: 9999px;
+  background: rgb(26 96 73 / 0.12);
+  pointer-events: none;
+  animation: bubble-drift 14s ease-in-out infinite alternate;
+}
+@keyframes bubble-drift {
+  to {
+    transform: translate(18px, 26px) scale(1.06);
+  }
+}
+.login-float {
+  animation: bubble-drift 6s ease-in-out infinite alternate;
+}
+/* the form sits on the dark green: light labels and glassy fields */
+.login-form .label {
+  color: rgb(255 255 255 / 0.85);
+}
+.login-form .field-error {
+  color: #ffd2d4;
+}
+.login-input {
+  width: 100%;
+  border-radius: 1rem;
+  border: 1px solid rgb(255 255 255 / 0.18);
+  background: rgb(255 255 255 / 0.1);
+  padding-block: 0.875rem;
+  color: #fff;
+  transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
+}
+.login-input:hover {
+  border-color: rgb(255 255 255 / 0.35);
+}
+.login-input:focus {
+  outline: none;
+  border-color: rgb(255 255 255 / 0.7);
+  background: rgb(255 255 255 / 0.16);
+  box-shadow: 0 0 0 4px rgb(255 255 255 / 0.12);
+}
+/* The browser's autofill paints a pale blue box and dark text: keep the glass look. */
+.login-input:-webkit-autofill,
+.login-input:-webkit-autofill:hover,
+.login-input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #fff;
+  caret-color: #fff;
+  box-shadow: 0 0 0 1000px #2b5e4e inset;
+  transition: background-color 9999s ease-out;
+}
+.login-input.border-danger-600 {
+  border-color: #ff9ea2;
+}
+
+/* Buttons on the dark banner: a white pill for the main action, glass for the rest (as on the login page). */
+.page-banner .btn-primary {
+  background: #fff;
+  color: #0e3d2e;
+}
+.page-banner .btn-primary:hover {
+  background: #e4efe9;
+}
+.page-banner .btn-secondary {
+  background: rgb(255 255 255 / 0.1);
+  color: #fff;
+  border-color: rgb(255 255 255 / 0.2);
+}
+.page-banner .btn-secondary:hover {
+  background: rgb(255 255 255 / 0.18);
+}
+
 /* Login: the form rises into place after the page opens. */
 .login-card {
   animation: page-enter 0.5s 0.15s ease-out both;
@@ -415,6 +512,9 @@
   .skeleton,
   .stagger > *,
   .login-card,
+  .liquid-in,
+  .login-bubble,
+  .login-float,
   .page-enter {
     animation: none;
   }
@@ -519,7 +619,7 @@
   align-items: center;
   gap: 0.6rem;
   padding: 0.75rem 0.85rem 0.75rem 2rem;
-  background: linear-gradient(135deg, #0a6b38, #2f8a57);
+  background: linear-gradient(135deg, #1a6049, #2f8a57);
   color: #fff;
 }
 .water-map .search-card-icon {
@@ -553,7 +653,7 @@
 }
 .water-map .search-card-badge.is-ours {
   background: #fff;
-  color: #0a6b38;
+  color: #1a6049;
 }
 .water-map .search-card-text {
   padding: 0.65rem 0.85rem 0;
@@ -605,7 +705,7 @@
   font-size: 1.25rem;
   font-weight: 800;
   line-height: 1.2;
-  color: #0a6b38;
+  color: #1a6049;
   font-variant-numeric: tabular-nums;
   direction: ltr;
 }
@@ -649,16 +749,16 @@
   font: inherit;
   font-size: 0.68rem;
   font-weight: 700;
-  color: #0a6b38;
+  color: #1a6049;
   cursor: pointer;
   transition: background-color 0.15s, color 0.15s;
 }
 .water-map .search-card-copy:hover {
-  background: #0a6b38;
+  background: #1a6049;
   color: #fff;
 }
 .water-map .search-card-copy.is-done {
-  background: #0a6b38;
+  background: #1a6049;
   color: #fff;
 }
 
@@ -1099,5 +1199,17 @@
   to {
     transform: scale(1.6);
     opacity: 0;
+  }
+}
+
+/* What prints keeps its shaded cells and bullets even when the browser's «background graphics» is off. */
+@media print {
+  html {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  html,
+  body {
+    background: #fff;
   }
 }

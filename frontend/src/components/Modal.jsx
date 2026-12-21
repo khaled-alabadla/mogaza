@@ -1,7 +1,6 @@
 import { useEffect, useId, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { CloseIcon } from './Icons'
-import Tricolor from './Tricolor'
 
 const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled])'
@@ -84,7 +83,6 @@ export default function Modal({ open, title, onClose, children, size = 'md', con
           side ? '' : size === 'form' ? FORM_PANEL : `max-h-[92dvh] ${WIDTHS[size]} overflow-y-auto overscroll-contain`
         } bg-surface shadow-2xl ring-1 ring-black/5`}
       >
-        <Tricolor className="sticky top-0 z-10 flex h-1 shrink-0" />
         <div className="flex shrink-0 items-center justify-between gap-3 border-b border-line py-3 ps-5 pe-3">
           <h2 id={titleId} className="text-lg font-bold text-ink">
             {title}
